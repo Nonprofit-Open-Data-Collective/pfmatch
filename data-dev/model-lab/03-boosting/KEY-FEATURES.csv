@@ -1,0 +1,32 @@
+feature|rule,weight,direction,support,precision,description
+q_n_cand_eins,0.7197,down (higher value -> lower p); fires = value <= 5.4 (bottom decile),341,3.41,"log1p(distinct candidate EINs for the identity, full candidate set)"
+name_freq_y,0.6128,down (higher value -> lower p); fires = value <= 0.693 (bottom decile),419,1.59,log1p(reference rows with exactly the reference name_key)
+q_n_other_exact_name,0.61,down (higher value -> lower p); fires = value <= 0 (bottom decile),327,1.52,Other candidates whose matched name_key equals the grant name_key
+city_jw,0.4896,up (higher value -> higher p); fires = value >= 0.749 (top decile),387,3.27,Jaro-Winkler on city
+bmf_affiliation,0.3057,"up when independent, down when subordinate",426,4.7,Affiliation code: independent / central / subordinate / other / missing
+name_freq_x,0.2929,down (higher value -> lower p); fires = value <= 0 (bottom decile),242,1.14,log1p(reference rows with exactly the grant name_key) (0 = not in the reference)
+q_n_same_city_eins,0.2721,down (higher value -> lower p); fires = value <= 1.1 (bottom decile),204,0.76,log1p(candidate EINs with a row in the grant's city)
+bmf_last_year,0.2658,up (higher value -> higher p); fires = value >= 2.03e+03 (top decile),429,0.83,last_year_in_bmf (median-filled when absent); the activity signal REF-augmented lacks
+ein_n_rows,0.2612,up (higher value -> higher p); fires = value > 0.693,358,8.44,log1p(reference rows for this EIN) (augmented renderings)
+kw_foundation,0.1662,"up when both, down when y_only",56,15.16,"Keyword group on each name: FOUNDATION, FDN, FUND, ENDOWMENT, TRUST"
+q_n_same_zip_eins,0.2445,down (higher value -> lower p); fires = value <= 0 (bottom decile),87,0.38,log1p(candidate EINs with ZIP5 agreement)
+zip3_eq,0.2405,up (higher value -> higher p),399,3.33,ZIP3 agree (geo_zip3)
+sim_raw_jw,0.2272,up (higher value -> higher p); fires = value >= 1 (top decile),120,0.22,"Jaro-Winkler on the raw names (uppercased, punctuation removed)"
+fr_addr_anchor,0.2223,up (higher value -> higher p); fires = value > 0,199,68.95,log1p(YES identities at the same street+ZIP key that matched this EIN) -- the triangulation anchor as a feature
+sim_cos3,0.217,up (higher value -> higher p); fires = value >= 1 (top decile),189,0.19,Cosine similarity of character 3-grams on name_key
+q_n_exact_name_eins,0.2097,down (higher value -> lower p); fires = value <= 0 (bottom decile),244,1.14,Candidate EINs whose matched name_key equals the grant name_key
+ein_legal_eq_x,0.1917,up (higher value -> higher p),114,0.11,The grant name equals the BMF legal name (cleaned)
+stname_sim,0.1698,up (higher value -> higher p); fires = value >= 0.58 (top decile),366,2.61,"Jaro-Winkler on the street name without number, direction or type"
+shared_idf_sum,0.1606,up (higher value -> higher p); fires = value >= 59.5 (top decile),5,0,Sum of IDF of the grant tokens found in the reference name
+state_eq,0.1582,up (higher value -> higher p),425,0.47,State equal
+RULE: arm y_only AND operating twin in list,,weak; no rule,83,3.4,"pair-level probe (all pairs): 206 rows, 7 true EINs; xgb_noN ranks it first in 10 groups, right in 7"
+RULE: both arm,,weak; no rule,53,8.4,"pair-level probe (all pairs): 392 rows, 33 true EINs; xgb_noN ranks it first in 38 groups, right in 28"
+"RULE: fr_addr_anchor > 0, model top pick",,support / promote,182,82.4,"pair-level probe (model top): 182 rows, 150 true EINs; xgb_noN ranks it first in 182 groups, right in 150"
+RULE: fr_addr_anchor > 0 AND exact name row,,support / promote,35,88.6,"pair-level probe (all pairs): 35 rows, 31 true EINs; xgb_noN ranks it first in 35 groups, right in 31"
+RULE: fr_addr_anchor > 0 AND sole anchored EIN,,support / promote,139,77.7,"pair-level probe (all pairs): 139 rows, 108 true EINs; xgb_noN ranks it first in 129 groups, right in 108"
+RULE: only exact-name EIN in list,,support / promote,81,66.7,"pair-level probe (all pairs): 81 rows, 54 true EINs; xgb_noN ranks it first in 67 groups, right in 54"
+RULE: exact-name collision AND zip5 equal,,weak; no rule,36,12.9,"pair-level probe (all pairs): 186 rows, 24 true EINs; xgb_noN ranks it first in 34 groups, right in 24"
+"RULE: exact-name collision, zip5 differs",,weak; no rule,95,0,"pair-level probe (all pairs): 54181 rows, 26 true EINs; xgb_noN ranks it first in 43 groups, right in 19"
+"RULE: fr_grantee_prior > 0, model top",,support / promote,215,74.4,"pair-level probe (model top): 215 rows, 160 true EINs; xgb_noN ranks it first in 215 groups, right in 160"
+RULE: sib_added,,demote (never the true EIN),174,0,"pair-level probe (all pairs): 482 rows, 0 true EINs; xgb_noN ranks it first in 10 groups, right in 0"
+RULE: kw_booster y_only,,demote (never the true EIN),117,0,"pair-level probe (all pairs): 386 rows, 0 true EINs; xgb_noN ranks it first in 10 groups, right in 0"

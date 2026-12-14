@@ -1,0 +1,63 @@
+Warning message:
+package 'xgboost' was built under R version 4.4.3 
+fold 1: lasso lambda=0.0098304 selected 15
+  top1=0.857
+fold 2: lasso lambda=0.012288 selected 15
+  top1=0.852
+fold 3: lasso lambda=0.0098304 selected 15
+  top1=0.881
+fold 4: lasso lambda=0.0098304 selected 15
+  top1=0.845
+fold 5: lasso lambda=0.0098304 selected 13
+  top1=0.797
+                        col n_folds sign_pos   mean_beta      sd_beta
+                     <char>   <int>    <int>       <num>        <num>
+ 1:          q_rule_gap_top       5        0 -1.08765113 0.2056119909
+ 2:            tok_subset_x       5        5  0.47937235 0.0775771921
+ 3:          fr_addr_anchor       5        5  0.39338426 0.0475185202
+ 4:         txt_has_program       5        5  0.32405676 0.0196481931
+ 5:              ein_n_rows       5        5  0.29546492 0.0362403930
+ 6:              cmp_street       5        5  0.24432126 0.0352119528
+ 7:      kw_foundation=both       5        5  0.23621073 0.0398032073
+ 8:                 pur_cov       5        5  0.19295504 0.0218976422
+ 9:          txt_n_programs       5        5  0.17042666 0.0752840025
+10:       stnum_state=equal       5        5  0.10512276 0.0155818979
+11:               geo_stnum       5        5  0.10512276 0.0155818979
+12:           q_n_cand_eins       4        0 -0.49198538 0.0978237959
+13:       pass=A1-name-zip5       4        4  0.01909974 0.0147681908
+14:                 txt_len       3        3  0.14060158 0.1063992568
+15:              rule_score       2        2  0.28984535 0.0001892318
+16: bmf_affiliation=central       2        2  0.08053641 0.0134591252
+17:           q_rule_margin       1        1  0.71925403           NA
+18:            af_link_in_q       1        1  0.07056396           NA
+19:          street_full_eq       1        1  0.03888219           NA
+        min_beta    max_beta
+           <num>       <num>
+ 1: -1.355114291 -0.85651408
+ 2:  0.402663574  0.58042765
+ 3:  0.318325061  0.44108412
+ 4:  0.293486545  0.34289666
+ 5:  0.239098206  0.32685249
+ 6:  0.202889157  0.27612546
+ 7:  0.189592070  0.29779733
+ 8:  0.170921913  0.22480069
+ 9:  0.085634466  0.28838723
+10:  0.090439987  0.12343140
+11:  0.090439987  0.12343140
+12: -0.561756808 -0.34724429
+13:  0.006718728  0.03732653
+14:  0.035397010  0.24815658
+15:  0.289711541  0.28997916
+16:  0.071019372  0.09005345
+17:  0.719254030  0.71925403
+18:  0.070563956  0.07056396
+19:  0.038882190  0.03888219
+        variant  top1 free_p95_rec free_p95_n free_p90_rec free_p90_n
+         <char> <num>        <num>      <int>        <num>      <int>
+1: sparse15_all 71.75        11.86         44         38.7        152
+   free_util_rec free_util_wrong free_rej95_n keep_p95_rec keep_p90_rec
+           <num>           <int>        <int>        <num>        <num>
+1:          11.3               1            8        21.47        36.72
+   keep_rej95_n
+          <int>
+1:            2

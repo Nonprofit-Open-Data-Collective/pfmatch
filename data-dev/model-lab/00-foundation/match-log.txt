@@ -1,0 +1,8 @@
+19:37:28 gold labels: 450 identities (ORG_FOUND=354, NO_ORG_NOT_EXEMPT=39, NO_ORG_UNFINDABLE=30, UNRESOLVED=15, NO_ORG_INDIVIDUAL=12)
+19:37:39 frozen frame: 2131 grant rows for the 450 identities
+19:37:41 pf_prepare: 449 identities (449 of the 450 gold ids reproduced)
+19:41:19 recovery keys built in 2.4 min
+19:53:08 matched in 11.8 min
+19:53:08 pairs: 219519 rows, 448 identities, 130041 distinct EINs
+19:53:08 current tiers: YES=23 MAYBE=420 NO=6
+19:53:43 done in 16.3 min

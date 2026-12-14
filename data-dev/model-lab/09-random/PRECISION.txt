@@ -1,0 +1,30 @@
+accepted (free or keep): 162; labelled: 162; verdicts: ORG_FOUND=150 UNRESOLVED=7 NO_ORG_NOT_EXEMPT=4 NO_ORG_UNFINDABLE=1 
+== precision on the simple random draw (UNRESOLVED dropped) ==
+                     set accepted wrong precision err_upper95
+                  <char>    <int> <int>     <num>       <num>
+1:       free, all tiers      137    11      92.0        12.9
+2:      free, MAYBE only      116     9      92.2        13.1
+3:  keep pick, all tiers      131     7      94.7         9.8
+4: keep pick, MAYBE only      108     5      95.4         9.5
+5:  free, re-picked only       24     4      83.3        34.2 
+by label confidence (free):
+   confidence     n wrong
+       <char> <int> <int>
+1:       high   108     5
+2:     medium    24     4
+3:        low     5     2 
+wrong (free):
+Key: <grant_id>
+                grant_id                                 recip_name rule_tier           verdict   top_ein                                      top_name correct_ein     p
+                  <char>                                     <char>    <char>            <char>    <char>                                        <char>      <char> <num>
+ 1: PFI-05ecf4a694014720                            CAMP JUDAEA INC     MAYBE         ORG_FOUND 135654375                 YOUNG JUDAEA CAMP TEL YEHUDAH   586014651  0.89
+ 2: PFI-075d2c23534f744e                      SCHNEIDER ELEM SCHOOL     MAYBE NO_ORG_NOT_EXEMPT 264332768                          SCHNEIDER SCHOOL PTO              0.90
+ 3: PFI-117966d4b5c87c12                      DEER PATH ELEM SCHOOL     MAYBE NO_ORG_NOT_EXEMPT 813276321 DEER PATH SCHOOL PARENT--TEACHER ORGANIZATION              0.93
+ 4: PFI-1fcb3af09c6e4502                       COMMUNITY IN SCHOOLS     MAYBE         ORG_FOUND 760031827                COMMUNITY IN SCHOOLS FORT HOOD   752945230  0.94
+ 5: PFI-3f05fe9ee0dd0efc                     Temple Solel Preschool     MAYBE         ORG_FOUND 860223187                                  TEMPLE SOLEL   237047509  0.94
+ 6: PFI-52b07366b9fdf9b9                               CAREPARTNERS     MAYBE         ORG_FOUND 562110357                                  CAREPARTNERS   760253480  0.94
+ 7: PFI-7f8adefcf1dd3bcc             SEMINOLE COUNTY PUBLIC SCHOOLS     MAYBE NO_ORG_NOT_EXEMPT 592775956 FOUNDATION FOR SEMINOLE COUNTY PUBLIC SCHOOLS              0.92
+ 8: PFI-b494fe5af43b5af1 KOLEL ASIKE SHMATASA (NEZER AARON YESHIVA)       YES NO_ORG_UNFINDABLE 821575508                          KOLEL ASIKE SHMATASA              0.99
+ 9: PFI-bf7f6d919f32a846          Greater Missoula Youth for Christ       YES         ORG_FOUND 810300829                  GREATER MISSOULA FAMILY YMCA   810442859  1.00
+10: PFI-bfd883758bfa95ba                   APPLETON FIRE DEPARTMENT     MAYBE NO_ORG_NOT_EXEMPT 274019881       FRIENDS OF THE APPLETON FIRE DEPARTMENT              0.88
+11: PFI-ee8cfc6cb905d4eb  Family and Children Center Foundation Inc     MAYBE         ORG_FOUND 350869031                     FAMILY & CHILDRENS CENTER   351694557  0.96 

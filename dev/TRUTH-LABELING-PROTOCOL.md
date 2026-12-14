@@ -47,6 +47,17 @@ right answer for this grant", so you use `pf_truth_levels()`:
 | `NO_ORG_UNFINDABLE` | an organisation almost certainly received it and you could not establish which, after looking |
 | `UNRESOLVED` | you cannot even tell which of the above applies |
 
+**Public bodies and their support organisations (decided 2026-12-14).** A
+grant to a public body (a public school or school system, a public college, a
+fire or police department, a public library, a city park) is `ORG_FOUND` with
+the EIN of its own support organisation when one exists: the PTO or PTA, the
+school or college foundation, the "friends of" group, the booster club. The
+support organisation is the exempt body that receives the money on the public
+body's behalf. Use `NO_ORG_NOT_EXEMPT` only when no such organisation can be
+found. When several exist (a PTO and a foundation), prefer the one the grant
+purpose points to; if the purpose does not separate them, use the one at the
+public body's own address, and say so in the note.
+
 Two of these are easy to conflate and must not be. `NO_ORG_UNFINDABLE` says
 *you* failed; `NO_ORG_NOT_EXEMPT` says *the BMF* has nothing to find. A pipeline
 that returns nothing is wrong in the first case and right in the second, and

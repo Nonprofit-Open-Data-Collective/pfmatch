@@ -1,0 +1,20 @@
+Warning message:
+package 'xgboost' was built under R version 4.4.3 
+09:07:16 re-match read from C:\Users\jdlec\AppData\Local\Temp/pfmatch-package-check/rematch.rds
+09:07:16 pairs: 41524 rows, 200 identities; tiers: MAYBE=187 YES=8 NO=5
+09:07:17 re-match vs the lab's match cache: 41524 vs 41524 pairs; 0 new not in lab, 0 lab not in new; max |score diff| on shared 0
+09:07:17 tiers: 0 identities differ from the lab's replay
+  reference: 50517 rows for 39740 candidate EINs; 27651 place keys
+  grant rows: 1011 for 200 identities
+  frame lookups: 142368 funder-EIN pairs, 31826 EINs with a grantee prior, 37015 address-EIN anchors
+  BMF: 40115 EINs
+  org text: 7416 rows for candidates; idf over 248575 tokens
+  affiliation links: 2922 directed; dyads among candidates: 3295
+09:10:21 context built in 3.0 min
+09:12:39 package scored 15640 shortlist pairs over 200 identities in 2.2 min
+[09:12:42] WARNING: src/c_api/c_api.cc:1509: Unknown file format: `model`. Using UBJSON (`ubj`) as a guess.
+09:12:43 pairs: lab shortlist 15300, package shortlist on the same identities 15300, in both 15300; lab only 0, package only 0
+09:12:43 per-pair max |dp| = 0 (pairs with |dp| >= 1e-6: 0, in 0 identities)
+09:15:36 pf_promote_maybe(mode = "free"): promoted 70; lab decision on MAYBE 69; same set: TRUE
+09:19:36 pf_promote_maybe(mode = "keep_pick"): promoted 78; lab decision on MAYBE 76; same set: TRUE
+09:19:36 done in 14.1 min

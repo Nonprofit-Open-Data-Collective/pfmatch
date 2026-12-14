@@ -1,0 +1,25 @@
+excluding 450 identities already drawn (stage 1 + B2 top-up)
+---------------------------------------------------------------------- 
+drew 200 of 22,890 MAYBE identities into 14 strata (seed 20261214) 
+  population cb3c78ff0f1a9546 -- pf_grade_verdicts() will enforce it 
+  normalizer v1-5e901add4a04a5d6 -- the signature the frame was matched under 
+  frame cd8572116fc4adf7 -- fingerprints this run's id-to-name pairing 
+  confidence and evidence class are NOT stratifiable: the reviewer 
+  assigns them, so stage this round (PREREQS 6b.1c) 
+drawn 200 of 22,890 MAYBE identities
+
+      MAYBE | A1-name-zip5 | bare    MAYBE | A1-name-zip5 | purpose 
+                               10                                15 
+     MAYBE | A2-name-state | bare   MAYBE | A2-name-state | purpose 
+                                7                                 9 
+       MAYBE | A3-name-dba | bare     MAYBE | A3-name-dba | purpose 
+                                1                                 2 
+    MAYBE | B1-token-state | bare  MAYBE | B1-token-state | purpose 
+                               47                                66 
+   MAYBE | B2-token-concat | bare MAYBE | B2-token-concat | purpose 
+                                5                                 7 
+       MAYBE | C1-name-any | bare     MAYBE | C1-name-any | purpose 
+                               13                                14 
+        MAYBE | D1-acronym | bare      MAYBE | D1-acronym | purpose 
+                                2                                 2 
+wrote holdout-cases.csv and 8 batch files; seed 20261214

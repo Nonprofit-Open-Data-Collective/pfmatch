@@ -1,0 +1,10 @@
+Warning message:
+package 'xgboost' was built under R version 4.4.3 
+features: all 198  noN 176 
+top20: q_rule_rank q_n_cand_eins q_n_other_exact_name city_jw bmf_last_year bmf_affiliation ein_n_rows q_n_exact_name_eins kw_foundation name_freq_x fr_addr_anchor q_top_score name_freq_y kw_booster q_n_close q_rule_margin q_rule_gap_top ein_legal_eq_x sim_raw_jw sim_cos3 
+[top20] fold 1: depth 3 eta 0.05 mcw 1 nrounds 273 inner logloss 0.0097 (1.4 mins)
+[top20] fold 2: depth 4 eta 0.05 mcw 5 nrounds 230 inner logloss 0.0143 (2.5 mins)
+[top20] fold 3: depth 3 eta 0.05 mcw 1 nrounds 286 inner logloss 0.0153 (4 mins)
+[top20] fold 4: depth 3 eta 0.05 mcw 1 nrounds 322 inner logloss 0.0051 (5.9 mins)
+[top20] fold 5: depth 4 eta 0.05 mcw 1 nrounds 185 inner logloss 0.0081 (7.2 mins)
+done top20 430 s

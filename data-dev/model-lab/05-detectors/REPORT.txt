@@ -1,0 +1,97 @@
+05-detectors: round 2 of the pfmatch model lab (2026-12-13)
+
+QUESTION
+Do recipient-type detectors (person, public body, church, PTA state congress,
+crowded generic name) fix the weak NO side found in round 1?
+
+WHAT WAS BUILT
+- detectors.R: 20 group-level columns read from the recipient renderings
+  (any rendering fires) and from the candidate list. No label is read.
+    d_person / d_person_score   peopleparser::classify_names on the head
+                                before "CO" / "-"
+    d_person_co_edu             a person "c/o" a university or school
+    d_scholar_words
+    d_public_school, d_public_univ, d_library, d_gov_agency
+    d_public_body               any public body, with no support word such as
+                                FOUNDATION, FRIENDS OF, BOOSTER, PTA or PTO
+    d_church
+    d_pta_state                 PTA state congress
+    d_team_no_booster
+    d_private_school
+    d_support_word
+    d_business
+    crowding: d_n_hi90, d_n_hi95, d_best_cmp, d_no_good_cand
+- build.R writes detectors.csv, candidates_r2.rds and DETECTOR-RELIABILITY.csv.
+- CAVEAT: the regex patterns were narrowed once after reading the
+  false alarms on these same 435 groups:
+    - bare COUNTY, EMERGENCY and YOUTH SERVICES were dropped;
+    - CITY OF HOPE was excluded;
+    - KIPP counts as a charter school;
+    - PTSO and PT count as support words.
+  That makes the detector measurements in-sample. The patterns are generic,
+  but the next fresh draw must confirm them.
+
+DETECTOR RELIABILITY (435 groups; base NONE rate 18.6%)
+  d_public_school    20 fire, 19 NONE (95%)
+  d_public_body      41 fire, 33 NONE (80%)
+  d_gov_agency       13 fire, 10 NONE (77%)
+  d_pta_state        12 fire, 10 NONE (83%)
+  d_person_co_edu     4 fire,  4 NONE (100%)
+  d_person           15 fire,  9 NONE (60%)
+  d_church           34 fire,  9 NONE (26%)  weak: most churches are found
+  d_n_hi90 >= 4      87 fire, NONE 21%       weak alone
+Coverage of the 81 NONE groups by any cue (old cues only -> old or new):
+  not exempt    11 -> 30 of 39
+  unfindable     1 -> 19 of 30
+  individual     7 -> 11 of 12
+  all NONE      19 -> 60 of 81
+
+MODELS (out of fold, all 435 groups, free mode)
+                                    top1  YES@p95(wrong)  p90 rec  safe NO@95%
+  cascade (current)                 58.5    23 (2) @91%       -     7 @86%
+  03 xgb_noN (round 1)              76.3   166 (7)          59.9    20
+  xgb_noN + detectors (pair level)  75.1   150 (7)          59.6    34
+  01 ridge_all (round 1)            76.6   171 (8)          53.4     8
+  ridge_all + detectors             76.6   168 (8)          53.7    11
+  abstain head, no detectors, on 03 76.3   132 (6)          59.3     6
+  abstain head + detectors on 03    76.3   160 (8)          63.8    62 @95.2%
+  abstain head + detectors on 01    76.6   146 (7)          56.5    49 @95.9%
+AUC for "top pick is right" on xgb_noN scores:
+  raw score 0.901; head without detectors 0.896; head with detectors 0.911.
+
+TWO HEADS (promote from xgb_noN, reject from the abstain head with detectors)
+- 166 YES (7 wrong) and 60 NO (57 have nothing recoverable). No group is in both.
+- That is 226 of 435 MAYBEs decided automatically, against 30 for the cascade.
+- What the 60 NO groups are:
+    23 not exempt
+    16 unfindable
+     6 individual
+    15 ORG_FOUND, mostly never retrieved; 3 had a recoverable answer
+
+VERDICT
+- Detectors belong in a group-level reject head, not in the pair model. Added
+  to the pair model, they barely move the pick and cost some YES recall.
+- Added to the head, they triple the safe NO set (20 -> 62). The head
+  coefficients keep their sign in 5 of 5 folds:
+    d_public_school -0.59, old_gov -0.56, d_person_co_edu -0.53,
+    d_public_body -0.48, d_n_hi90 -0.43, d_pta_state -0.37
+- The head without detectors is worse than the raw score. The gain comes from
+  the detectors, not from the extra model.
+- Not certified: there is no holdout, and the patterns were tuned in-sample.
+
+PROPOSED CASCADE EDITS
+1. Route to NO (or to a "not an exempt org" bucket) when the recipient is a
+   public school or district with no support word (95% in-sample), or a person
+   "c/o" a school.
+2. Treat a PTA state congress as a group-exemption umbrella: route it to a
+   review bucket, not to a namesake EIN.
+3. Do not use the church flag to reject. Churches are usually found (26% NONE).
+
+FILES
+- detectors.R, build.R, build-log.txt, detectors.csv, DETECTOR-RELIABILITY.csv
+- candidates_r2.rds
+- common_xgb.R, run_xgb.R, run_ridge.R, abstain.R
+- log_*.txt, fit_*.rds, abstain-coef-*.csv, abstain-groups-*.rds
+- oof_predictions.csv (xgb_noN_det)
+- RESULTS.csv: xgb_noN_det, ridge_all_det, abstain_det_03 and abstain_core_03,
+  each in free and keep_pick

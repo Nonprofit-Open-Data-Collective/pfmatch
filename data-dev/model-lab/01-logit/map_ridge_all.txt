@@ -1,0 +1,195 @@
+=== problem map for ridge_all ===
+   operating_point        t     m   t_reject n_yes  n_no recall_auto precision precision_lo wrong_yes top1_acc reject_precision reject_loss
+            <char>    <num> <num>      <num> <int> <int>       <num>     <num>        <num>     <int>    <num>            <num>       <int>
+1:             p95 0.638954   0.1       -Inf   171     0       46.05     95.32        91.66         8    76.55               NA           0
+2:             p90 0.495914   0.1       -Inf   210     0       53.39     90.00        84.72        21    76.55               NA           0
+3:         utility 0.638954   0.1       -Inf   171     0       46.05     95.32        91.66         8    76.55               NA           0
+4:        reject95      Inf   0.0 0.00812999     0     8        0.00        NA           NA         0    76.55              100           0
+   operating_point        t    t_reject n_yes  n_no recall_auto precision wrong_yes reject_precision reject_loss
+            <char>    <num>       <num> <int> <int>       <num>     <num>     <int>            <num>       <int>
+1:             p95 0.597803        -Inf   154     0       41.53     95.45         7               NA           0
+2:             p90 0.383638        -Inf   183     0       46.61     90.16        18               NA           0
+3:         utility 0.715835        -Inf   132     0       36.72     98.48         2               NA           0
+4:        reject95      Inf 0.000823609     0    12        0.00        NA         0              100           0
+
+-- by problem region (free mode; YES at p90 point t= 0.495914  m= 0.1 ; NO at reject95 t_reject= 0.00812999 )
+                             cls     n model_top1 cascade_top1 model_only cascade_only   YES YES_wrong    NO p1_median p1_q90
+                          <char> <int>      <int>        <int>      <int>        <int> <int>     <int> <int>     <num>  <num>
+1:                   recoverable   300        271          207         71            7   196         7     0     0.752  0.990
+2:               never_retrieved    42          0            0          0            0     3         3     2     0.055  0.450
+3:                          NONE    81          0            0          0            0    11        11     6     0.071  0.583
+4: recoverable_outside_shortlist    12          0            0          0            0     0         0     1     0.075  0.435
+
+AUC of p1: recoverable vs not-recoverable (NONE + never retrieved) = 0.878; NONE vs linkable = 0.815
+
+-- arm / foundation confusions (recoverable groups where the model or cascade pick differs from the truth in foundation word or arm state)
+       n model_right cascade_right
+   <int>       <int>         <int>
+1:    38          28             1
+     pick_kwf_vs_true     N
+               <char> <int>
+1: neither -> neither    21
+2:     x_only -> both     3
+3:       both -> both     2
+4:  y_only -> neither     1
+5:  neither -> y_only     1
+6:   y_only -> y_only     1
+7:               <NA>    NA
+8:               <NA>    NA
+     pick_arm_vs_true     N
+               <char> <int>
+1: neither -> neither    21
+2:       both -> both     2
+3:  neither -> y_only     2
+4:     x_only -> both     2
+5:  y_only -> neither     1
+6:   x_only -> x_only     1
+7:               <NA>    NA
+8:               <NA>    NA
+
+-- exact-name collisions (>= 2 EINs carry the exact grant name)
+   collide     n linkable model_top1 cascade_top1   YES YES_wrong
+    <lgcl> <int>    <int>      <int>        <int> <int>     <int>
+1:    TRUE   106       89         61           46    49         3
+2:   FALSE   329      265        210          161   161        18
+
+-- close competitors (q_n_close of the group, 0.05 tie band)
+Key: <close>
+   close     n model_top1 cascade_top1
+   <num> <int>      <int>        <int>
+1:    NA     2          0            0
+2:     1   225        163          144
+3:     2   106         70           50
+4:     3   102         38           13
+
+-- model right, cascade wrong ( 71 )
+Key: <grant_id>
+                grant_id                                    grant                               model_pick                             cascade_pick    p1   tier
+                  <char>                                   <char>                                   <char>                                   <char> <num> <char>
+ 1: PFI-022de7eeda8ee438                    LAWYERS CLEARINGHOUSE LAWYERS CLEARINGHOUSE ON AFFORDABLE HOUS                    LAWYERS CLEARINGHOUSE 0.240  MAYBE
+ 2: PFI-03dfd4d6f875a68d                             VISTA CENTER VISTA CENTER FOR THE BLIND AND VISUALLY                   VISTA CENTER FOUNDATION 0.943    YES
+ 3: PFI-09c6cdeee553e086               QUEEN CITY PREGANCY CENTER                           QUEEN CITY PRC ASSOCIATION FOR SYSTEMS MANAGEMENT QUEEN 0.567    YES
+ 4: PFI-110fd7648cd8d2a0           FRANCISCAN ALLIANCE FOUNDATION       FRANCISCAN ALLIANCE FOUNDATION INC                      FRANCISCAN ALLIANCE 0.914    YES
+ 5: PFI-1733df20669af528                  TOLEDO NW OHIO FOODBANK        TOLEDO NORTHWESTERN OHIO FOODBANK               MARITIME ACADEMY OF TOLEDO 0.419  MAYBE
+ 6: PFI-1e6b08b409f023de         PHILADELPHIA SHAKESPEARE COMPANY     THE PHILADELPHIA SHAKESPEARE THEATRE     PHILADELPHIA SHAKESPEARE IN THE PARK 0.169  MAYBE
+ 7: PFI-276814013d8365c0 Thaddeus Stevens Foundation & College of              THADDEUS STEVENS FOUNDATION                 THADDEUS STEVENS HOUSING 0.503    YES
+ 8: PFI-27a7e603ee70122e               KIPP KC LEGACY HIGH SCHOOL                         KIPP KANSAS CITY                             KIPP KC SOAR 0.617    YES
+ 9: PFI-2a2e0b862816e3f8                    PARTNERS IN EDUCATION SANTA BARBARA PARTNERS IN EDUCATION A CA                    PARTNERS IN EDUCATION 0.608    YES
+10: PFI-2f12b15af8d5b28a AMERICAN RED CROSS - CENTRAL OKLAHOMA CH AMERICAN RED CROSS OF CENTRAL AND WESTER  AMERICAN RED CROSS ADAMS COUNTY CHAPTER 0.997    YES
+11: PFI-2f921ace0d897217                           Haven for Hope           HAVEN FOR HOPE OF BEXAR COUNTY                           HAVEN FOR HOPE 0.506    YES
+12: PFI-36420f41a3defc3e                         ROCK CITY CHURCH                         ROCK CITY CHURCH                        CROSS CITY CHURCH 0.048  MAYBE
+13: PFI-37878c7085390f21                               BOY SCOUTS                    BOY SCOUTS OF AMERICA                               BOY SCOUTS 0.841    YES
+14: PFI-3d52d0bda30d7df5     UNIVERSITY OF ARIZONA GALILEO CIRCLE         UNIVERSITY OF ARIZONA FOUNDATION UNIVERSITY OF ARIZONA ALUMNI ASSOCIATION 0.569    YES
+15: PFI-3dad16e30d29790d        CENTER CITY RESIDENTS ASSOCIATION CENTER CITY RESIDENTS ASSOCIATION OF PHI                   CENTER CITY FOUNDATION 0.367  MAYBE
+16: PFI-3ed4072af42384d4                  CHABAD AT CHESTNUT HILL           CHABAD CENTER AT CHESTNUT HILL                 THE CHESTNUT HILL SCHOOL 0.990    YES
+17: PFI-432b4901c0fccf82                NASHVILLE AQUATIC PROGRAM                   NASHVILLE AQUATIC CLUB NASHVILLE PUBLIC ACCESSDEFIBRILLATION PR 0.288  MAYBE
+18: PFI-4580f31aabd86cc7                        BONE MORROW FNDTN        BONE MARROW AND CANCER FOUNDATION                   BONE MORROW FOUNDATION 0.979    YES
+19: PFI-463577b7458c3eb8                   JUNIOR LEAGUE OF MIAMI                   JUNIOR LEAGUE OF MIAMI        JUNIOR LEAGUE OF MIAMI FOUNDATION 0.504    YES
+20: PFI-4845e23b2d6cc7f1         MASSACHUSETTS COMMUNITY OUTREACH MASSACHUSETTS COMMUNITY OUTREACH INITIAT          MASSACHUSETTS COMMUNITY THEATRE 0.020  MAYBE
+21: PFI-4905c73cede01f3a                    MESIVTA YESHIVA CHAIM       MESIVTA YESHIVA RABBI CHAIM BERLIN RABBINICAL ACADEMY MESIVTA RABBI CHAIM B 0.902    YES
+22: PFI-4aedc5333f6df9c4 University of Chicago Urban Education In         UNIVERSITY OF CHICAGO URBAN LABS HABITAT FOR HUMANITY INC UNIVERSITY OF C 0.777    YES
+23: PFI-4c242cd6e38976ea                      DAYBREAK -DAYTON OH                                 DAYBREAK              DAYTON HOUSE OF HOSPITALITY 0.359  MAYBE
+24: PFI-4c93f618a15ef1a6 SAN RAMON VALLEY EDUCATION FOUNDATION- Q    SAN RAMON VALLEY EDUCATION FOUNDATION    SAN RAMON VALLEY EDUCATION FOUNDATION 0.815    YES
+25: PFI-4e955a1450ade988                           CHILDRENS HOME               CHILDRENS HOME SOCIETY INC                CHILDRENS HOME FOUNDATION 0.959    YES
+26: PFI-53120cab35677c1a                UNIVERSITY OF MISSISSIPPI                UNIVERSITY OF MISSISSIPPI                UNIVERSITY OF MISSISSIPPI 0.510    YES
+27: PFI-5aa1ec0bf550fe68  UNIVERSITY OF DELAWARE MEN'S BASKETBALL                   UNIVERSITY OF DELAWARE                   UNIVERSITY OF DELAWARE 0.330  MAYBE
+28: PFI-5d1191bfc3d26082             CITY OF HOPE - ORANGE COUNTY                             CITY OF HOPE  CITY OF HOPE BECKMAN RESEARCH INSTITUTE 0.472  MAYBE
+29: PFI-5fd5b7bb5f851877   NEBRASKA METHODIST HOSPITAL FOUNDATION   NEBRASKA METHODIST HOSPITAL FOUNDATION              NEBRASKA METHODIST HOSPITAL 0.907    YES
+30: PFI-68a2f659a3c76ddc WINCHESTER HEALTHCARE MANAGEMENT) WINCHE                      WINCHESTER HOSPITAL         WINCHESTER HEALTHCARE MANAGEMENT 0.316  MAYBE
+31: PFI-6a75ef0776f19d31               Hatzolah of Central Jersey  HATZOLAH EMERGENCY MEDICAL SERVICES INC                MESIVTA OF CENTRAL JERSEY 0.065  MAYBE
+32: PFI-6ae474b0b92720df DUKE UNIVERSITY - NICHOLAS SCHOOL OF THE                          DUKE UNIVERSITY   CONGREGATION AT DUKE UNIVERSITY CHAPEL 0.297  MAYBE
+33: PFI-779362638e1786a7                     Ability Food Charity                       ABILITY FOUNDATION AMPPIAH DAVIS FAMILY FOUNDATION ABILITY  0.054  MAYBE
+34: PFI-792c91f2144f37de                     RENSSELAER INSTITUTE THE CAMPAIGN FOR RENSSELAER POLYTECHNIC                                RENSSELAER 0.670    YES
+35: PFI-7b4c069afa4f88fd                              MT AIRY PCA              MT AIRY PRESBYTERIAN CHURCH                     IWLA MT AIRY CHAPTER 0.154  MAYBE
+36: PFI-834232c07ead1247                                 BIRDSONG                   BIRDSONG NATURE CENTER                                 BIRDSONG 0.923    YES
+37: PFI-837bc26574b6040b                                EMORY GSP                         EMORY UNIVERSITY                                    EMORY 0.346  MAYBE
+38: PFI-8658f749bed154e2                  DENTAL LIFELINE NETWORK NATIONAL FOUNDATION OF DENTISTRY FOR THE   DENTAL LIFELINE NETWORK NORTH CAROLINA 0.397  MAYBE
+39: PFI-8a547d88c0778fd6 CATHOLIC INNER CITY SCHOOLS EDUCATION FU CATHOLIC INNERCITY SCHOOLS EDUCATION FUN              CATHOLIC INNER CITY SCHOOLS 0.657    YES
+40: PFI-8a5bb94a8a0194d8                FRIENDS OF YOUTH SERVICES   YOUTH SERVICES OF GLENVIEW- NORTHBROOK              FRIENDS OF YOUTH FOUNDATION 0.761    YES
+41: PFI-8a95f07488ee1e5b MICHIGAN LEAGUE OF CONSERVATION VOTERS E MICHIGAN LEAGUE OF CONSERVATION VOTERS E MICHIGAN LEAGUE OF CONSERVATION VOTERS I 0.891    YES
+42: PFI-8ef53aa87021d6f6                                    CADRE COMMUNITY ASSET DEVELOPMENT REDEFINING C                         CADRE FOUNDATION 0.620    YES
+43: PFI-8f04c9df4409c73b                               MULTIPLIER    MULTIPLIER FBO KITCHEN TABLE ADVISORS                               MULTIPLIER 0.153  MAYBE
+44: PFI-8f05fb3ba24de5bf                     Bravo Music Festival      BRAVO COLORADO AT VAIL-BEAVER CREEK BRAVO COLORADO MUSIC FESTIVAL ENDOWMENT  0.420  MAYBE
+45: PFI-959fcac0fb413458      UNIVERSITY OF PITTSBURGH GREENSBURG      UNIVERSITY OF PITTSBURGH PITTSBURGH                 UNIVERSITY OF PITTSBURGH 0.404  MAYBE
+46: PFI-ab42d87c16c24ed0              SAN ANTONIO AREA FOUNDATION              SAN ANTONIO AREA FOUNDATION              SAN ANTONIO AREA FOUNDATION 0.317  MAYBE
+47: PFI-b5ea299eb9e473f9                Miami University Hamilton             MIAMI UNIVERSITY CAMPUS KIDS          MIAMI UNIVERSITY FOUNDATION INC 0.360  MAYBE
+48: PFI-b72db521d64d179c   UCP HEARTLAND CHILD DEVELOPMENT CENTER          UNITED CEREBRAL PALSY HEARTLAND      ROCKBRIDGE CHILD DEVELOPMENT CENTER 0.019  MAYBE
+49: PFI-b954bca6519d288d                QUAKER RIDGE CHARITY FUND       QUAKER RIDGE EMPLOYEE CHARITY FUND                   QUAKER RIDGE GOLF CLUB 0.991    YES
+50: PFI-bb5635afb85ddbc3                 CONTEMPORARY ARTS MUSEUM               MUSEUM OF CONTEMPORARY ART             CONTEMPORARY ARTS FOUNDATION 0.885    YES
+51: PFI-bbf9f1fe1de96ab3 HOWARD UNIVERSITY ENGINEERING FOUNDATION                        HOWARD UNIVERSITY          HOWARD UNIVERSITY INTERNATIONAL 0.154  MAYBE
+52: PFI-c01571d2d0c4b54e                                  BETH EL                           TEMPLE BETH EL             BETH EL SYNAGOGUE FOUNDATION 0.232  MAYBE
+53: PFI-c0c75c8169b6447b                SANTA YNEZ HUMANE SOCIETY         SANTA YNEZ VALLEY HUMANE SOCIETY SANTA YNEZ VALLEY BOTANIC GARDEN FOUNDAT 0.883    YES
+54: PFI-c0e7a28c394948af                                   MAALOT              CONGREGATION SHIR HA MAALOT                                   MAALOT 0.646    YES
+55: PFI-c10277ea07bd9cb7                         UNION SETTLEMENT                   UNION SETTLEMENT ASSOC                     UNION SETTLEMENT FCU 0.296  MAYBE
+56: PFI-c4d9450988fdb5e3                                FOOD BANK           REGIONAL FOOD BANK OF OKLAHOMA                            THE FOOD BANK 0.901    YES
+57: PFI-c5f4ab1a88ceea6c                      CITA RESCUE MISSION                                     CITA                      CITY RESCUE MISSION 0.504    YES
+58: PFI-c65d4786348333ed          Kollel Vyoel Moshe of Boro Park            KHAL VYOEL MOSHE OF BORO PARK                     YM-YWHA OF BORO PARK 0.587    YES
+59: PFI-d264d1175f569e46                AIR FORCE AID SOCIETY INC                    AIR FORCE AID SOCIETY                    AIR FORCE AID SOCIETY 0.856    YES
+60: PFI-d4594b642aef425d                              DALLAS SPCA                            SPCA OF TEXAS DALLAS MISSION FOR LIFE DBA DALLAS LIFE  0.585    YES
+61: PFI-d55068e803756e2a                                 HEAL INC                                     HEAL HORSEPOWER EQUINE ASSISTED LEARNING FOUN 0.048  MAYBE
+62: PFI-d7112df69ebdfbaa                     SPACE COAST SYMPHONY           SPACE COAST SYMPHONY ORCHESTRA                     SPACE COAST RECOVERY 0.113  MAYBE
+63: PFI-debb00c15ecd7300                          ACLU FOUNDATION              ACLU FOUNDATION OF VIRGINIA           AMERICAN CIVIL LIBERTIES UNION 0.909    YES
+64: PFI-e30c54c4a8370f18 BRISTOL BOYS & GIRLS CLUB BRISTOL BOYS &                  BRISTOL BGC ASSOCIATION BOYS & GIRLS CLUB AND FAMILY CENTER OF B 0.578  MAYBE
+65: PFI-e8533c86d2b25e83   THE UNITED WAY OF CENTRAL MARYLAND INC       THE UNITED WAY OF CENTRAL MARYLAND       THE UNITED WAY OF CENTRAL MARYLAND 0.866    YES
+66: PFI-e936f4e0f2f2ac53     UNIVERSITY CITY EDUCATION FOUNDATION UNIVERSITY CITY PUBLIC SCHOOLS EDUCATION                     UNIVERSITY CITY EAST 0.959    YES
+67: PFI-e9a03c5de5d349cf                   MAKE A WISH FOUNDATION MAKE A WISH FOUNDATION OF EASTERN NORTH                               MAKE-A-WISH 0.285  MAYBE
+68: PFI-eeaeb026bfa1bbcb  COLUMBIA UNIVERSITY ATHLETIC DEPARTMENT COLUMBIA UNIVERSITY COLUMBIA BUSINESS SC TRUSTEES OF COLUMBIA UNIVERSITY IN THE C 0.514    YES
+69: PFI-ef461d109b851d56 GREATER WINDHAM REGION TEN-YEAR PLAN TO        WINDHAM REGIONAL COMMUNITY COUNCIL WINDHAM REGION CHAMBER OF COMMERCE FOUND 0.033  MAYBE
+70: PFI-f07428a9f1d82c68                    THE MORRIS MUSEUM INC                            MORRIS MUSEUM             THE MORRIS MUSEUM FOUNDATION 0.965    YES
+71: PFI-f274d333b70289f9        Neighborhood Center of South Lake FEED AND INSTRUCT THE HUNGRY NEIGHBORHOO          FRIENDS OF SOUTH LAKE ATHLETICS 0.659    YES
+                grant_id                                    grant                               model_pick                             cascade_pick    p1   tier
+                  <char>                                   <char>                                   <char>                                   <char> <num> <char>
+
+-- cascade right, model wrong ( 7 )
+Key: <grant_id>
+               grant_id                                    grant                               model_pick                                    truth    p1
+                 <char>                                   <char>                                   <char>                                   <char> <num>
+1: PFI-3354a975974e2a2c                       HOLY ROSARY CHURCH OUR LADY OF THE HOLY ROSARY ST RICHARD C OUR LADY OF THE HOLY ROSARY ST RICHARD C 0.335
+2: PFI-4104b53d63c00766                      PROJECT PROSPER INC                          PROJECT PROSPER                          PROJECT PROSPER 0.484
+3: PFI-94bbb5ba7a9e88e2                         HAVERFORD ROWING                     THE HAVERFORD SCHOOL       FRIENDS OF HAVERFORD SCHOOL ROWING 0.921
+4: PFI-a5569860f5a3aaed                       ADVOCACY INSTITUTE                                 ADVOCACY                       ADVOCACY INSTITUTE 0.069
+5: PFI-adb108a6e37cc797   LEUKEMIA AND LYMPHOMA - BAY AREA CHAPT            JDRF GREATER BAY AREA CHAPTER              LEUKEMIA & LYMPHOMA SOCIETY 0.223
+6: PFI-c6f47c378aa33f68 JUMPSTART COALITION FOR PERSONAL FINANCI JUMPSTART COALITION FOR PERSONAL FINANCI JUMPSTART COALITION FOR PERSONAL FINANCI 0.636
+7: PFI-d8bb7aeac0d1523a          OSU CHABAD- SCHOTTENSTEIN HOUSE         LORI SCHOTTENSTEIN CHABAD CENTER                  CHABAD ON CAMPUS AT OSU 0.522
+
+-- wrong YES at p90
+Key: <grant_id>
+                grant_id           verdict                                    grant                                     pick                                    truth    p1
+                  <char>            <char>                                   <char>                                   <char>                                   <char> <num>
+ 1: PFI-09e80cc8c7469c4e NO_ORG_UNFINDABLE             South Florida Rescue & Rehab            SOUTH FLORIDA WILDLIFE CENTER                                     <NA> 0.791
+ 2: PFI-151a6aca2058c2ec         ORG_FOUND                   Chabad of Agoura Hills       THE FRIENDSHIP CIRCLE AGOURA HILLS                                     <NA> 0.505
+ 3: PFI-29a186108cf026ec NO_ORG_UNFINDABLE                                    NAACP                                NAACP LDF                                     <NA> 0.602
+ 4: PFI-549efb7bc792190b NO_ORG_UNFINDABLE                       Yeshiva Imrei Emes   AMERICAN FRIENDS OF YESHIVA IMREI EMES                                     <NA> 0.533
+ 5: PFI-5bb9eebeffe7d63a         ORG_FOUND VANDERBILT UNIVERSITY - VANDERBILT CHILD                    VANDERBILT UNIVERSITY     VANDERBILT UNIVERSITY MEDICAL CENTER 0.996
+ 6: PFI-7e6390ab6c634339 NO_ORG_UNFINDABLE                   AMERICAN JEWISH CENTER AMERICAN JEWISH JOINT DISTRIBUTION COMMI                                     <NA> 0.515
+ 7: PFI-85f647c6596e0b47         ORG_FOUND                     US FRIENDS OF SHALVA        AMERICAN FRIENDS OF SHALVA ISRAEL        AMERICAN FRIENDS OF SHALVA ISRAEL 0.586
+ 8: PFI-aa38ed7358d36c1c         ORG_FOUND                  MOUNT CARMEL FOUNDATION                     MOUNT CARMEL COLLEGE                     MT CARMEL FOUNDATION 0.868
+ 9: PFI-ae6db482bbf4c7b0 NO_ORG_NOT_EXEMPT            PERKINS TWP POLICE DEPARTMENT            PERKINS TOWNSHIP POLICE ORDER                                     <NA> 0.617
+10: PFI-b7b5f8714137cc88         ORG_FOUND THE LEUKEMIA & LYMPHOMA SOCIETY RESEARCH LEUKEMIA AND LYMPHOMA SOCIETY GEORGIA CH THE LEUKEMIA & LYMPHOMA SOCIETY RESEARCH 0.600
+11: PFI-b8e7fba25030a57e NO_ORG_INDIVIDUAL        DESTINY VALEZ CO RIDER UNIVERSITY                         RIDER UNIVERSITY                                     <NA> 0.966
+12: PFI-c1970ae8d52df8c6 NO_ORG_NOT_EXEMPT                   BLUE VALLEY NORTH HIGH           BLUE VALLEY NORTH BOOSTER CLUB                                     <NA> 0.583
+13: PFI-c6f47c378aa33f68         ORG_FOUND JUMPSTART COALITION FOR PERSONAL FINANCI JUMPSTART COALITION FOR PERSONAL FINANCI JUMPSTART COALITION FOR PERSONAL FINANCI 0.636
+14: PFI-c95d083697ba5da9 NO_ORG_NOT_EXEMPT                                DIAMOND 8                     DIAMOND 8 FOUNDATION                                     <NA> 0.715
+15: PFI-d414a640c7551889 NO_ORG_UNFINDABLE COLORADO CONGRESS OF PARENTS TEACHERS AN THE COLORADO CONGRESS OF PARENTS TEACHER                                     <NA> 0.593
+16: PFI-d8bb7aeac0d1523a         ORG_FOUND          OSU CHABAD- SCHOTTENSTEIN HOUSE         LORI SCHOTTENSTEIN CHABAD CENTER                  CHABAD ON CAMPUS AT OSU 0.522
+17: PFI-dede118cc7695bac NO_ORG_NOT_EXEMPT                THE UNIVERSITY OF ARIZONA         UNIVERSITY OF ARIZONA FOUNDATION                                     <NA> 0.615
+18: PFI-dedeecf19a59d56c NO_ORG_NOT_EXEMPT                  OMAHA NORTH HIGH SCHOOL       OMAHA NORTH HIGH SCHOOL FOUNDATION                                     <NA> 0.976
+19: PFI-fc694b9ca909cbce         ORG_FOUND                               UNICEF USA      UNICEF USA IMPACT FUND FOR CHILDREN            UNITED STATES FUND FOR UNICEF 0.537
+20: PFI-fd53290514d8fd69         ORG_FOUND                  KHAL CHASIDEI CHERNOBYL        CONGREGATION KHAL CHASIDEI SKWERA                                     <NA> 0.960
+21: PFI-ff1d00c89db19ab4         ORG_FOUND           TARRANT COUNTY COMM FOUNDATION        TARRANT COUNTY COLLEGE FOUNDATION                                     <NA> 0.851
+                grant_id           verdict                                    grant                                     pick                                    truth    p1
+                  <char>            <char>                                   <char>                                   <char>                                   <char> <num>
+
+-- NO at reject95
+Key: <grant_id>
+               grant_id           verdict                           cls                                    grant     p1
+                 <char>            <char>                        <char>                                   <char>  <num>
+1: PFI-1c6a7d4c2e097ee6 NO_ORG_INDIVIDUAL                          NONE INDIVIDUAL SCHOLARSHIPS TO 2 INDIVIDUAL  0.0056
+2: PFI-3dde34d22d68b355 NO_ORG_UNFINDABLE                          NONE         AMERICAN FAMILY ASSOC FOUNDATION 0.0041
+3: PFI-4c93755e414befc4 NO_ORG_NOT_EXEMPT                          NONE Parkers Prairie Independent School Distr 0.0058
+4: PFI-4f3c71f9cb79c864 NO_ORG_NOT_EXEMPT                          NONE           JULESBURG SCHOOL DISTRICT RE-1 0.0023
+5: PFI-4f63b980dd560af6         ORG_FOUND               never_retrieved                                     <NA>     NA
+6: PFI-81a4aeb91918463e NO_ORG_NOT_EXEMPT                          NONE                   STONE COUNTY EMERGENCY 0.0049
+7: PFI-a7e412cc97791fd4         ORG_FOUND recoverable_outside_shortlist                     ALSA - ORANGE COUNTY 0.0081
+8: PFI-cc6b34a67309d443         ORG_FOUND               never_retrieved                                     <NA>     NA
+9: PFI-cf54dc6b1b17ecb2 NO_ORG_INDIVIDUAL                          NONE                           WIELAND FAMILY 0.0037

@@ -1,0 +1,21 @@
+Warning message:
+package 'xgboost' was built under R version 4.4.3 
+gap columns: fr_addr_anchor q_rule_gap_top kw_foundation=x_only kw_foundation=both tok_subset_x ein_n_rows tok_subset_y kw_foundation=y_only pur_cov txt_n_programs 
+  fold 1 lambda=0.01 alpha=0 nz=339 top1=0.952
+  fold 2 lambda=0.01 alpha=0 nz=342 top1=0.885
+  fold 3 lambda=0.01 alpha=0 nz=342 top1=0.949
+  fold 4 lambda=0.01 alpha=0 nz=341 top1=0.862
+  fold 5 lambda=0.01 alpha=0 nz=341 top1=0.847
+  fold 1 lambda=0.01 alpha=0 nz=308 top1=0.905
+  fold 2 lambda=0.01 alpha=0 nz=311 top1=0.902
+  fold 3 lambda=0.01 alpha=0 nz=311 top1=0.949
+  fold 4 lambda=0.01 alpha=0 nz=311 top1=0.879
+  fold 5 lambda=0.01 alpha=0 nz=310 top1=0.831
+    variant  top1 free_p95_rec free_p95_n free_p90_rec free_p90_n free_util_rec
+     <char> <num>        <num>      <int>        <num>      <int>         <num>
+1: gaps_all 76.27         45.2        168        52.54        205         38.98
+2: gaps_noN 75.71         38.7        144        50.28        197         31.64
+   free_util_wrong free_rej95_n keep_p95_rec keep_p90_rec keep_rej95_n
+             <int>        <int>        <num>        <num>        <int>
+1:               5           15        40.96        46.33           11
+2:               4            9        40.40        46.89           12

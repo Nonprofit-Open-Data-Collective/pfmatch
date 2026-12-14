@@ -18,7 +18,9 @@ pf_run_batches(
   dyad_config = pf_dyad_config(),
   resume = TRUE,
   verbose = TRUE,
-  check_reference = c("auto", "stop", "warn", "ignore")
+  check_reference = c("auto", "stop", "warn", "ignore"),
+  refine = NULL,
+  grant_rows = NULL
 )
 }
 \arguments{
@@ -57,6 +59,19 @@ reference does not have. \code{"stop"} and \code{"warn"} force the severity of t
 stamp check; \code{"ignore"} skips both checks, which is what the per-batch
 calls to \code{\link[=pf_match_grants]{pf_match_grants()}} pass, since this function has already run
 them once for the whole run.}
+
+\item{refine}{Optional \code{\link[=pf_refine_config]{pf_refine_config()}}: the opt-in \code{MAYBE}
+refinements, \code{\link[=pf_rerank_maybe]{pf_rerank_maybe()}} then \code{\link[=pf_promote_maybe]{pf_promote_maybe()}}, applied to
+each batch after the dyad collapse. The status gains \code{rerank},
+\code{rerank_from_ein}, \code{promote_p}, \code{promote_reason} and \code{promote_from_ein}.
+\code{NULL} (the default) runs neither. See \emph{Where the refinements run}.}
+
+\item{grant_rows}{Optional grant rows of the identities in \code{grants} (for
+example \code{\link[=pf_prepare]{pf_prepare()}}\verb{$grants}), linked by \code{recipient_id} to
+\code{grants$grant_id}. Read only by \code{refine}: the promote head's group
+features count every grant row of an identity, and re-rank rule E1 checks
+every address it filed under. \code{NULL}: the one row per identity in
+\code{grants}. \code{\link[=pf_link]{pf_link()}} passes its prepared grant rows.}
 }
 \value{
 A data frame: the concatenated per-identity \code{\link[=pf_status]{pf_status()}} frames, with
@@ -74,12 +89,28 @@ only}, so a per-batch collapse is identical to a whole-file one; batching
 cannot change the answer.
 }
 
+\section{Where the refinements run}{
+
+With \code{refine} set, each batch runs, in order: the cascade,
+\code{\link[=pf_drop_self_matches]{pf_drop_self_matches()}}, \code{\link[=pf_dyad_collapse]{pf_dyad_collapse()}}, \code{\link[=pf_rerank_maybe]{pf_rerank_maybe()}},
+\code{\link[=pf_promote_maybe]{pf_promote_maybe()}}, \code{\link[=pf_status]{pf_status()}}. Both refinements need the scored pairs,
+so they run in the loop for the same reason the collapse does. The re-rank
+comes first so the promote head judges the re-ranked pick. Only \code{MAYBE}
+identities are touched. Everything that does not depend on the batch (the
+BMF, the ORG-TEXT IDF, the prior run's \code{YES} picks) is prepared once by
+\code{\link[=pf_refine_config]{pf_refine_config()}}; each batch's own identities are left out of the prior
+run's evidence before it is counted.
+}
+
 \section{Checkpoints are stamped}{
 
 Every checkpoint carries a \code{pf_stamp} attribute recording what produced it:
 reference size and column set, the normalizer signature, the pass table, the
 \code{\link[npmatch:np_config]{npmatch::np_config()}}, \code{method}, \code{recover}, \code{self_guard}, and the shape of
-\code{dyads} with its \code{dyad_config}. On resume the stamp must match this call or
+\code{dyads} with its \code{dyad_config}, and, when given, the \code{refine} settings
+(which steps, edits, mode, threshold, head, and the size of each input table,
+with \code{grant_rows}). A run without \code{refine} stamps exactly as before it
+existed, so its checkpoints stay valid. On resume the stamp must match this call or
 \code{pf_run_batches()} stops.
 
 This guards a specific silent failure, measured in

@@ -1,0 +1,330 @@
+03-boosting: gradient boosting (xgboost 3.2) for the pair-level probability on the shortlist
+pfmatch model lab, round 1, 2026-12-13
+===========================================================================================
+
+WHAT WAS RUN
+------------
+Frame: candidates.rds (74,151 pairs, 433 groups with candidates, 300 true EINs in it).
+Outer CV: the 5 group folds of folds.csv; every number below is out of fold.
+Tuning: inside each outer training split, a 4-fold group CV over a 12-cell grid
+(max_depth 2/3/4 x eta 0.05/0.15 x min_child_weight 1/5; subsample 0.8,
+colsample_bytree 0.5, lambda 1), nrounds chosen by early stopping on logloss
+(40 rounds patience, cap 1500). nthread = 3. Pointwise binary:logistic.
+Features: every built feature in features.csv minus the 9 constants (198 source
+features, ~330 one-hot columns).
+
+Variants (all six written to RESULTS.csv, free and keep_pick, samples all and stage1):
+  xgb_all        all usable features, including rule_score, family N and the
+                 rule-rank J features (q_rule_rank, q_rule_gap_top, q_rule_margin,
+                 q_top_score, q_n_close). NOT rule imitation: rule_pick/rule_tier unused.
+  xgb_noN        no cascade outputs: family N, rule_score, pass and the five
+                 rule-derived J features dropped (176 source features).   <- BEST
+  xgb_monotone   xgb_all with monotone constraints (name/address/anchor similarity
+                 up; vetoes, unshared tokens, sib_added, booster/friends y_only,
+                 number/direction/house-number conflicts, other-exact-name, rule rank down).
+  xgb_top20      top 20 features of xgb_all by mean |SHAP|.
+  xgb_top20_noN  top 20 features of xgb_noN by mean |SHAP|.
+  ranger_all     ranger probability forest, all features (500 trees, min.node.size
+                 picked by inner CV), for comparison.
+Scripts: common.R (data, design, nested CV), run_variant.R, run_ranger.R, analyze.R.
+
+HEADLINE (sample = all, 435 groups, 354 linkable, 312 recoverable)
+-----------------------------------------------------------------
+Thresholds are picked on the evaluated sample (the evaluator's rule, the same for
+every agent), so all operating points are a little optimistic.
+
+                         p95                 p90                 utility (c_fp=10)    reject95           top1
+variant / mode       YES  wrong recall   YES  wrong recall   YES  wrong recall   NO  loss  spec    acc
+cascade_current       23 YES, 2 wrong, recall 5.9, precision 91.3 (rule tiers)    7 NO, rej.prec 85.7   58.47
+frozen_baseline        0 YES (all MAYBE)                                                                55.93
+xgb_noN    free      166    7   44.92    235   23   59.89    154    5   42.09    20    1   14.8   76.27
+xgb_noN    keep      142    7   38.14    195   19   49.72    136    4   37.29     3    0    1.2   58.47
+xgb_all    free      147    7   39.55    217   20   55.65     78    0   22.03    12    0    7.4   72.60
+xgb_all    keep      160    8   42.94    183   15   47.46    155    7   41.81     3    0    1.2   58.47
+xgb_monotone free     84    4   22.60    223   21   57.06    161    9   42.94    10    0    6.2   72.60
+xgb_top20  free      144    7   38.70    210   21   53.39     86    1   24.01     9    0    7.4   71.47
+xgb_top20_noN free   129    6   34.75    223   22   56.78    111    3   30.51     5    0    2.5   74.58
+ranger_all free      166    7   44.92    205   20   52.26    166    7   44.92     6    0    3.7   73.16
+
+xgb_noN free at p95: precision 95.78 (bootstrap 2.5% bound 92.4; Beta 95% upper
+error 7.7%). stage1 only: 153 YES, 7 wrong, recall 45.9, top1 76.10.
+Against the cascade: auto-accept goes from 21 right YES (cascade_current) to 159
+right YES at the same nominal 95% bar; top-1 accuracy from 58.5% to 76.3%
+(+63 groups net: 73 fixed, 10 broken).
+
+Reading of the variants
+* Dropping the cascade outputs HELPS (76.3 vs 72.6 top1; 166 vs 147 at p95). The
+  rule rank dominates xgb_all's SHAP (q_rule_rank is #1, q_rule_gap_top #17) and
+  anchors the model to the cascade's ordering, which is exactly what is wrong on
+  41% of linkable groups. The raw evidence carries everything the score carries.
+  This also matters for leakage: the labellers saw the cascade's top candidate,
+  so a model free of the rule score is the less echo-prone one.
+* Monotone constraints cost little on top1 (72.6, same as xgb_all) but made the
+  probability scale lumpier: p95 recall collapsed to 22.6 while p90/utility held.
+  Fold spread is wider (64.3-77.5). Not worth it as-is; a lighter constraint set
+  on xgb_noN would be the next try.
+* 20 features keep most of the signal (74.6 vs 76.3 top1 for noN) but lose ~10
+  points of p95 recall; the tail of weak features still buys calibration at the top.
+* ranger matches xgb_noN at p95 (166 YES, 7 wrong) with lower top1 (73.2) and a
+  flatter score (utility = p95). Boosting is not uniquely good; the features are.
+
+OVERFITTING CHECK
+-----------------
+Top-1 accuracy on linkable groups, train folds (in-sample) vs the held-out fold:
+
+variant          train top1  OOF top1  gap   OOF fold sd  OOF fold range  OOF pair AUC
+xgb_all             84.5       73.0    11.5      1.9        70.0-74.6       0.9978
+xgb_noN             83.2       76.7     6.5      3.6        73.9-81.7       0.9980
+xgb_monotone        82.4       73.0     9.4      5.2        64.3-77.5       0.9977
+xgb_top20           79.6       71.9     7.7      4.4        68.1-78.9       0.9966
+xgb_top20_noN       79.8       74.9     4.8      6.5        66.7-81.7       0.9962
+(per-fold rows and tuned params: overfit-check.csv)
+
+Tuned settings vary by fold (xgb_noN: depth 2,4,4,2,4; eta 0.05 except one fold
+0.15; mcw 1-5; 56-673 rounds); the inner-CV grid is flat (the 12 cells of fold 1
+span 0.0084-0.0093 logloss), so the exact depth does not matter much. Train AUC is
+~1.000 everywhere: the pair-level task is easy, the group-level pick is not. The
+6.5-point train/OOF top1 gap on xgb_noN is moderate; fold spread (sd 3.6 points on
+~70 linkable groups per fold) is about binomial noise. The xgb_all gap is the
+largest: it memorises the rule-rank interactions.
+No locked holdout in this round: the next fresh labelled draw is the holdout and
+these figures must be re-measured on it before anything ships.
+
+TOP FEATURES (xgb_noN, mean |SHAP| over all pairs; shap-xgb_noN.csv has true-EIN vs wrong-top-pick columns)
+--------------------------------------------------------------------------------------------------------
+ 1 q_n_cand_eins (J)        group size; mostly a base-rate offset (bigger list -> lower p per pair)
+ 2 name_freq_y (I)          the candidate's exact name is common in the reference -> down
+ 3 q_n_other_exact_name (J) other candidates carry the exact grant name -> down
+ 4 city_jw (G)              city agreement -> up
+ 5 bmf_affiliation (K)      independent/central up, subordinate down
+ 6 name_freq_x (I)          grant name common in the reference -> down
+ 7 q_n_same_city_eins (J)   many candidates in the grant's city -> down (crowding)
+ 8 bmf_last_year (K)        still in the BMF recently -> up (activity)
+ 9 ein_n_rows (F)           EIN with several reference rows -> up (a real, filing org)
+10 kw_foundation (B)        "both" up, y_only (candidate is a foundation, grant name not) down
+then q_n_same_zip_eins, zip3_eq, sim_raw_jw, fr_addr_anchor, sim_cos3,
+q_n_exact_name_eins, ein_legal_eq_x, stname_sim, shared_idf_sum, state_eq.
+
+True EINs vs wrong top picks (where the model separates them): fr_addr_anchor
+(mean SHAP +0.55 on true EINs, +0.08 on wrong top picks), stname_sim (+0.68 vs
++0.44), kw_foundation, bmf_affiliation, q_n_same_zip_eins (+0.09 vs -0.05), state_eq
+(+0.06 vs -0.04), city_jw (+0.16 vs +0.04). Wrong top picks look like true EINs
+on name similarity: the model wins on place, anchors and BMF status, not on names.
+Family shares (xgb_all): J 31%, K 11%, G 9%, P 8%, I 7%, D 6%, N 6%, A 6%, F 6%, B 5%, Q 2%;
+V and C near 0 (vetoes are rare on the shortlist).
+
+INTERACTIONS (predinteraction, out of fold; shap-interactions-*.csv)
+-------------------------------------------------------------------
+Largest in xgb_top20_noN (4,205 rows: all true EINs, model top 3 per group, 3,000 random):
+  q_n_other_exact_name x sim_cos3       0.27  (by far the largest)
+  bmf_affiliation x sim_cos3            0.12
+  q_n_other_exact_name x shared_idf_sum 0.10, x sim_raw_jw 0.10
+  city_jw x sim_raw_jw 0.10; zip3_eq x sim_raw_jw 0.10
+  name_freq_y x ein_legal_eq_x 0.10; name_freq_y x q_n_exact_name_eins 0.08
+  fr_addr_anchor x stname_sim 0.07
+In the full xgb_noN (1,746 rows) the same shapes appear, smaller: sim_cos3 x city_jw,
+city_jw x q_n_same_city_eins, stnum_state x fr_addr_anchor, ein_n_rows x fr_addr_anchor.
+Read: (1) EXACT-NAME COLLISIONS: name similarity is worth much less when other
+candidates share the exact name; the tiebreak is then place (zip5, street) and BMF
+status. (2) ANCHORS are trusted more when the street/house number also agrees.
+(3) ARM / FOUNDATION vs OPERATING TWIN: no interaction of arm_state, q_core_arm_mix,
+q_core_twin or arm_core_eq reaches the top 20 of either model, and the probes agree
+(below): "candidate is an arm while an operating twin is in the list" is a 3.4%
+pair-level precision condition with 7 true EINs in 83 groups, no different from arm
+without a twin (2.9%). The twin flag adds nothing the model does not already get
+from kw_foundation and name similarity. The other P features (pur_cov, fd_*, dy_*,
+af_link_in_q, amt_vs_rev) carry little: largest P interaction after the anchors is
+fr_addr_anchor x txt_len at 0.015.
+
+RULE PROBES (rule-probes.csv; pair level, all shortlist pairs, model = xgb_noN)
+-----------------------------------------------------------------------------
+condition                                        groups  true EINs  precision
+fr_addr_anchor > 0                                  199       151      68.9%
+  ... and model top pick                            182       150      82.4%
+  ... and an exact-name row                          35        31      88.6%
+  ... and sole anchored EIN at the address          139       108      77.7%
+  ... and several anchored EINs                      60        43      53.8%
+only exact-name EIN in the list                      81        54      66.7%
+exact-name collision (>=2 exact EINs) & zip5 equal   36        24      12.9%
+exact-name collision, zip5 differs                   95        26       0.05%
+fr_grantee_prior > 0, model top pick                215       160      74.4%
+sib_added                                           174         0       0%
+kw_booster y_only                                   117         0       0%
+arm y_only & operating twin in list                  83         7       3.4%
+both names arm-shaped                                53        33       8.4%
+
+PROBLEM MAP (xgb_noN, free mode; util = YES at the utility point t=0.807, m=0.05)
+-------------------------------------------------------------------------------
+region                          groups  cascade right  model top1 right  util YES (wrong)
+NONE (no org)                       81        -                -            2 (2)
+linkable, not retrieved             42        0                0            1 (1)
+recoverable, true at rule rank 1   227      207              216          135 (0)
+recoverable, true at rank 2+        73        0               54           15 (1)
+recoverable, true outside shortlist 12      0                0            1 (1)
+
+Handles well:
+* Re-picks: 54 of 73 groups where the true EIN is not the rule's #1 are re-picked
+  correctly (cascade 0). Typical: system vs campus/branch, parent vs foundation
+  (University of Delaware, Duke, Howard, Emory; ACLU Foundation of Virginia;
+  City of Hope), misspelled renderings (Bone Morrow Fndtn).
+* Anchored identities (an address anchor exists): 162/176 top1, 114 of 154 utility YES.
+* Pass A1 name+zip5 (53/54), D1 acronym (6/6). Token passes improve the most:
+  B1 93 -> 121, B2 20 -> 35, C1 17 -> 29 right picks.
+* 2+ exact-name collisions: 46 -> 61 right picks.
+Handles badly:
+* NONE groups: reject95 only routes 20 groups to NO (14.8% of non-linkable) at
+  95% reject precision. The pair model has no notion of "nobody in the list";
+  group-level cues (Q family) carry 2% of the SHAP. A group-level abstain model
+  (02-choice) is needed for this.
+* Linkable-but-not-retrieved (42) and true-outside-shortlist (12): unreachable;
+  they produce 3 of the 5 wrong utility YES.
+* Crowded lists: groups with 4+ close candidates are 18/29 right (cascade 4/29),
+  mean top p 0.21, so the model rightly keeps them in review.
+* Wrong YES at the utility point (5): PFI-5bb9eebeffe7d63a VANDERBILT UNIVERSITY -
+  VANDERBILT CHILDREN'S HOSPITAL -> Vanderbilt University (true: VUMC);
+  PFI-b8e7fba25030a57e DESTINY VALEZ CO RIDER UNIVERSITY (an individual) -> Rider
+  University; PFI-c5f8254f1f6bcba8 FULMER LIBRARY FOUNDATION -> Fulmer Library Fund
+  (true EIN not retrieved); PFI-d4ba9c5e350b7e7c CONG KEHILATH YAKOV -> Camp
+  Kehilath Yakov (true EIN outside shortlist); PFI-dedeecf19a59d56c OMAHA NORTH HIGH
+  SCHOOL (not exempt) -> its foundation. At p95 add PFI-4104b53d63c00766 PROJECT
+  PROSPER INC (exact-name twin, other EIN) and PFI-fd53290514d8fd69 KHAL CHASIDEI
+  CHERNOBYL -> Khal Chasidei Skwera. Pattern: c/o-person and school-vs-foundation
+  renderings, and true EIN not in the list.
+
+CASES BY GRANT_ID (full list with EINs: cases-vs-cascade.csv)
+--------------------------------------------------------------
+xgb_noN top pick right, cascade pick wrong (73): grant_id | grant name | model pick (right) | cascade pick (wrong)
+PFI-022de7eeda8ee438 LAWYERS CLEARINGHOUSE | ...ON AFFORDABLE HOUSING AND HOMELESSNESS INC | LAWYERS CLEARINGHOUSE
+PFI-03dfd4d6f875a68d VISTA CENTER | VISTA CENTER FOR THE BLIND... | VISTA CENTER FOUNDATION
+PFI-09c3216fcb412688 Valley Center Chamber | VALLEY CENTER CHAMBER OF COMMERCE | VALLEY CENTER ART ASSOCIATION
+PFI-09c6cdeee553e086 QUEEN CITY PREGANCY CENTER | QUEEN CITY PRC | ASSN FOR SYSTEMS MANAGEMENT QUEEN CITY
+PFI-110fd7648cd8d2a0 FRANCISCAN ALLIANCE FOUNDATION | ...FOUNDATION INC | FRANCISCAN ALLIANCE
+PFI-1733df20669af528 TOLEDO NW OHIO FOODBANK | TOLEDO NORTHWESTERN OHIO FOODBANK | MARITIME ACADEMY OF TOLEDO
+PFI-1e6b08b409f023de PHILADELPHIA SHAKESPEARE COMPANY | THE PHILADELPHIA SHAKESPEARE THEATRE | ...IN THE PARK
+PFI-276814013d8365c0 Thaddeus Stevens Foundation & College | THADDEUS STEVENS FOUNDATION | THADDEUS STEVENS HOUSING
+PFI-27a7e603ee70122e KIPP KC LEGACY HIGH SCHOOL | KIPP KANSAS CITY | KIPP KC SOAR
+PFI-2a2e0b862816e3f8 PARTNERS IN EDUCATION | SANTA BARBARA PARTNERS IN EDUCATION | PARTNERS IN EDUCATION
+PFI-2f12b15af8d5b28a AMERICAN RED CROSS - CENTRAL OKLAHOMA CHAPTER | ARC OF CENTRAL AND WESTERN OKLAHOMA | ARC ADAMS COUNTY CHAPTER
+PFI-2f921ace0d897217 Haven for Hope | HAVEN FOR HOPE OF BEXAR COUNTY | HAVEN FOR HOPE
+PFI-36420f41a3defc3e ROCK CITY CHURCH | ROCK CITY CHURCH | CROSS CITY CHURCH
+PFI-37878c7085390f21 BOY SCOUTS | BOY SCOUTS OF AMERICA | BOY SCOUTS
+PFI-3d52d0bda30d7df5 UNIVERSITY OF ARIZONA GALILEO CIRCLE | UNIVERSITY OF ARIZONA FOUNDATION | ...ALUMNI ASSOCIATION
+PFI-3dad16e30d29790d CENTER CITY RESIDENTS ASSOCIATION | ...OF PHILADELPHIA | CENTER CITY FOUNDATION
+PFI-3ed4072af42384d4 CHABAD AT CHESTNUT HILL | CHABAD CENTER AT CHESTNUT HILL | THE CHESTNUT HILL SCHOOL
+PFI-432b4901c0fccf82 NASHVILLE AQUATIC PROGRAM | NASHVILLE AQUATIC CLUB | NASHVILLE PUBLIC ACCESS DEFIBRILLATION PROGRAM
+PFI-4580f31aabd86cc7 BONE MORROW FNDTN | BONE MARROW AND CANCER FOUNDATION | BONE MORROW FOUNDATION
+PFI-463577b7458c3eb8 JUNIOR LEAGUE OF MIAMI | JUNIOR LEAGUE OF MIAMI | JUNIOR LEAGUE OF MIAMI FOUNDATION
+PFI-4845e23b2d6cc7f1 MASSACHUSETTS COMMUNITY OUTREACH | ...OUTREACH INITIATIVE | MASSACHUSETTS COMMUNITY THEATRE
+PFI-4905c73cede01f3a MESIVTA YESHIVA CHAIM | MESIVTA YESHIVA RABBI CHAIM BERLIN | RABBINICAL ACADEMY MESIVTA RCB
+PFI-4aedc5333f6df9c4 University of Chicago Urban Education Institute | UNIV OF CHICAGO URBAN LABS | HABITAT ... CAMPUS CHAPTER
+PFI-4c242cd6e38976ea DAYBREAK -DAYTON OH | DAYBREAK | DAYTON HOUSE OF HOSPITALITY
+PFI-4c93f618a15ef1a6 SAN RAMON VALLEY EDUCATION FOUNDATION- QUAIL RUN | SRV EDUCATION FOUNDATION | SRV EDUCATION FOUNDATION (other EIN)
+PFI-4e955a1450ade988 CHILDRENS HOME | CHILDRENS HOME SOCIETY INC | CHILDRENS HOME FOUNDATION
+PFI-53120cab35677c1a UNIVERSITY OF MISSISSIPPI | UNIVERSITY OF MISSISSIPPI | same name, other EIN
+PFI-5aa1ec0bf550fe68 UNIVERSITY OF DELAWARE MEN'S BASKETBALL | UNIVERSITY OF DELAWARE | same name, other EIN
+PFI-5d1191bfc3d26082 CITY OF HOPE - ORANGE COUNTY | CITY OF HOPE | CITY OF HOPE BECKMAN RESEARCH INSTITUTE
+PFI-5fd5b7bb5f851877 NEBRASKA METHODIST HOSPITAL FOUNDATION | same | NEBRASKA METHODIST HOSPITAL
+PFI-6a75ef0776f19d31 Hatzolah of Central Jersey | HATZOLAH EMERGENCY MEDICAL SERVICES INC | MESIVTA OF CENTRAL JERSEY
+PFI-6ae474b0b92720df DUKE UNIVERSITY - NICHOLAS SCHOOL | DUKE UNIVERSITY | CONGREGATION AT DUKE UNIVERSITY CHAPEL
+PFI-779362638e1786a7 Ability Food Charity | ABILITY FOUNDATION | AMPPIAH DAVIS FAMILY FDN ABILITY CHARITIES
+PFI-792c91f2144f37de RENSSELAER INSTITUTE | THE CAMPAIGN FOR RENSSELAER POLYTECHNIC INSTITUTE | RENSSELAER
+PFI-7b4c069afa4f88fd MT AIRY PCA | MT AIRY PRESBYTERIAN CHURCH | IWLA MT AIRY CHAPTER
+PFI-834232c07ead1247 BIRDSONG | BIRDSONG NATURE CENTER | BIRDSONG
+PFI-837bc26574b6040b EMORY GSP | EMORY UNIVERSITY | EMORY
+PFI-8a5bb94a8a0194d8 FRIENDS OF YOUTH SERVICES | YOUTH SERVICES OF GLENVIEW-NORTHBROOK | FRIENDS OF YOUTH FOUNDATION
+PFI-8a95f07488ee1e5b MICHIGAN LCV EDUCATION FUND | same | MICHIGAN LEAGUE OF CONSERVATION VOTERS INC
+PFI-8ef53aa87021d6f6 CADRE | COMMUNITY ASSET DEVELOPMENT REDEFINING CADRE | CADRE FOUNDATION
+PFI-8f04c9df4409c73b MULTIPLIER | MULTIPLIER FBO KITCHEN TABLE ADVISORS | MULTIPLIER
+PFI-941537d127233942 CATHOLIC CHARITIES | ...OF THE DIOCESE OF SPRINGFIELD | CATHOLIC CHARITIES
+PFI-959fcac0fb413458 UNIVERSITY OF PITTSBURGH GREENSBURG | UNIVERSITY OF PITTSBURGH PITTSBURGH | UNIVERSITY OF PITTSBURGH
+PFI-996c64c9c7a66f05 POOR CLARES OF PERPETUAL ADORATION | POOR CLARE NUNS OF PERPETUAL ADORATION | ...CANTON OHIO FOUNDATION
+PFI-a9f5ecb64172d076 AUXILLARY OF LENOX HILL HOSPITAL | LENOX HILL HOSPITAL | LENOX HILL BIKUR CHOLIM
+PFI-b199fc519fb65c81 BETTER HEALTH EAST BAY AKA ALTA BATES | BETTER HEALTH EAST BAY FOUNDATION | MEDICAL STAFF OF ALTA BATES
+PFI-b38477926659778c BENEDICTINE HEALTH FOUNDATION | BENEDICTINE SCHOOL ... FOUNDATION | BENEDICTINE HEALTH FOUNDATION
+PFI-b5ea299eb9e473f9 Miami University Hamilton | MIAMI UNIVERSITY CAMPUS KIDS | MIAMI UNIVERSITY FOUNDATION INC
+PFI-b7b5f8714137cc88 THE LEUKEMIA & LYMPHOMA SOCIETY RESEARCH FOUNDATION | same | LEUKEMIA & LYMPHOMA SOCIETY
+PFI-b954bca6519d288d QUAKER RIDGE CHARITY FUND | QUAKER RIDGE EMPLOYEE CHARITY FUND | QUAKER RIDGE GOLF CLUB
+PFI-bb5635afb85ddbc3 CONTEMPORARY ARTS MUSEUM | MUSEUM OF CONTEMPORARY ART | CONTEMPORARY ARTS FOUNDATION
+PFI-bbf9f1fe1de96ab3 HOWARD UNIVERSITY ENGINEERING FOUNDATION | HOWARD UNIVERSITY | HOWARD UNIVERSITY INTERNATIONAL
+PFI-bf91d886e39e7698 Cong Kahal Yeshaye Kerestur | CONG KAHAL JESHAJE OF KERESTUR | BE ER YESHAYE OF KERESTUR
+PFI-c01571d2d0c4b54e BETH EL | TEMPLE BETH EL | BETH EL SYNAGOGUE FOUNDATION
+PFI-c0c75c8169b6447b SANTA YNEZ HUMANE SOCIETY | SANTA YNEZ VALLEY HUMANE SOCIETY | SY VALLEY BOTANIC GARDEN FOUNDATION
+PFI-c0e7a28c394948af MAALOT | CONGREGATION SHIR HA MAALOT | MAALOT
+PFI-c10277ea07bd9cb7 UNION SETTLEMENT | UNION SETTLEMENT ASSOC | UNION SETTLEMENT FCU
+PFI-c4d9450988fdb5e3 FOOD BANK | REGIONAL FOOD BANK OF OKLAHOMA | THE FOOD BANK
+PFI-c5f4ab1a88ceea6c CITA RESCUE MISSION | CITA | CITY RESCUE MISSION
+PFI-c65d4786348333ed Kollel Vyoel Moshe of Boro Park | KHAL VYOEL MOSHE OF BORO PARK | YM-YWHA OF BORO PARK
+PFI-d264d1175f569e46 AIR FORCE AID SOCIETY INC | AIR FORCE AID SOCIETY | same name, other EIN
+PFI-d4594b642aef425d DALLAS SPCA | SPCA OF TEXAS | DALLAS MISSION FOR LIFE
+PFI-d7112df69ebdfbaa SPACE COAST SYMPHONY | SPACE COAST SYMPHONY ORCHESTRA | SPACE COAST RECOVERY
+PFI-debb00c15ecd7300 ACLU FOUNDATION | ACLU FOUNDATION OF VIRGINIA | AMERICAN CIVIL LIBERTIES UNION
+PFI-e30c54c4a8370f18 BRISTOL BOYS & GIRLS CLUB | BRISTOL BGC ASSOCIATION | BGC AND FAMILY CENTER OF BRISTOL
+PFI-e8533c86d2b25e83 THE UNITED WAY OF CENTRAL MARYLAND INC | same | same name, other EIN
+PFI-e936f4e0f2f2ac53 UNIVERSITY CITY EDUCATION FOUNDATION | UNIVERSITY CITY PUBLIC SCHOOLS EDUCATION FDN | UNIVERSITY CITY EAST
+PFI-e9a03c5de5d349cf MAKE A WISH FOUNDATION | ...OF EASTERN NORTH CAROLINA | MAKE-A-WISH
+PFI-ec82c64c62ec538c Ohio Health Foundation | OHIOHEALTH FOUNDATION INC | OHIOHEALTH
+PFI-ef461d109b851d56 GREATER WINDHAM REGION TEN-YEAR PLAN | WINDHAM REGIONAL COMMUNITY COUNCIL | WINDHAM REGION CHAMBER FDN
+PFI-f07428a9f1d82c68 THE MORRIS MUSEUM INC | MORRIS MUSEUM | THE MORRIS MUSEUM FOUNDATION
+PFI-f274d333b70289f9 Neighborhood Center of South Lake | FEED AND INSTRUCT THE HUNGRY NEIGHBORHOOD CENTER | FRIENDS OF SOUTH LAKE ATHLETICS
+PFI-f533184c29014805 AMERICAN FRIENDS ISRAEL PHILHARMONIC ORCHESTRA | AF OF THE ISRAEL PHILHARMONIC | AF OF THE ROYAL PHILHARMONIC
+
+Cascade pick right, xgb_noN top pick wrong (10): grant_id | grant name | cascade pick (right) | model pick (wrong)
+PFI-1a0732f35b15fbfe PAN AMERICAN HEALTH ORGANIZATION | PAHO | PAN AMERICAN HEALTH AND EDUCATION FOUNDATION
+PFI-3354a975974e2a2c HOLY ROSARY CHURCH | OUR LADY OF THE HOLY ROSARY ... PARISH | ... CATHOLIC SCHOOL
+PFI-4104b53d63c00766 PROJECT PROSPER INC | PROJECT PROSPER (208936475) | PROJECT PROSPER (450491407)
+PFI-a5569860f5a3aaed ADVOCACY INSTITUTE | ADVOCACY INSTITUTE | ADVOCACY INCORPORATED
+PFI-adb108a6e37cc797 LEUKEMIA AND LYMPHOMA - BAY AREA CHAPT | LEUKEMIA & LYMPHOMA SOCIETY | AM. COMMITTEE FOR THE WEIZMANN INST BAY AREA
+PFI-c6f47c378aa33f68 JUMPSTART COALITION FOR PERSONAL FINANCIAL LITERACY | same (954786239) | same name (223743460)
+PFI-d8bb7aeac0d1523a OSU CHABAD- SCHOTTENSTEIN HOUSE | CHABAD ON CAMPUS AT OSU | LORI SCHOTTENSTEIN CHABAD CENTER
+PFI-e6fe47d75fe9b72b ST MARTIN'S CHURCH | ST MARTINS BYTHELAKE CHURCH | ST MARTINS BY THE LAKE EPISCOPAL CHURCH
+PFI-e9c99396391a1c87 UNIVERSITY OF MN | UNIV OF MN | UNIV OF MN FOUNDATION
+PFI-ea4b93f056179d34 Arlington FFA Booster Club | ARLINGTON HIGH FFA-AG BOOSTER CLUB | TAYLOR FFA BOOSTER CLUB
+Most of these are left at low p (8 of 10 below 0.6) and stay in review; exact-name
+twins (Project Prosper, Jumpstart) are the costly kind.
+
+PROPOSED RULES / GENOME DIFFS (support >= 15 groups; pair-level probes; in-sample, verify on the next draw)
+-------------------------------------------------------------------------------------------------------
+1. PROMOTE on a sole address anchor: fr_addr_anchor > 0 on the candidate AND it is
+   the only anchored EIN at the identity's addresses (q_addr_anchor_eins = 1):
+   139 groups, 77.7% precision as a pair rule; when it is also the model's top pick,
+   82%. Not 95% on its own: use it as a strong support term, and promote only with
+   exact name or street agreement (anchor + exact-name row: 35 groups, 88.6%).
+2. EXACT-NAME COLLISION TIEBREAK: when >= 2 candidates carry the exact grant name,
+   drop name similarity as evidence and decide on zip5/street/BMF status; an
+   exact-name twin outside the grant's zip5 is the true EIN in 26 of 54,181 pairs
+   (0.05%). This is the single largest interaction in the boosted model.
+3. HARD DEMOTE sib_added and kw_booster == y_only (0 true EINs in 174 and 117
+   groups; consistent with RULE-RELIABILITY.csv). xgb_noN still ranks such a
+   candidate first in 10 + 10 groups; multiplying their p by 0.01 after the model
+   adds +1 top1 group, raises p90 recall 59.9 -> 64.1 and reject95 20 -> 23 NO
+   (post-hoc check, not in RESULTS.csv).
+4. DROP the rule score as an input to any learned re-ranker (and do not build on
+   the rule rank): it costs 3.7 points of top1 and 19 auto-accepts at p95 here.
+5. Do NOT add an "arm while operating twin is in the list" demote: 83 groups, 7
+   true EINs, same rate as arm without a twin; no SHAP interaction supports it.
+
+VERDICT
+-------
+A pointwise boosted model on raw evidence (xgb_noN, no cascade outputs) is a clear
+improvement over the cascade on this frame: top-1 accuracy 76.3% vs 58.5%, and at
+95% precision it auto-accepts 166 of 435 MAYBE groups (159 right, recall 44.9%) where
+the cascade accepts 23. Keep-pick (no re-pick, the conservative shipping form)
+still promotes 142 groups at 95%. The gain is real but the evidence is limited:
+~70 linkable groups per fold, thresholds picked on the evaluated sample, labels
+model-made and not independent of the cascade's top candidate, and no locked
+holdout. The next fresh labelled draw is the holdout; the p95 figure needs it
+before any auto-accept ships. The pair model is weak at NONE / reject (14.8%
+specificity at 95% reject precision); combine it with a group-level abstain model.
+Monotone constraints do not buy anything; a 20-feature model loses ~10 points of p95
+recall. ranger reaches the same p95 point, so the gain comes from the features
+(place, anchors, BMF status, exact-name crowding), not from boosting as such.
+
+FILES (data-dev/model-lab/03-boosting/)
+------
+REPORT.txt, KEY-FEATURES.csv (top 20 SHAP features of xgb_noN + rule probes),
+oof_predictions.csv (xgb_noN: grant_id, ein, p, label, fold),
+eval-all-variants.csv, overfit-check.csv, rule-probes.csv, cases-vs-cascade.csv,
+decisions-xgb_noN-utility.csv, shap-xgb_{all,noN,top20,top20_noN}.csv,
+shap-interactions-xgb_{noN,top20_noN}.csv, analysis-out.txt (full printout),
+fit_*.rds (OOF p, OOF SHAP, tuning), log_*.txt, common.R, run_variant.R,
+run_ranger.R, analyze.R.

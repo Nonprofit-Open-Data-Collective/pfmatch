@@ -1,0 +1,26 @@
+feature,weight,direction,support,precision,top_precision,top_groups,level,sign_stable_folds,sparse_folds,family,description
+fr_addr_anchor,0.3008,+ (supports),199,,0.877,171,pair,5,5,P,log1p(YES identities at the same street+ZIP key that matched this EIN) -- the triangulation anchor as a feature
+q_rule_margin,0.2815,+ (supports),309,,,,group,5,1,J,Top minus runner-up rule score among non-vetoed candidates
+q_n_cand_eins,-0.212,- (demotes),433,,,,group,5,4,J,"log1p(distinct candidate EINs for the identity, full candidate set)"
+q_rule_gap_top,-0.207,- (demotes),405,,0.742,225,pair,5,5,J,Identity's top rule score minus this EIN's
+kw_foundation=x_only,-0.1904,- (demotes),51,0.0061,0.964,28,pair,5,0,B,"Keyword group on each name: FOUNDATION, FDN, FUND, ENDOWMENT, TRUST [level x_only]"
+kw_foundation=both,0.1868,+ (supports),56,0.1667,0.964,28,pair,5,5,B,"Keyword group on each name: FOUNDATION, FDN, FUND, ENDOWMENT, TRUST [level both]"
+q_n_same_zip_eins,-0.1695,- (demotes),346,,,,group,5,0,J,log1p(candidate EINs with ZIP5 agreement)
+tok_subset_x,0.1695,+ (supports),244,0.0722,0.889,90,pair,5,5,A,Every grant token is in the reference name
+ein_n_rows,0.164,+ (supports),433,,0.44,216,pair,5,5,F,log1p(reference rows for this EIN) (augmented renderings)
+q_n_same_city_eins,-0.1628,- (demotes),347,,,,group,5,0,J,log1p(candidate EINs with a row in the grant's city)
+tok_subset_y,0.1562,+ (supports),272,0.0661,0.725,102,pair,5,0,A,Every reference token is in the grant name
+kw_foundation=y_only,-0.1548,- (demotes),284,0.0319,0.9,20,pair,5,0,B,"Keyword group on each name: FOUNDATION, FDN, FUND, ENDOWMENT, TRUST [level y_only]"
+pur_cov,0.1546,+ (supports),163,,0.574,101,pair,5,5,P,IDF containment of the grant purpose in the candidate's mission/program/NTEE text (pf_purpose_coverage); 0 when undefined
+txt_n_programs,0.1516,+ (supports),395,,0.417,211,pair,5,5,P,log1p(program services reported)
+cmp_street,0.1509,+ (supports),260,,0.833,150,pair,5,5,N,npmatch street similarity
+name_freq_x,-0.1472,- (demotes),191,,,,group,5,0,I,log1p(reference rows with exactly the grant name_key) (0 = not in the reference)
+rule_score,0.1452,+ (supports),433,,0.742,225,pair,5,2,N,Current hier rule score (base column)
+sim_raw_jw,0.1382,+ (supports),433,,0.578,251,pair,5,0,D,"Jaro-Winkler on the raw names (uppercased, punctuation removed)"
+q_top_score,-0.1381,- (demotes),433,,,,group,5,0,J,Identity's top rule score
+bmf_affiliation=independent,0.135,+ (supports),426,0.0685,0.966,29,pair,5,0,K,Affiliation code: independent / central / subordinate / other / missing [level independent]
+stnum_state=x_missing,0.1299,+ (supports),10,0.0615,1,17,pair,5,0,G,Agreement on the house number (PO box number for boxes) [level x_missing]
+pass=C1-name-any,-0.1298,- (demotes),115,0.0114,0.905,21,pair,5,0,N,Cascade pass that produced the candidate (base column) [level C1-name-any]
+state_eq,0.1278,+ (supports),425,0.0418,0.87,23,pair,5,0,G,State equal
+geo_state,0.1278,+ (supports),425,0.0418,0.87,23,pair,5,0,N,geo credit: state
+txt_has_program,0.1235,+ (supports),395,0.1171,0.794,63,pair,5,5,P,The candidate reports program services

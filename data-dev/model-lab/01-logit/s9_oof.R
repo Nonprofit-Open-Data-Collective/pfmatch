@@ -1,0 +1,6 @@
+source("C:/Users/jdlec/Dropbox/00 - URBAN/00-GITHUB/pfmatch/data-dev/model-lab/01-logit/lib.R")
+r <- readRDS(file.path(OUT, "fit_ridge_all.rds"))
+C <- readRDS(file.path(OUT, "cache_X.rds"))
+o <- cbind(r$oof, fold = C$fold, label = C$y)
+fwrite(o[, .(grant_id, ein, p = signif(p, 6), fold)], file.path(OUT, "oof_predictions.csv"))
+cat(nrow(o), "rows\n")

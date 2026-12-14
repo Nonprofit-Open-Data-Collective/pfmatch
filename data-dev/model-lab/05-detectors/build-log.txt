@@ -1,0 +1,109 @@
+== detector measurement (435 gold groups; base NONE rate 0.186 )
+                 flag fires  none none_rate not_exempt individual unfindable linkable_lost base_rate
+               <char> <int> <int>     <num>      <int>      <int>      <int>         <int>     <num>
+ 1:          d_person    15     9     0.600          1          8          0             6     0.186
+ 2:   d_person_co_edu     4     4     1.000          0          4          0             0     0.186
+ 3:   d_scholar_words     2     2     1.000          0          2          0             0     0.186
+ 4:   d_public_school    20    19     0.950         18          1          0             1     0.186
+ 5:     d_public_univ     9     5     0.556          2          3          0             4     0.186
+ 6:         d_library     5     3     0.600          3          0          0             2     0.186
+ 7:      d_gov_agency    13    10     0.769         10          0          0             3     0.186
+ 8:     d_public_body    41    33     0.805         29          4          0             8     0.186
+ 9: d_team_no_booster     4     1     0.250          1          0          0             3     0.186
+10:          d_church    34     9     0.265          0          0          9            25     0.186
+11:       d_pta_state    12    10     0.833          0          0         10             2     0.186
+12:        d_business     6     0     0.000          0          0          0             6     0.186
+13:  d_private_school    10     3     0.300          1          0          2             7     0.186
+14:    d_support_word   119    15     0.126          0          0         15           104     0.186
+15:    d_no_good_cand    50    15     0.300         11          2          2            35     0.186
+d_n_hi90 >= log1p(0+1): fires 282, NONE rate 0.138
+d_n_hi90 >= log1p(1+1): fires 162, NONE rate 0.160
+d_n_hi90 >= log1p(2+1): fires 113, NONE rate 0.177
+d_n_hi90 >= log1p(3+1): fires 87, NONE rate 0.207
+
+== NONE coverage by verdict (old cue / new cue / either)
+             verdict     n   old   new either
+              <char> <int> <int> <int>  <int>
+1: NO_ORG_NOT_EXEMPT    39    11    30     30
+2: NO_ORG_UNFINDABLE    30     1    19     19
+3: NO_ORG_INDIVIDUAL    12     7    11     11
+
+== flags firing on linkable groups (possible false alarms)
+Key: <grant_id>
+                grant_id                                                   name_x d_public_body d_church d_person d_pta_state d_team_no_booster
+                  <char>                                                   <char>         <int>    <int>    <int>       <int>             <int>
+ 1: PFI-00f9412d3474b3ad                  IRVINGTON ON HUDSON PRESBYTERIAN CHURCH             0        1        0           0                 0
+ 2: PFI-11f47e62b5ad5dd3                                ST MARY'S CATHOLIC CHURCH             0        1        0           0                 0
+ 3: PFI-120b426e6bdcd7fb             DANVILLE CHURCH & COMMUNITY TUTORIAL PROGRAM             0        1        0           0                 0
+ 4: PFI-1b1f3adb1db7c96c                             CRESCENTA VALLEY HIGH SCHOOL             1        0        0           0                 0
+ 5: PFI-231be3d7151c738b            ST VINCENT DE PAUL SOCIETY ARCHDIOCESE OF N O             0        1        0           0                 0
+ 6: PFI-2ca93ef072f8ac85                                       HOLY FAMILY CHURCH             0        1        0           0                 0
+ 7: PFI-323089fad07ea508              FIRST UNITED METHODIST CHURCH OF BLAIRSTOWN             0        1        0           0                 0
+ 8: PFI-3354a975974e2a2c                                       HOLY ROSARY CHURCH             0        1        0           0                 0
+ 9: PFI-36420f41a3defc3e                                         ROCK CITY CHURCH             0        1        0           0                 0
+10: PFI-3a024ee9c977fba6                          EL DORADO PARK COMMUNITY CHURCH             0        1        0           0                 0
+11: PFI-3f94067a526ba313           PTA MARYLAND CONGRESS OF PARENT & TEACHERS INC             0        0        0           1                 0
+12: PFI-4905c73cede01f3a                                    MESIVTA YESHIVA CHAIM             0        1        0           0                 0
+13: PFI-4c90f2fb8b1f5397                                             ANSHEI SFARD             0        0        1           0                 0
+14: PFI-4fd26c4cdd353fe6                                           HOCHMAT SHLOMO             0        0        1           0                 0
+15: PFI-53120cab35677c1a                                UNIVERSITY OF MISSISSIPPI             1        0        0           0                 0
+16: PFI-5aa1ec0bf550fe68                  UNIVERSITY OF DELAWARE MEN'S BASKETBALL             0        0        0           0                 1
+17: PFI-63007f0fadc0fb54 LOAVES & FISHES FOOD CUPBOARD CO UNITED METHODIST CHURCH             0        1        0           0                 0
+18: PFI-670fde99d8d856e2                                      Sacred Heart Church             0        1        0           0                 0
+19: PFI-6e8ca13fe52b7054                                 CITY CULTURAL COMMISSION             1        0        0           0                 0
+20: PFI-74de68caeaff2778                                     UNIVERSITY OF ALASKA             1        0        0           0                 0
+21: PFI-837bc26574b6040b                                                EMORY GSP             0        0        1           0                 0
+22: PFI-88a837eb6d3e5e8b       BOARD OF TRUSTEES OF THE BRIDGEPORT PUBLIC LIBRARY             1        0        0           0                 0
+23: PFI-8cfc692aefd8f83e                                             STEVE'S CAMP             0        0        1           0                 0
+24: PFI-8e0034f94b26564e                                      Saint Mary's Church             0        1        0           0                 0
+25: PFI-8fec561983227be3                                       NYRR TEAM FOR KIDS             0        0        0           0                 1
+26: PFI-944e83f7f8c0b884                                   PTA MINNESOTA CONGRESS             0        0        0           1                 0
+27: PFI-959fcac0fb413458                      UNIVERSITY OF PITTSBURGH GREENSBURG             1        0        0           0                 0
+28: PFI-978e5130b934d518                               ACRES OF HOPE MINISTRY INC             0        1        0           0                 0
+29: PFI-9ddc18857d0e7558                                             TOVA UVRUCHA             0        0        1           0                 0
+30: PFI-a363e1c2e48cde0b                            CONG BETH MIDRASH YAM HATORAH             0        1        0           0                 0
+31: PFI-a64d9c9de42c907e                                     FIRST BAPTIST CHURCH             0        1        0           0                 0
+32: PFI-ac9b34e373759f7d                       NEW LIFE BAPTIST CHURCH OF OWENSBO             0        1        0           0                 0
+33: PFI-aeab33e522f5d72a                                   NEW LIFE E FREE CHURCH             0        1        0           0                 0
+34: PFI-b611736b123b2fd1                                   UNITED KALIVER YESHIVA             0        1        0           0                 0
+35: PFI-c01571d2d0c4b54e                                                  BETH EL             0        1        0           0                 0
+36: PFI-cd6c8eb18cd3deea                                    CONGREGATION KOL EMET             0        1        0           0                 0
+37: PFI-d4ba9c5e350b7e7c                                      CONG KEHILATH YAKOV             0        1        0           0                 0
+38: PFI-d6d2ca47b182fb3d                                            Campus Church             0        1        0           0                 0
+39: PFI-de2139fa4a3b5c13                                   Junior Football League             0        0        0           0                 1
+40: PFI-de27c27b00ddd0f6                             MOON TOWNSHIP PUBLIC LIBRARY             1        0        0           0                 0
+41: PFI-e6fe47d75fe9b72b                                       ST MARTIN'S CHURCH             0        1        0           0                 0
+42: PFI-e9c99396391a1c87                                         UNIVERSITY OF MN             1        0        0           0                 0
+43: PFI-f27a8c1ee038add3                                           TEHILLAT NAAVA             0        0        1           0                 0
+44: PFI-f7fe74c30dcd492a           FIRST PRESBYTERIAN CHURCH OF ARLINGTON HEIGHTS             0        1        0           0                 0
+                grant_id                                                   name_x d_public_body d_church d_person d_pta_state d_team_no_booster
+                  <char>                                                   <char>         <int>    <int>    <int>       <int>             <int>
+
+== NONE groups with no cue at all
+              verdict                                 name_x d_n_hi90 d_best_cmp
+               <char>                                 <char>    <num>      <num>
+ 1: NO_ORG_UNFINDABLE           South Florida Rescue & Rehab        0  0.8931702
+ 2: NO_ORG_UNFINDABLE         ALLEGHENY HIGHLANDS TRIAL CLUB        0  0.8648148
+ 3: NO_ORG_NOT_EXEMPT                 Enfield Youth Services        0  0.8742424
+ 4: NO_ORG_UNFINDABLE                                  NAACP        9  1.0000000
+ 5: NO_ORG_UNFINDABLE       AMERICAN FAMILY ASSOC FOUNDATION      340  1.0000000
+ 6: NO_ORG_UNFINDABLE        ST MATTHEWS COMMUNITY PRESCHOOL        0  0.7500000
+ 7: NO_ORG_NOT_EXEMPT                          TRI COMMUNITY        1  1.0000000
+ 8: NO_ORG_UNFINDABLE                   QUERENCIA FOUNDATION        2  1.0000000
+ 9: NO_ORG_NOT_EXEMPT               VCA OF NORTHERN COLORADO        0  0.6000000
+10: NO_ORG_UNFINDABLE            SOLOMON SCHECTER DAY SCHOOL        2  1.0000000
+11: NO_ORG_UNFINDABLE                 AMERICAN JEWISH CENTER        0  0.8928854
+12: NO_ORG_UNFINDABLE   NORTH SHORE YOUTH SOCCER ASSOCIATION        1  1.0000000
+13: NO_ORG_NOT_EXEMPT                   MARIN HEALTH RACOONS        0  0.8666667
+14: NO_ORG_NOT_EXEMPT              URBAN YOUTH COLLABORATIVE        1  1.0000000
+15: NO_ORG_NOT_EXEMPT     FREELANCE LEAGUE OF NORTH CAROLINA        0  0.6000000
+16: NO_ORG_NOT_EXEMPT           ST MARY SCHOOL LAKE LEELANAU        0  0.8700000
+17: NO_ORG_NOT_EXEMPT                WEST TENNESSEE STEM HUB        0  0.8902746
+18: NO_ORG_UNFINDABLE        KIRK DAY SCHOOL HIGHLANDER FUND        1  0.9500000
+19: NO_ORG_UNFINDABLE St Johns Catholic Church Building Fund        1  0.9074074
+20: NO_ORG_INDIVIDUAL                         WIELAND FAMILY        2  1.0000000
+21: NO_ORG_NOT_EXEMPT                   JEWISH STUDENT UNION        1  1.0000000
+              verdict                                 name_x d_n_hi90 d_best_cmp
+               <char>                                 <char>    <num>      <num>
+
+wrote candidates_r2.rds: 74151 rows, 239 cols; 20 detector columns

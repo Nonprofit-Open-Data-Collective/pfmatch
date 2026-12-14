@@ -1,0 +1,33 @@
+base 03: AUC(top right) raw top_p 0.901 | head core 0.896 | head core+detectors 0.911
+           variant  top1 p95_yes p95_wrong p95_rec p90_rec util_yes util_wrong rej95_no rej95_prec keep_p95_yes keep_rej95_no
+            <char> <num>   <int>     <int>   <num>   <num>    <int>      <int>    <int>      <num>        <int>         <int>
+1:         base_03 76.27     166         7   44.92   59.89      154          5       20      95.00          142             3
+2: abstain_core_03 76.27     132         6   35.59   59.32      128          5        6     100.00          125             3
+3:  abstain_det_03 76.27     160         8   42.94   63.84      135          3       62      95.16          137             4
+                 term         beta         sd same_sign
+               <char>        <num>      <num>     <int>
+ 1:            lg_top  1.348201280 0.08625855         5
+ 2:               gap  0.763075019 0.12610219         5
+ 3:       (Intercept)  0.737746399 0.07654926         5
+ 4:   d_public_school -0.588262000 0.04072624         5
+ 5:           old_gov -0.558122459 0.02688427         5
+ 6:   d_person_co_edu -0.528776487 0.13890726         5
+ 7:     d_public_body -0.480916196 0.11115125         5
+ 8:          d_n_hi90 -0.433100638 0.14475616         5
+ 9:       d_pta_state -0.366611342 0.03691275         5
+10:        d_best_cmp  0.350869583 0.10756980         5
+11:      d_gov_agency  0.235233000 0.09327149         5
+12:   d_scholar_words -0.217635381 0.04554191         5
+13:          d_church -0.214159560 0.05239397         5
+14:         old_indiv  0.189405359 0.16586973         4
+15:                ln  0.150232748 0.15460172         4
+16:    d_person_score -0.136839071 0.06485969         5
+17:  d_private_school -0.135566402 0.04323234         5
+18:     d_public_univ  0.135225052 0.03532201         5
+19:         d_library -0.122352349 0.12048829         4
+20:        old_person  0.064365159 0.07825764         4
+21: d_team_no_booster  0.051600880 0.10158665         3
+22:    d_support_word -0.028732227 0.08093220         3
+23:        rt_unknown  0.009896386 0.10033417         3
+                 term         beta         sd same_sign
+               <char>        <num>      <num>     <int>

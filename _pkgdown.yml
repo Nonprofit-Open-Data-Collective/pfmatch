@@ -134,6 +134,14 @@ reference:
   - pf_drop_self_matches
   - pf_sibling_guard
   - pf_sibling_words
+  - pf_recipient_kind
+  - pf_not_exempt_guard
+  - pf_rerank_maybe
+  - pf_address_anchors
+  - pf_anchor_key
+  - pf_promote_context
+  - pf_promote_maybe
+  - pf_refine_config
   - pf_status
   - pf_result_tiers
   - pf_crosstab

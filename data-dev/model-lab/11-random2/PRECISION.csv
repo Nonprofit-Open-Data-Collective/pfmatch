@@ -1,0 +1,9 @@
+head,mode,set,accepted,labelled,wrong,precision,err_upper95
+r3,keep pick,MAYBE only,120,115,3,97.4,6.6
+r3,keep pick,all tiers,133,126,3,97.6,6
+r3,free,MAYBE only,122,116,4,96.6,7.7
+r3,free,all tiers,135,127,4,96.9,7.1
+r4,keep pick,MAYBE only,146,138,4,97.1,6.5
+r4,keep pick,all tiers,159,149,4,97.3,6
+r4,free,MAYBE only,135,128,4,96.9,7
+r4,free,all tiers,148,139,4,97.1,6.5

@@ -1,0 +1,10 @@
+system,top1,yes,wrong_yes,yes_prec,yes_prec_upper_err,recall,no,no_loss,no_prec,auto
+cascade (current replay),56.3,6,2,66.7,72.9,2.6,2,1,50,8
+cascade + re-rank R1-R3,64.2,6,1,83.3,58.2,3.3,2,1,50,8
+cascade + R1-R3 + P4 promote,64.2,33,4,87.9,25.6,19.2,2,1,50,35
+"cascade + routes (public school, person c/o)",56.3,6,2,66.7,72.9,2.6,11,2,81.8,17
+xgb promote p95 (free),77.5,75,9,88,20,43.7,0,0,,75
+xgb promote utility (free),77.5,68,9,86.8,22,39.1,0,0,,68
+xgb promote p95 (keep pick),56.3,57,5,91.2,17.6,34.4,0,0,,57
+two heads: xgb p95 + reject head,77.5,75,9,88,20,43.7,18,2,88.9,93
+two heads: keep pick + reject head,56.3,57,5,91.2,17.6,34.4,19,2,89.5,76

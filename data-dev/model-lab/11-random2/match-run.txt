@@ -1,0 +1,8 @@
+08:34:36 identities: 400 (NA=400)
+08:34:47 frozen frame: 2269 grant rows for the 400 identities
+08:34:49 pf_prepare: 400 identities (400 of the 400 gold ids reproduced)
+08:38:13 recovery keys built in 2.2 min
+08:50:04 matched in 11.8 min
+08:50:04 pairs: 120044 rows, 400 identities, 96346 distinct EINs
+08:50:04 current tiers: MAYBE=378 YES=15 NO=7
+08:50:24 done in 15.8 min

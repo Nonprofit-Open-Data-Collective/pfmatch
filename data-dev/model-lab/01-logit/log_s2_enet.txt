@@ -1,0 +1,32 @@
+Warning message:
+package 'xgboost' was built under R version 4.4.3 
+X: 74151 333 
+  fold 1 lambda=0.002 alpha=0.5 nz=105 top1=0.937
+  fold 2 lambda=0.002 alpha=0.5 nz=116 top1=0.902
+  fold 3 lambda=0.002 alpha=0.5 nz=105 top1=0.966
+  fold 4 lambda=0.002 alpha=0.5 nz=107 top1=0.897
+  fold 5 lambda=0.002 alpha=0.5 nz=104 top1=0.864
+     fold lambda alpha         ll      top1
+    <int>  <num> <num>      <num>     <num>
+ 1:     1  0.020   0.5 0.06112364 0.8140318
+ 2:     1  0.006   0.5 0.04714498 0.8512426
+ 3:     1  0.002   0.5 0.04200280 0.8714510
+ 4:     2  0.020   0.5 0.06195765 0.8041289
+ 5:     2  0.006   0.5 0.04895677 0.8541047
+ 6:     2  0.002   0.5 0.04491595 0.8921297
+ 7:     3  0.020   0.5 0.06099808 0.8208919
+ 8:     3  0.006   0.5 0.04827749 0.8414894
+ 9:     3  0.002   0.5 0.04396709 0.8840668
+10:     4  0.020   0.5 0.05815589 0.8309343
+11:     4  0.006   0.5 0.04457327 0.8522789
+12:     4  0.002   0.5 0.03834812 0.9105389
+13:     5  0.020   0.5 0.05867820 0.8188954
+14:     5  0.006   0.5 0.04547663 0.8720112
+15:     5  0.002   0.5 0.03956090 0.9095976
+    variant  top1 free_p95_rec free_p95_n free_p90_rec free_p90_n free_util_rec
+     <char> <num>        <num>      <int>        <num>      <int>         <num>
+1: enet_all  77.4        42.94        160         56.5        221          38.7
+   free_util_wrong free_rej95_n keep_p95_rec keep_p90_rec keep_rej95_n
+             <int>        <int>        <num>        <num>        <int>
+1:               5            6        38.14        50.28            5
+secs 1941.156 

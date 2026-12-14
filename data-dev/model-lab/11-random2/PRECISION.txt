@@ -1,0 +1,48 @@
+labelled 190 of 190 accepted; verdicts: ORG_FOUND=175 NO_ORG_UNFINDABLE=2 UNRESOLVED=13 
+== precision on simple random draw 2 (UNRESOLVED dropped) ==
+     head      mode        set accepted labelled wrong precision err_upper95
+   <char>    <char>     <char>    <int>    <int> <int>     <num>       <num>
+1:     r3 keep pick MAYBE only      120      115     3      97.4         6.6
+2:     r3 keep pick  all tiers      133      126     3      97.6         6.0
+3:     r3      free MAYBE only      122      116     4      96.6         7.7
+4:     r3      free  all tiers      135      127     4      96.9         7.1
+5:     r4 keep pick MAYBE only      146      138     4      97.1         6.5
+6:     r4 keep pick  all tiers      159      149     4      97.3         6.0
+7:     r4      free MAYBE only      135      128     4      96.9         7.0
+8:     r4      free  all tiers      148      139     4      97.1         6.5 
+wrong on MAYBE, head r3 (either mode):
+Key: <grant_id>
+               grant_id                                   recip_name
+                 <char>                                       <char>
+1: PFI-382a8f0cf84e1cb7      FIRST PRESBYTERIAN CHURCH OF NEW CANAAN
+2: PFI-4dd9dc7021e5865a     SUICIDE PREVENTION FOUNDATION OF AMERICA
+3: PFI-894d8cfae91d3fd5                                     CAMP LEO
+4: PFI-cc5af9305e1b4572                   INSPIRING MINDS YOUNGSTOWN
+5: PFI-d1a2e011aa2d2c96 SONOMA STATE UNIVERSITY (GREEN MUSIC CENTER)
+             verdict      pick correct_ein confidence
+              <char>    <char>      <char>     <char>
+1: NO_ORG_UNFINDABLE 060885172                 medium
+2: NO_ORG_UNFINDABLE 133393329                    low
+3:         ORG_FOUND 911676490   570882925       high
+4:         ORG_FOUND 261429323   824558120     medium
+5:         ORG_FOUND 680338225   990157509     medium 
+wrong on MAYBE, head r4 (either mode):
+Key: <grant_id>
+               grant_id                                   recip_name
+                 <char>                                       <char>
+1: PFI-382a8f0cf84e1cb7      FIRST PRESBYTERIAN CHURCH OF NEW CANAAN
+2: PFI-4dd9dc7021e5865a     SUICIDE PREVENTION FOUNDATION OF AMERICA
+3: PFI-894d8cfae91d3fd5                                     CAMP LEO
+4: PFI-8a72664936bd8e9c                CADDIE SCHOLARSHIP FOUNDATION
+5: PFI-8e461618b88b825f       TOLEDO ZOOLOGICAL SOCIETY - TOLEDO ZOO
+6: PFI-cc5af9305e1b4572                   INSPIRING MINDS YOUNGSTOWN
+7: PFI-d1a2e011aa2d2c96 SONOMA STATE UNIVERSITY (GREEN MUSIC CENTER)
+             verdict      pick correct_ein confidence
+              <char>    <char>      <char>     <char>
+1: NO_ORG_UNFINDABLE 060885172                 medium
+2: NO_ORG_UNFINDABLE 133393329                    low
+3:         ORG_FOUND 911676490   570882925       high
+4:         ORG_FOUND 136166011   136100835        low
+5:         ORG_FOUND 341963509   344440256     medium
+6:         ORG_FOUND 261429323   824558120     medium
+7:         ORG_FOUND 680338225   990157509     medium 

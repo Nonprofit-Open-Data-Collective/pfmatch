@@ -18,7 +18,9 @@ pf_link(
   verbose = TRUE,
   variant_screen = FALSE,
   variant_scope = c("unresolved", "all"),
-  sibling_guard = FALSE
+  sibling_guard = FALSE,
+  not_exempt_guard = FALSE,
+  refine = NULL
 )
 }
 \arguments{
@@ -56,6 +58,16 @@ the identity's result; see \code{\link[=pf_screen_variants]{pf_screen_variants()
 \item{sibling_guard}{Turn a \code{YES} whose BMF name is the query plus a sibling
 marker (\verb{STAFF ASSOCIATION}, \code{ALUMNI}, \code{AUXILIARY}, ...) into \code{MAYBE}; see
 \code{\link[=pf_sibling_guard]{pf_sibling_guard()}}. Off by default.}
+
+\item{not_exempt_guard}{Move a \code{MAYBE} whose name reads as a public school
+or a person care of a school to \code{NO}, recording why in \code{route}; see
+\code{\link[=pf_not_exempt_guard]{pf_not_exempt_guard()}}. \code{FALSE} (the default) is off, \code{TRUE} uses that
+function's default kinds, and a character vector names the
+\code{\link[=pf_recipient_kind]{pf_recipient_kind()}} kinds to act on. Runs after the sibling guard.}
+
+\item{refine}{Optional \code{\link[=pf_refine_config]{pf_refine_config()}}: re-rank and/or promote the
+\code{MAYBE} identities inside each batch, with \code{prepared$grants} as their
+grant rows; see \code{\link[=pf_run_batches]{pf_run_batches()}}. \code{NULL} (the default) is off.}
 }
 \value{
 A list of class \code{pf_linked} with identity-level \code{status}, row-level
@@ -66,3 +78,23 @@ Wraps \code{\link[=pf_run_batches]{pf_run_batches()}} (which applies \code{\link
 and then \code{\link[=pf_propagate_matches]{pf_propagate_matches()}}, so every grant row inherits the result
 resolved for its identity cluster. Out-of-scope rows are marked \code{OOS}.
 }
+\section{Order of the optional steps}{
+
+Inside each batch (\code{\link[=pf_run_batches]{pf_run_batches()}}): cascade, \code{\link[=pf_drop_self_matches]{pf_drop_self_matches()}},
+\code{\link[=pf_dyad_collapse]{pf_dyad_collapse()}} (\code{dyads}), \code{\link[=pf_rerank_maybe]{pf_rerank_maybe()}} then
+\code{\link[=pf_promote_maybe]{pf_promote_maybe()}} (\code{refine}), \code{\link[=pf_status]{pf_status()}}. Then, over the whole
+status frame: \code{\link[=pf_screen_variants]{pf_screen_variants()}} (\code{variant_screen}),
+\code{\link[=pf_sibling_guard]{pf_sibling_guard()}} (\code{sibling_guard}), \code{\link[=pf_not_exempt_guard]{pf_not_exempt_guard()}}
+(\code{not_exempt_guard}), and propagation to grant rows. So the not-exempt
+guard sees the promote head's output: a \code{MAYBE} the head left alone can
+still go to \code{NO}, while one it promoted is now \code{YES} and is not touched.
+}
+
+\section{The refinement frame}{
+
+\code{refine}'s \code{frame} is a \emph{prior} run (an earlier \code{pf_link()} result). Its
+\code{YES} picks are the address anchors and funder lookups both refinements
+read, and they have to cover the whole file, which the batch in progress
+cannot provide. See \code{\link[=pf_refine_config]{pf_refine_config()}}.
+}
+

@@ -246,6 +246,30 @@ pf_reference <- function(bmf = NULL, cache = "data-dev/BMF-REFERENCE-BUNDLE.rds"
 #' @param sibling_guard Turn a `YES` whose BMF name is the query plus a sibling
 #'   marker (`STAFF ASSOCIATION`, `ALUMNI`, `AUXILIARY`, ...) into `MAYBE`; see
 #'   [pf_sibling_guard()]. Off by default.
+#' @param not_exempt_guard Move a `MAYBE` whose name reads as a public school
+#'   or a person care of a school to `NO`, recording why in `route`; see
+#'   [pf_not_exempt_guard()]. `FALSE` (the default) is off, `TRUE` uses that
+#'   function's default kinds, and a character vector names the
+#'   [pf_recipient_kind()] kinds to act on. Runs after the sibling guard.
+#' @param refine Optional [pf_refine_config()]: re-rank and/or promote the
+#'   `MAYBE` identities inside each batch, with `prepared$grants` as their
+#'   grant rows; see [pf_run_batches()]. `NULL` (the default) is off.
+#'
+#' @section Order of the optional steps:
+#' Inside each batch ([pf_run_batches()]): cascade, [pf_drop_self_matches()],
+#' [pf_dyad_collapse()] (`dyads`), [pf_rerank_maybe()] then
+#' [pf_promote_maybe()] (`refine`), [pf_status()]. Then, over the whole
+#' status frame: [pf_screen_variants()] (`variant_screen`),
+#' [pf_sibling_guard()] (`sibling_guard`), [pf_not_exempt_guard()]
+#' (`not_exempt_guard`), and propagation to grant rows. So the not-exempt
+#' guard sees the promote head's output: a `MAYBE` the head left alone can
+#' still go to `NO`, while one it promoted is now `YES` and is not touched.
+#'
+#' @section The refinement frame:
+#' `refine`'s `frame` is a *prior* run (an earlier `pf_link()` result). Its
+#' `YES` picks are the address anchors and funder lookups both refinements
+#' read, and they have to cover the whole file, which the batch in progress
+#' cannot provide. See [pf_refine_config()].
 #' @return A list of class `pf_linked` with identity-level `status`, row-level
 #'   `grants`, and `timing`.
 #' @export
@@ -255,7 +279,8 @@ pf_link <- function(prepared, ref, dir = "data-dev/batches", batch_size = 25000L
                     dyad_config = pf_dyad_config(), resume = TRUE,
                     verbose = TRUE, variant_screen = FALSE,
                     variant_scope = c("unresolved", "all"),
-                    sibling_guard = FALSE) {
+                    sibling_guard = FALSE, not_exempt_guard = FALSE,
+                    refine = NULL) {
   stopifnot(inherits(prepared, "pf_prepared"))
   t0 <- .pf_tick()
   .pf_hr(verbose); .pf_say(verbose, "STAGE 3  link")
@@ -271,7 +296,9 @@ pf_link <- function(prepared, ref, dir = "data-dev/batches", batch_size = 25000L
                            batch_size = batch_size, passes = passes,
                            config = config, method = method,
                            dyads = dyads, dyad_config = dyad_config,
-                           resume = resume, verbose = verbose)
+                           resume = resume, verbose = verbose,
+                           refine = refine,
+                           grant_rows = if (is.null(refine)) NULL else prepared$grants)
   if (isTRUE(variant_screen))
     status <- pf_screen_variants(prepared$grants, status, ref,
                                  scope = match.arg(variant_scope),
@@ -283,6 +310,13 @@ pf_link <- function(prepared, ref, dir = "data-dev/batches", batch_size = 25000L
     status <- pf_sibling_guard(status)
     .pf_say(verbose, "  sibling guard: %s YES -> MAYBE",
             format(sum(status$sibling_guard), big.mark = ","))
+  }
+  if (!isFALSE(not_exempt_guard)) {
+    status <- if (is.character(not_exempt_guard))
+      pf_not_exempt_guard(status, kinds = not_exempt_guard)
+    else pf_not_exempt_guard(status)
+    .pf_say(verbose, "  not-exempt guard: %s MAYBE -> NO",
+            format(sum(!is.na(status$route)), big.mark = ","))
   }
   g <- pf_propagate_matches(prepared$grants, status)
   g$status[!g$in_scope] <- "OOS"

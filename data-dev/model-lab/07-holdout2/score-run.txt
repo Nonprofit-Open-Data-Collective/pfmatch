@@ -1,0 +1,24 @@
+Warning message:
+package 'xgboost' was built under R version 4.4.3 
+holdout 2: 185 groups (ORG_FOUND=145 NO_ORG_INDIVIDUAL=1 NO_ORG_UNFINDABLE=15 NO_ORG_NOT_EXEMPT=24); linkable 145, recoverable 133; truncation-extender groups 5 
+[23:21:45] WARNING: src/c_api/c_api.cc:1509: Unknown file format: `model`. Using UBJSON (`ubj`) as a guess.
+[23:21:47] WARNING: src/c_api/c_api.cc:1509: Unknown file format: `model`. Using UBJSON (`ubj`) as a guess.
+[23:21:49] WARNING: src/c_api/c_api.cc:1509: Unknown file format: `model`. Using UBJSON (`ubj`) as a guess.
+== HOLDOUT 2 (185 groups; models and thresholds fixed on 621 training groups) ==
+                                     system  top1   yes wrong  prec err_upper95    no no_lost no_prec  auto
+                                     <char> <num> <int> <int> <num>       <num> <int>   <int>   <num> <int>
+ 1:                cascade (current replay)  61.4     8     2  75.0        60.0     4       1    75.0    12
+ 2:                    noN | YES p95 (free)  79.3    57     3  94.7        13.0     0       0     NaN    57
+ 3:                 noN | YES p95 keep pick  61.4    44     3  93.2        16.7     0       0     NaN    44
+ 4:                  noN | two heads (free)  79.3    57     3  94.7        13.0    22       3    86.4    79
+ 5:              noN_trunc | YES p95 (free)  80.0    52     1  98.1         8.8     0       0     NaN    52
+ 6:           noN_trunc | YES p95 keep pick  61.4    49     1  98.0         9.3     0       0     NaN    49
+ 7:            noN_trunc | two heads (free)  80.0    52     1  98.1         8.8    20       3    85.0    72
+ 8:    noN_trunc+truncrule | YES p95 (free)  80.0    52     1  98.1         8.8     0       0     NaN    52
+ 9: noN_trunc+truncrule | YES p95 keep pick  61.4    50     1  98.0         9.1     0       0     NaN    50
+10:  noN_trunc+truncrule | two heads (free)  80.0    52     1  98.1         8.8    20       4    80.0    72 
+wrong YES of the final variant:
+Key: <grant_id>
+               grant_id           verdict   top_ein correct_ein top_p                              name_x
+                 <char>            <char>    <char>      <char> <num>                              <char>
+1: PFI-078a68c0e3060d59 NO_ORG_NOT_EXEMPT 581899079              0.93 SOUTHERN REGIONAL TECHNICAL COLLEGE 

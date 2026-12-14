@@ -117,7 +117,10 @@ NULL
 # An institutional-token veto was measured on top of the score and moved one row
 # in 71,762: the model already encodes what a keyword list encodes, learned from
 # 10 million names rather than 90 hand-chosen words, so no veto is applied.
-.pf_looks_personal <- function(name, cutoff = .pf_personal_cutoff) {
+#
+# `max_tokens` widens the token precondition for callers that have already cut
+# the name down to a "<person> c/o <institution>" head (pf_recipient_kind()).
+.pf_looks_personal <- function(name, cutoff = .pf_personal_cutoff, max_tokens = 3L) {
   raw <- toupper(trimws(as.character(name)))
   raw[is.na(raw)] <- ""
   # Token count is judged on letters only, so punctuation and digits cannot
@@ -127,7 +130,7 @@ NULL
   ntok <- vapply(strsplit(v, " ", fixed = TRUE),
                  function(t) sum(nzchar(t)), integer(1))
   out <- logical(length(raw))
-  ok <- ntok >= 2L & ntok <= 3L
+  ok <- ntok >= 2L & ntok <= max_tokens
   if (!any(ok)) return(out)
   # classify_names() is vectorised but not free -- score each distinct name once.
   u <- unique(raw[ok])

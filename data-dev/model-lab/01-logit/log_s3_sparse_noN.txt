@@ -1,0 +1,39 @@
+Warning message:
+package 'xgboost' was built under R version 4.4.3 
+fold 1: lasso lambda=0.00786432 selected 15
+  top1=0.810
+fold 2: lasso lambda=0.012288 selected 13
+  top1=0.836
+fold 3: lasso lambda=0.012288 selected 13
+  top1=0.864
+fold 4: lasso lambda=0.0098304 selected 14
+  top1=0.845
+fold 5: lasso lambda=0.0098304 selected 14
+  top1=0.797
+                            col n_folds sign_pos   mean_beta      sd_beta     min_beta    max_beta
+                         <char>   <int>    <int>       <num>        <num>        <num>       <num>
+ 1:           stnum_state=equal       5        5  0.47002231 0.0242952095  0.439887332  0.50186564
+ 2:              fr_addr_anchor       5        5  0.44980622 0.0349467217  0.393632006  0.48288732
+ 3:                tok_subset_x       5        5  0.41947948 0.0923150869  0.284554117  0.49149493
+ 4:             name_ver_x=none       5        0 -0.37774846 0.0324323531 -0.409855644 -0.32636993
+ 5:             name_ver_y=none       5        0 -0.37774846 0.0324323531 -0.409855644 -0.32636993
+ 6:             txt_has_program       5        5  0.34747658 0.0715593980  0.243311357  0.44478913
+ 7:                  ein_n_rows       5        5  0.29649906 0.0247100585  0.256433507  0.31897703
+ 8:          kw_foundation=both       5        5  0.22639911 0.0263092316  0.191212015  0.25436227
+ 9:                     pur_cov       5        5  0.18282663 0.0085479298  0.174007799  0.19404327
+10:              txt_n_programs       5        5  0.14048144 0.0837961801  0.022766737  0.25677354
+11:                    sim_cos3       4        4  0.33229618 0.0509263487  0.261087097  0.37515832
+12:                tok_subset_y       3        3  0.13578126 0.0384844502  0.106898519  0.17946974
+13:                     txt_len       3        2  0.13056302 0.1240537550 -0.004981683  0.23846092
+14:               q_n_cand_eins       2        0 -0.55808464 0.0005690018 -0.558486987 -0.55768230
+15:              street_full_eq       2        2  0.06148737 0.0214363982  0.046329543  0.07664519
+16: bmf_affiliation=independent       1        1  0.52896829           NA  0.528968293  0.52896829
+17:                  amt_vs_rev       1        0 -0.13740652           NA -0.137406522 -0.13740652
+18:                 tok_jaccard       1        0 -0.08240688           NA -0.082406877 -0.08240688
+19:                af_link_in_q       1        1  0.07503204           NA  0.075032043  0.07503204
+20:     bmf_affiliation=central       1        1  0.07243745           NA  0.072437452  0.07243745
+                            col n_folds sign_pos   mean_beta      sd_beta     min_beta    max_beta
+                         <char>   <int>    <int>       <num>        <num>        <num>       <num>
+        variant  top1 free_p95_rec free_p95_n free_p90_rec free_p90_n free_util_rec free_util_wrong free_rej95_n keep_p95_rec keep_p90_rec keep_rej95_n
+         <char> <num>        <num>      <int>        <num>      <int>         <num>           <int>        <int>        <num>        <num>        <int>
+1: sparse15_noN 70.34          9.6         35        23.73         93           9.6               1            3        26.84        39.55            4

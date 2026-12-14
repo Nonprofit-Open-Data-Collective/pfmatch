@@ -1,0 +1,29 @@
+rule,among,rows,groups,true_ein,precision,model_top_rows,model_top_correct
+"candidate is arm, grant name not",all pairs,1148,284,34,3,58,34
+arm y_only AND operating twin in list,all pairs,206,83,7,3.4,10,7
+"arm y_only, no operating twin",all pairs,942,253,27,2.9,48,27
+"grant is arm, candidate is the operating twin",all pairs,32,15,1,3.1,1,1
+both arm,all pairs,392,53,33,8.4,38,28
+foundation word y_only AND core twin in list,all pairs,287,99,9,3.1,15,8
+fr_addr_anchor > 0,all pairs,219,199,151,68.9,182,150
+"fr_addr_anchor > 0, model top pick",model top,182,182,150,82.4,182,150
+fr_addr_anchor > 0 AND exact name row,all pairs,35,35,31,88.6,35,31
+"fr_addr_anchor > 0, no exact name row",all pairs,184,165,120,65.2,147,119
+fr_addr_anchor > 0 AND sole anchored EIN,all pairs,139,139,108,77.7,129,108
+fr_addr_anchor > 0 AND several anchored EINs,all pairs,80,60,43,53.8,53,42
+only exact-name EIN in list,all pairs,81,81,54,66.7,67,54
+"exact name, collision (>= 2 exact EINs)",all pairs,54367,108,50,0.1,77,43
+exact-name collision AND zip5 equal,all pairs,186,36,24,12.9,34,24
+"exact-name collision, zip5 differs",all pairs,54181,95,26,0,43,19
+"another candidate has the exact name, this one not",all pairs,5658,169,35,0.6,46,29
+fr_grantee_prior > 0,all pairs,866,297,167,19.3,215,160
+"fr_grantee_prior > 0, model top",model top,215,215,160,74.4,215,160
+same funder chose this EIN elsewhere,all pairs,144,80,43,29.9,51,43
+sib_added,all pairs,482,174,0,0,10,0
+kw_booster y_only,all pairs,386,117,0,0,10,0
+veto_affiliate,all pairs,171,68,16,9.4,26,16
+state differs,all pairs,14892,124,21,0.1,47,20
+exact name + zip5,all pairs,217,67,53,24.4,65,53
+pur_cov >= 0.5,all pairs,124,72,37,29.8,40,34
+dyad with another candidate,all pairs,1002,172,79,7.9,87,68
+Schedule A/R link to another candidate,all pairs,713,148,62,8.7,66,54

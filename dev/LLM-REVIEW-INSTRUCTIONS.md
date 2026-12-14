@@ -127,6 +127,13 @@ foundation, a club and its charitable arm.
   grantmaking arm.
 * **If the purpose does not distinguish them, answer `AMBIGUOUS`.** Do not guess.
 
+A **public body** (public school or school system, public college, fire or
+police department, public library) has no EIN of its own to find. A grant to
+one belongs to its support organisation: `SCHNEIDER ELEM SCHOOL` →
+`SCHNEIDER SCHOOL PTO`, `APPLETON FIRE DEPARTMENT` →
+`FRIENDS OF THE APPLETON FIRE DEPARTMENT`. Treat that candidate as a match,
+not as a near miss.
+
 ---
 
 ## Output

@@ -1,0 +1,10 @@
+Warning message:
+package 'xgboost' was built under R version 4.4.3 
+noN_det features: 196 
+[noN_det] fold 1: depth 4 eta 0.05 mcw 5 nrounds 339 inner logloss 0.0089 (4.9 mins)
+[noN_det] fold 2: depth 4 eta 0.05 mcw 5 nrounds 363 inner logloss 0.0145 (8.4 mins)
+[noN_det] fold 3: depth 4 eta 0.05 mcw 5 nrounds 189 inner logloss 0.0161 (10.7 mins)
+[noN_det] fold 4: depth 4 eta 0.05 mcw 5 nrounds 363 inner logloss 0.0051 (15.1 mins)
+[noN_det] fold 5: depth 3 eta 0.05 mcw 5 nrounds 282 inner logloss 0.0083 (18.6 mins)
+done noN_det 1117 s
+xgb exit 0

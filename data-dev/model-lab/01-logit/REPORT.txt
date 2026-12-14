@@ -1,0 +1,249 @@
+01-logit: penalized pair-level logistic model, p(candidate EIN is the true one)
+==============================================================================
+pfmatch model lab, round 1, 2026-12-13. Shortlist = candidates.rds (74,151 pairs,
+433 groups with rows), 5-fold out of fold by group (folds.csv). The evaluator is
+00-foundation/eval.R. No locked holdout exists in this round: thresholds for the
+operating points are chosen on the same OOF scores for every approach, so every
+figure below is slightly optimistic. The next fresh labelled draw is the holdout.
+
+Method
+------
+- No glmnet. Hand-rolled ridge (Newton/IRLS with step-halving) and elastic net
+  (FISTA proximal gradient) in lib.R. (xgboost gblinear was tried first, but
+  coord_descent took ~40 s per 30 rounds and had not converged at small lambda,
+  so it was dropped.)
+- Inputs: every built feature in features.csv minus the nine constants: 205
+  features become 333 columns (numerics as they are; factors one-hot with the
+  modal level as reference, levels with fewer than 15 rows dropped). Columns are
+  standardized on each training fold. rule_pick and rule_tier are not used.
+- Training rows: per group, the top 60 by rule_score, 20 random others and the
+  positive (case-control style; prediction is on all rows). Negative weights cap
+  each group's negatives at 30, so the 12,019-row group cannot dominate.
+- Lambda is chosen by inner 4-fold group CV on the training folds (weighted log
+  loss). Ridge chose lambda = 0.01 in 5 of 5 folds. The elastic net
+  (alpha 0.5) chose 0.002, the lower edge of its grid.
+
+Headline (all 435 groups; recall_auto = correct YES / 354 linkable)
+--------------------------------------------------------------------
+variant              mode       top1   p95 rec (YES/wrong)  p90 rec (YES/wrong)  util rec  reject95 NO
+cascade_current      rule       58.47  -- 23 YES at 91.3% (2 wrong), recall 5.93; 7 NO at 85.7%
+frozen_baseline      rule       55.93  0 YES
+logit_rule_score     free       59.89   7.06 (26/1)          9.89 (37/2)          7.06      6
+logit_rule_score     keep_pick  58.47   0.28 (1/0)           0.28 (1/0)           0.28      6
+ridge_all  [BEST]    free       76.55  46.05 (171/8)        53.39 (210/21)       46.05      8
+ridge_all            keep_pick  58.47  41.53 (154/7)        46.61 (183/18)       36.72 (132/2) 12
+enet_all             free       77.40  42.94 (160/8)        56.50 (221/21)       38.70      6
+enet_all             keep_pick  58.47  38.14 (141/6)        50.28 (197/19)       35.59      5
+sparse15 (L1<=15)    free       71.75  11.86 (44/2)         38.70 (152/14)       11.30      8
+ridge_noN_norule     free       74.58  38.98 (145/7)        54.52 (214/21)       38.14      5
+ridge_noN_norule     keep_pick  58.47  40.96 (152/7)        46.05 (179/16)       34.18     16
+gaps_all             free       76.27  45.20 (168/8)        52.54 (205/19)       38.98     15
+For ridge_all at p95: precision 95.3%, bootstrap low 91.8%, Beta-95 upper error
+about 8%. Stage1-only sample: free p95 recall 38.4 (128 YES, 6 wrong), p90 52.5,
+top1 76.1; keep_pick p95 40.6 (135 YES, 6 wrong). The p95 point moves a lot
+between samples: with about 8 errors, one or two groups shift the threshold.
+keep_pick utility (c_fp = 10): 132 YES with 2 wrong (98.5%).
+The reject side is weak: reject95 sends only 8 (free) or 12 (keep_pick) groups
+to NO, all of them correct rejects.
+RESULTS.csv: six variants (logit_rule_score, ridge_all, enet_all, sparse15,
+ridge_noN_norule, gaps_all), free and keep_pick, all and stage1. Note: the
+n_features value written for ridge_noN_norule is 308; the true number of columns
+is 302.
+
+1. Baseline: calibration of the rule score
+------------------------------------------
+glm(label ~ rule_score) has slope about 13 in every fold. The score is NOT
+monotone in truth: pairs scoring 0.7-0.8 are true 8.3% of the time, pairs
+scoring 0.8-0.9 only 1.7%, and 46 true EINs score <= 0.5 (rows added by
+cmp_name). The group's top pick is right 46% of the time at 0.7-0.8, 54% at
+0.8-0.9, 30% at 0.9-0.95 and 72% above 0.95. A monotone recalibration cannot fix
+this. The ranking is the same as the rule score's, and p95 gets 26 YES.
+
+2. Ridge and elastic net on all features
+-----------------------------------------
+Top1 goes from 59.9 to 76.6. Of the 300 groups whose true EIN is in the
+shortlist, the model ranks it first in 271 (cascade: 207). The ridge and the
+elastic net are equal within noise (one group = 0.28 pp of top1): the elastic
+net is better at p90 and the ridge at p95. I take the ridge as the best variant
+because it has the single tuning parameter chosen identically in every fold and
+the better p95.
+
+Top features (ridge, standardized coefficients, mean over 5 folds; all signs
+stable in 5 of 5 folds). Full list with support and precision in KEY-FEATURES.csv:
+ +0.30 fr_addr_anchor        a YES identity at the same street+ZIP chose this EIN
+ +0.28 q_rule_margin         group: cascade margin (group-level)
+ -0.21 q_n_cand_eins         group: more candidates -> lower p (crowding / NONE)
+ -0.21 q_rule_gap_top        candidate's gap below the group's top rule score
+ -0.19 kw_foundation=x_only  grant says "foundation", candidate does not
+ +0.19 kw_foundation=both    both say foundation
+ -0.17 q_n_same_zip_eins     group: several EINs in the grant's ZIP
+ +0.17 tok_subset_x          grant tokens are a subset of the candidate's
+ +0.16 ein_n_rows            more reference rows for the EIN (big, established org)
+ -0.15 kw_foundation=y_only  candidate adds "foundation" (the foundation-arm trap)
+ also: pur_cov (+), txt_n_programs (+), cmp_street (+), name_freq_x (-),
+ bmf_affiliation=independent (+), pass=C1-name-any (-), state_eq (+).
+
+3. Sparse model (at most 15 columns) and its stability
+------------------------------------------------------
+The L1 path stops at 15 or fewer columns in each fold (lambda about 0.01), then
+a light-ridge refit. Selected in 5 of 5 folds with the same sign:
+q_rule_gap_top (-), tok_subset_x (+), fr_addr_anchor (+), txt_has_program (+),
+ein_n_rows (+), cmp_street (+), kw_foundation=both (+), pur_cov (+),
+txt_n_programs (+), stnum_state=equal / geo_stnum (+; the same column twice).
+q_n_cand_eins (-) is selected in 4 of 5; everything else in 3 or fewer
+(sparse_stability_all.csv). Top1 is 71.8, but calibration at the top collapses:
+p95 recall is only 11.9 and p90 38.7. The small model ranks well but cannot
+separate safe groups. The extra ~300 small ridge weights carry the
+precision-at-the-top signal (group-level crowding cues, negative keyword
+states). Without the cascade's outputs (sparse_stability_noN.csv), the stable
+core is stnum_state=equal, fr_addr_anchor, tok_subset_x, name_ver none (-),
+txt_has_program, ein_n_rows, kw_foundation=both, pur_cov, txt_n_programs:
+top1 70.3, p95 9.6.
+
+4. Family ablation (ridge, lambda 0.01 fixed; difference from the full model, in pp)
+-------------------------------------------------------------------------------------
+variant      cols  top1   d_top1  free_p95  d_p95   free_p90  d_p90   keep_p95 keep_p90
+full          333  76.55    0      46.05     0       53.39     0       41.53    46.61
+drop_A        311  74.58  -1.97    43.79   -2.26     52.54   -0.85     38.98    44.35
+drop_B        281  75.14  -1.41    38.14   -7.91     51.13   -2.26     39.55    48.59
+drop_C        320  76.55   0.00    46.89   +0.84     53.67   +0.28     41.81    46.61
+drop_D        323  75.99  -0.56    44.92   -1.13     53.39    0.00     39.83    46.61
+drop_E        304  76.84  +0.29    45.20   -0.85     54.80   +1.41     40.96    49.15
+drop_F        324  75.71  -0.84    42.94   -3.11     55.65   +2.26     42.37    45.76
+drop_G        304  76.55   0.00    43.50   -2.55     51.98   -1.41     40.40    46.05
+drop_H        329  76.55   0.00    46.33   +0.28     53.39    0.00     41.53    46.61
+drop_I        326  76.27  -0.28    46.33   +0.28     53.39    0.00     42.37    45.76
+drop_J        321  75.14  -1.41    39.27   -6.78     48.59   -4.80     39.83    46.05
+drop_K        276  74.29  -2.26    41.24   -4.81     53.95   +0.56     39.27    45.48
+drop_Q        308  76.27  -0.28    42.94   -3.11     53.95   +0.56     43.79    46.61
+drop_P        302  73.45  -3.10    34.46  -11.59     46.05   -7.34     34.46    46.61
+drop_N        306  74.86  -1.69    44.92   -1.13     51.98   -1.41     40.68    47.18
+drop_V        327  76.27  -0.28    40.11   -5.94     52.26   -1.13     40.96    44.35
+noN_norule    302  74.58  -1.97    38.98   -7.07     54.52   +1.13     40.96    46.05
+only_N         27  66.95  -9.60     0.28  -45.77      7.34  -46.05      7.06     7.91
+Reading: one group is 0.28 pp of top1 and the p95 recall moves by several pp
+when a single wrong YES shifts the threshold, so differences under ~2 pp are noise.
+P (address anchors, purpose and text, arms) is the most valuable family
+(-3.1 top1, -11.6 p95). Then B (keywords, the foundation word), J (competition
+and crowding), K (BMF), V (vetoes, at the p95 tail) and A (tokens). C, H, I and E
+add nothing measurable here. "noN_norule" drops family N and the rule-derived J
+columns (q_rule_rank, q_rule_gap_top, q_rule_margin, q_top_score), so the model
+sees none of the cascade's outputs. It still ranks 74.6% top1 (vs cascade 58.5)
+and reaches p90 54.5. It loses at p95 (39.0 vs 46.1): the cascade's score
+mainly helps the top-precision tail. only_N (the cascade's own outputs
+re-weighted) gives top1 67 and nothing usable at p95.
+
+5. Within-group normalisation (gap to the group max)
+---------------------------------------------------
+gaps_all (gaps for the top-10 ridge columns): top1 76.27, p95 45.2, p90 52.5.
+gaps_cont (cmp_name, sim_jw, sim_raw_jw, tok_idf_cov_min, tok_jaccard, cmp_street,
+pur_cov, ein_n_rows, fr_addr_anchor, txt_n_programs): top1 76.27, p95 43.8,
+p90 52.0. gaps_noN: 75.71 / 38.7 / 50.3. No gain: the shortlist already carries
+q_rule_gap_top and the group-level crowding features, and the ridge absorbs the
+rest. Verdict: does not help.
+
+Problem map (ridge_all, free; YES at the p90 point t = 0.496, m = 0.1; NO at reject95)
+----------------------------------------------------------------------------------------
+region                          n   model top1  cascade top1  model-only  cascade-only  YES (wrong)  NO  median p1
+recoverable (true EIN in list) 300     271          207           71           7         196 (7)      0    0.75
+recoverable, outside shortlist  12       0            0            -           -           0         1    0.08
+linkable, never retrieved       42       0            0            -           -           3 (3)      2    0.06
+NONE (NO_ORG_*)                 81       -            -            -           -          11 (11)     6    0.07
+- AUC of the top p: recoverable vs the rest 0.878; linkable vs NONE 0.815. The
+  model is strong at re-picking and promoting inside recoverable groups, and
+  middling at saying "nothing here". Wrong YES at p90 come mostly from NONE
+  (11 of 21) and never-retrieved (3) groups, not from bad re-picks (7).
+- At p95 the 8 wrong YES are: NONE groups where a same-named foundation or
+  booster exists (OMAHA NORTH HIGH SCHOOL -> ...FOUNDATION, DIAMOND 8 -> DIAMOND 8
+  FOUNDATION, DESTINY VALEZ CO RIDER UNIVERSITY -> RIDER UNIVERSITY, South Florida
+  Rescue & Rehab -> SOUTH FLORIDA WILDLIFE CENTER); never-retrieved groups
+  (KHAL CHASIDEI CHERNOBYL -> ...SKWERA, TARRANT COUNTY COMM FOUNDATION -> TARRANT
+  COUNTY COLLEGE FOUNDATION); and two recoverable groups (VANDERBILT UNIVERSITY vs
+  its MEDICAL CENTER; MOUNT CARMEL FOUNDATION -> MOUNT CARMEL COLLEGE). Several
+  NO_ORG_NOT_EXEMPT labels ("X HIGH SCHOOL" vs "X HIGH SCHOOL FOUNDATION") are
+  arguable labels, not obvious model faults.
+- Arm/foundation confusions: of the 93 recoverable groups where the cascade picks
+  wrong, 37 are foundation/arm swaps (the cascade's pick differs from the truth in
+  the foundation word or arm state). The model fixes 28 of the 37. The
+  commonest swap (17) is the cascade picking "X FOUNDATION" (arm y_only) when
+  the truth is the operating "X": VISTA CENTER, CHILDRENS HOME, MORRIS MUSEUM,
+  JUNIOR LEAGUE OF MIAMI, CADRE, NEBRASKA METHODIST HOSPITAL FOUNDATION (the
+  reverse). Only 6 of the model's 29 recoverable errors are swaps.
+- Exact-name collisions (2 or more EINs carry the exact grant name): 106 groups,
+  89 linkable. Model top1 61 vs cascade 46; 49 YES with 3 wrong. Most of the
+  remaining model errors are same-name, different-EIN cases: MERCY HEALTH
+  FOUNDATION, VILLA MARIA ACADEMY, PROJECT PROSPER, JUMPSTART COALITION,
+  CATHOLIC CHARITIES, LEUKEMIA & LYMPHOMA SOCIETY chapters, GOODWILL. These need
+  geography or funder evidence that the pair features do not capture well.
+- Close competitors (q_n_close of the group): with 1 close candidate, model 163
+  vs cascade 144; with 2, 70 vs 50; with 3 or more, 38 vs 13. The model's gain
+  is largest exactly where the performance report says a second close candidate
+  is fatal for the cascade.
+
+Groups the model gets right and the cascade gets wrong (71; full list with
+names in map_ridge_all.txt and groups_ridge_all.csv). Examples:
+ PFI-03dfd4d6f875a68d VISTA CENTER -> VISTA CENTER FOR THE BLIND... (cascade: VISTA CENTER FOUNDATION)
+ PFI-2f12b15af8d5b28a AMERICAN RED CROSS - CENTRAL OKLAHOMA -> ARC OF CENTRAL AND WESTERN OK (cascade: ADAMS COUNTY CHAPTER)
+ PFI-37878c7085390f21 BOY SCOUTS -> BOY SCOUTS OF AMERICA (cascade: BOY SCOUTS)
+ PFI-3ed4072af42384d4 CHABAD AT CHESTNUT HILL -> CHABAD CENTER AT CHESTNUT HILL (cascade: THE CHESTNUT HILL SCHOOL)
+ PFI-4e955a1450ade988 CHILDRENS HOME -> CHILDRENS HOME SOCIETY INC (cascade: CHILDRENS HOME FOUNDATION)
+ PFI-b954bca6519d288d QUAKER RIDGE CHARITY FUND -> QUAKER RIDGE EMPLOYEE CHARITY FUND (cascade: QUAKER RIDGE GOLF CLUB)
+ PFI-c0c75c8169b6447b SANTA YNEZ HUMANE SOCIETY -> SANTA YNEZ VALLEY HUMANE SOCIETY (cascade: ...BOTANIC GARDEN FOUNDATION)
+ PFI-f07428a9f1d82c68 THE MORRIS MUSEUM INC -> MORRIS MUSEUM (cascade: THE MORRIS MUSEUM FOUNDATION)
+ PFI-debb00c15ecd7300 ACLU FOUNDATION -> ACLU FOUNDATION OF VIRGINIA (cascade: AMERICAN CIVIL LIBERTIES UNION)
+ PFI-1733df20669af528 TOLEDO NW OHIO FOODBANK -> TOLEDO NORTHWESTERN OHIO FOODBANK (cascade: MARITIME ACADEMY OF TOLEDO)
+The cascade is right and the model wrong in 7 groups:
+ PFI-3354a975974e2a2c HOLY ROSARY CHURCH (model picks a same-name OUR LADY OF THE HOLY ROSARY ST RICHARD EIN)
+ PFI-4104b53d63c00766 PROJECT PROSPER INC (same-name, other EIN)
+ PFI-94bbb5ba7a9e88e2 HAVERFORD ROWING (model: THE HAVERFORD SCHOOL; truth FRIENDS OF HAVERFORD SCHOOL ROWING)
+ PFI-a5569860f5a3aaed ADVOCACY INSTITUTE (model: ADVOCACY)
+ PFI-adb108a6e37cc797 LEUKEMIA AND LYMPHOMA - BAY AREA CHAPT (model: JDRF GREATER BAY AREA CHAPTER)
+ PFI-c6f47c378aa33f68 JUMPSTART COALITION FOR PERSONAL FINANCE (same-name, other EIN)
+ PFI-d8bb7aeac0d1523a OSU CHABAD- SCHOTTENSTEIN HOUSE (model: LORI SCHOTTENSTEIN CHABAD CENTER)
+
+Verdict
+-------
+A plain ridge logit on the foundation features is a large step over the cascade
+on this MAYBE-only frame. Top1 rises from 58.5 to 76.6. At an OOF p95 operating
+point it would auto-accept 171 MAYBE groups (46% of linkable) with 8 wrong,
+against 23 YES / 2 wrong today. In the conservative keep-pick form it accepts
+154 at 95.5%, or 132 at 98.5% (2 wrong). Most of the gain survives without any
+cascade output (noN_norule: top1 74.6, p95 39.0), so it is not just a
+re-weighting of the rule score, though the labelers' view of the cascade's top
+candidate remains a partial echo. Caveats: labels are model-made; the
+thresholds are chosen in-sample; with 8 errors the Beta-95 upper error is about
+8%, so 95% is not certified. The next fresh labelled draw must be the holdout
+before anything ships. The sparse 15-feature model ranks nearly as well
+(71.8 top1) but cannot hold precision at the top, so a hand-coded rule layer
+will need the group-level crowding cues as well as the pair cues. Gap-to-group-max
+features do not help. The reject side (NONE) is the weakest region: an AUC of 0.815,
+and the NONE groups produce most of the wrong YES.
+
+Proposed rules or genome diffs (for testing on the holdout, not for shipping)
+-----------------------------------------------------------------------------
+1. Promote-with-anchor: fr_addr_anchor > 0 AND tok_subset_x AND the candidate
+   is the group's anchor-supported top. This is the strongest pair signal
+   (top precision 0.88 over 171 groups) and stable in every fold.
+2. Foundation-word demote: kw_foundation y_only (the candidate adds
+   "foundation") or x_only (the grant says foundation, the candidate lacks it)
+   should cost score relative to a "both"/"neither" competitor. The model fixes
+   28 of 37 cascade foundation/arm swaps mainly through these three levels.
+3. Crowding gate for YES: require low q_n_cand_eins / q_n_same_zip_eins /
+   q_n_same_city_eins before auto-accepting. These group-level cues are what
+   separate the sparse model (no gate, p95 11.9) from the ridge (p95 46.1).
+4. Exact-name collision hold: when 2 or more EINs carry the exact grant name,
+   do not auto-accept without a street match (cmp_street / stnum_state=equal)
+   or an address anchor. Most of the remaining errors are same-name, wrong-EIN.
+5. NONE guard: a grant name with no "foundation/booster" word that matches only
+   a "<name> FOUNDATION" or "<name> BOOSTER" candidate (high school, police
+   department, individual co <university>) should stay MAYBE. These are the
+   NONE groups behind most wrong YES at p95.
+
+Files (data-dev/model-lab/01-logit/)
+------------------------------------
+REPORT.txt, KEY-FEATURES.csv, oof_predictions.csv (ridge_all; grant_id, ein, p, fold),
+ablation.csv, variant_summary.csv, sparse_stability_all.csv, sparse_stability_noN.csv,
+map_ridge_all.txt, map_extra_ridge_all.txt, groups_ridge_all.csv (per-group decisions),
+lib.R and scripts s0-s10 (s0_cache, s1_baseline, s2_ridge [ridge|enet], s3_sparse
+[all|noN], s4_ablation, s5_gaps, s5b_gaps_cont, s6_map, s7_final [write],
+s8_keyfeat, s9_oof, s10_extra), log_*.txt, fit_*.rds.

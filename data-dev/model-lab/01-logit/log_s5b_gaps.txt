@@ -1,0 +1,10 @@
+Warning message:
+package 'xgboost' was built under R version 4.4.3 
+  fold 1 lambda=0.01 alpha=0 nz=339 top1=0.921
+  fold 2 lambda=0.01 alpha=0 nz=342 top1=0.902
+  fold 3 lambda=0.01 alpha=0 nz=342 top1=0.966
+  fold 4 lambda=0.01 alpha=0 nz=341 top1=0.862
+  fold 5 lambda=0.01 alpha=0 nz=341 top1=0.847
+     variant  top1 free_p95_rec free_p95_n free_p90_rec free_p90_n free_util_rec free_util_wrong free_rej95_n keep_p95_rec keep_p90_rec keep_rej95_n
+      <char> <num>        <num>      <int>        <num>      <int>         <num>           <int>        <int>        <num>        <num>        <int>
+1: gaps_cont 76.27        43.79        163        51.98        204         38.42               6           11         40.4        48.31            8

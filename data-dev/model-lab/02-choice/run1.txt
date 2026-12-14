@@ -1,0 +1,267 @@
+Warning message:
+package 'xgboost' was built under R version 4.4.3 
+clogit_core lambdas: 3 3 3 3 3 
+clogit_rule lambdas: 3 3 3 3 3 
+Warning messages:
+1: In `[.data.table`(S$gs, , ..ab_terms) :
+  Both 'ab_terms' and '..ab_terms' exist in calling scope. Please remove the '..ab_terms' variable in calling scope for clarity.
+2: In `[.data.table`(S$gs, , ..ab_terms) :
+  Both 'ab_terms' and '..ab_terms' exist in calling scope. Please remove the '..ab_terms' variable in calling scope for clarity.
+3: In `[.data.table`(S$gs, , ..ab_terms) :
+  Both 'ab_terms' and '..ab_terms' exist in calling scope. Please remove the '..ab_terms' variable in calling scope for clarity.
+4: In `[.data.table`(S$gs, , ..ab_terms) :
+  Both 'ab_terms' and '..ab_terms' exist in calling scope. Please remove the '..ab_terms' variable in calling scope for clarity.
+5: In `[.data.table`(S$gs, , ..ab_terms) :
+  Both 'ab_terms' and '..ab_terms' exist in calling scope. Please remove the '..ab_terms' variable in calling scope for clarity.
+Warning messages:
+1: In `[.data.table`(S$gs, , ..ab_terms) :
+  Both 'ab_terms' and '..ab_terms' exist in calling scope. Please remove the '..ab_terms' variable in calling scope for clarity.
+2: In `[.data.table`(S$gs, , ..ab_terms) :
+  Both 'ab_terms' and '..ab_terms' exist in calling scope. Please remove the '..ab_terms' variable in calling scope for clarity.
+3: In `[.data.table`(S$gs, , ..ab_terms) :
+  Both 'ab_terms' and '..ab_terms' exist in calling scope. Please remove the '..ab_terms' variable in calling scope for clarity.
+4: In `[.data.table`(S$gs, , ..ab_terms) :
+  Both 'ab_terms' and '..ab_terms' exist in calling scope. Please remove the '..ab_terms' variable in calling scope for clarity.
+5: In `[.data.table`(S$gs, , ..ab_terms) :
+  Both 'ab_terms' and '..ab_terms' exist in calling scope. Please remove the '..ab_terms' variable in calling scope for clarity.
+Warning messages:
+1: In `[.data.table`(S$gs, , ..ab_terms) :
+  Both 'ab_terms' and '..ab_terms' exist in calling scope. Please remove the '..ab_terms' variable in calling scope for clarity.
+2: In `[.data.table`(S$gs, , ..ab_terms) :
+  Both 'ab_terms' and '..ab_terms' exist in calling scope. Please remove the '..ab_terms' variable in calling scope for clarity.
+3: In `[.data.table`(S$gs, , ..ab_terms) :
+  Both 'ab_terms' and '..ab_terms' exist in calling scope. Please remove the '..ab_terms' variable in calling scope for clarity.
+4: In `[.data.table`(S$gs, , ..ab_terms) :
+  Both 'ab_terms' and '..ab_terms' exist in calling scope. Please remove the '..ab_terms' variable in calling scope for clarity.
+5: In `[.data.table`(S$gs, , ..ab_terms) :
+  Both 'ab_terms' and '..ab_terms' exist in calling scope. Please remove the '..ab_terms' variable in calling scope for clarity.
+       variant      mode operating_point     t     m t_reject n_yes  n_no
+        <char>    <char>          <char> <num> <num>    <num> <int> <int>
+1: clogit_core      free             p95 0.978     0     -Inf    84     0
+2: clogit_core      free             p90 0.850     0     -Inf   140     0
+3: clogit_core      free         utility 0.984     0     -Inf    76     0
+4: clogit_core      free        reject95   Inf     0 6.42e-04     0    10
+5: clogit_core keep_pick             p95 0.917     0     -Inf   105     0
+6: clogit_core keep_pick             p90 0.599     0     -Inf   174     0
+7: clogit_core keep_pick         utility 0.978     0     -Inf    74     0
+8: clogit_core keep_pick        reject95   Inf     0 7.87e-06     0    10
+   recall_auto precision wrong_yes top1_acc reject_precision reject_loss
+         <num>     <num>     <int>    <num>            <num>       <int>
+1:       22.60     95.24         4    70.34               NA           0
+2:       35.88     90.71        13    70.34               NA           0
+3:       20.62     96.05         3    70.34               NA           0
+4:        0.00        NA         0    70.34              100           0
+5:       28.25     95.24         5    58.47               NA           0
+6:       44.35     90.23        17    58.47               NA           0
+7:       20.62     98.65         1    58.47               NA           0
+8:        0.00        NA         0    58.47              100           0
+   specificity
+         <num>
+1:        0.00
+2:        0.00
+3:        0.00
+4:        6.17
+5:        0.00
+6:        0.00
+7:        0.00
+8:        7.41
+       variant      mode operating_point     t     m t_reject n_yes  n_no
+        <char>    <char>          <char> <num> <num>    <num> <int> <int>
+1: clogit_rule      free             p95 0.975     0     -Inf    84     0
+2: clogit_rule      free             p90 0.846     0     -Inf   149     0
+3: clogit_rule      free         utility 0.992     0     -Inf    54     0
+4: clogit_rule      free        reject95   Inf     0 5.70e-04     0     9
+5: clogit_rule keep_pick             p95 0.924     0     -Inf   104     0
+6: clogit_rule keep_pick             p90 0.581     0     -Inf   177     0
+7: clogit_rule keep_pick         utility 0.975     0     -Inf    74     0
+8: clogit_rule keep_pick        reject95   Inf     0 1.47e-05     0    10
+   recall_auto precision wrong_yes top1_acc reject_precision reject_loss
+         <num>     <num>     <int>    <num>            <num>       <int>
+1:       22.60     95.24         4    70.34               NA           0
+2:       38.14     90.60        14    70.34               NA           0
+3:       14.97     98.15         1    70.34               NA           0
+4:        0.00        NA         0    70.34              100           0
+5:       28.25     96.15         4    58.47               NA           0
+6:       45.20     90.40        17    58.47               NA           0
+7:       20.62     98.65         1    58.47               NA           0
+8:        0.00        NA         0    58.47              100           0
+   specificity
+         <num>
+1:        0.00
+2:        0.00
+3:        0.00
+4:        4.94
+5:        0.00
+6:        0.00
+7:        0.00
+8:        7.41
+           variant      mode operating_point     t     m t_reject n_yes  n_no
+            <char>    <char>          <char> <num> <num>    <num> <int> <int>
+1: rank_pw_abstain      free             p95 0.901     0     -Inf   141     0
+2: rank_pw_abstain      free             p90 0.730     0     -Inf   221     0
+3: rank_pw_abstain      free         utility 0.927     0     -Inf   124     0
+4: rank_pw_abstain      free        reject95   Inf     0 0.029100     0    27
+5: rank_pw_abstain keep_pick             p95 0.854     0     -Inf   145     0
+6: rank_pw_abstain keep_pick             p90 0.674     0     -Inf   197     0
+7: rank_pw_abstain keep_pick         utility 0.860     0     -Inf   142     0
+8: rank_pw_abstain keep_pick        reject95   Inf     0 0.000537     0     7
+   recall_auto precision wrong_yes top1_acc reject_precision reject_loss
+         <num>     <num>     <int>    <num>            <num>       <int>
+1:       37.85     95.04         7    74.58               NA           0
+2:       56.21     90.05        22    74.58               NA           0
+3:       33.90     96.77         4    74.58               NA           0
+4:        0.00        NA         0    74.58             96.3           1
+5:       38.98     95.17         7    58.47               NA           0
+6:       50.56     90.86        18    58.47               NA           0
+7:       38.70     96.48         5    58.47               NA           0
+8:        0.00        NA         0    58.47            100.0           0
+   specificity
+         <num>
+1:        0.00
+2:        0.00
+3:        0.00
+4:       20.99
+5:        0.00
+6:        0.00
+7:        0.00
+8:        3.70
+                 variant      mode operating_point     t     m t_reject n_yes
+                  <char>    <char>          <char> <num> <num>    <num> <int>
+1: rank_pw_abstain_nogap      free             p95 0.898     0     -Inf   132
+2: rank_pw_abstain_nogap      free             p90 0.727     0     -Inf   218
+3: rank_pw_abstain_nogap      free         utility 0.909     0     -Inf   124
+4: rank_pw_abstain_nogap      free        reject95   Inf     0 0.016700     0
+5: rank_pw_abstain_nogap keep_pick             p95 0.838     0     -Inf   148
+6: rank_pw_abstain_nogap keep_pick             p90 0.678     0     -Inf   193
+7: rank_pw_abstain_nogap keep_pick         utility 0.845     0     -Inf   144
+8: rank_pw_abstain_nogap keep_pick        reject95   Inf     0 0.000567     0
+    n_no recall_auto precision wrong_yes top1_acc reject_precision reject_loss
+   <int>       <num>     <num>     <int>    <num>            <num>       <int>
+1:     0       35.59     95.45         6    74.58               NA           0
+2:     0       55.65     90.37        21    74.58               NA           0
+3:     0       33.90     96.77         4    74.58               NA           0
+4:    23        0.00        NA         0    74.58            95.65           1
+5:     0       39.83     95.27         7    58.47               NA           0
+6:     0       49.72     91.19        17    58.47               NA           0
+7:     0       39.27     96.53         5    58.47               NA           0
+8:     6        0.00        NA         0    58.47           100.00           0
+   specificity
+         <num>
+1:        0.00
+2:        0.00
+3:        0.00
+4:       18.52
+5:        0.00
+6:        0.00
+7:        0.00
+8:        3.70
+             variant      mode operating_point     t     m t_reject n_yes  n_no
+              <char>    <char>          <char> <num> <num>    <num> <int> <int>
+1: rank_ndcg_abstain      free             p95 0.898   0.0     -Inf   142     0
+2: rank_ndcg_abstain      free             p90 0.741   0.2     -Inf   214     0
+3: rank_ndcg_abstain      free         utility 0.931   0.0     -Inf   120     0
+4: rank_ndcg_abstain      free        reject95   Inf   0.0 0.009210     0    17
+5: rank_ndcg_abstain keep_pick             p95 0.822   0.0     -Inf   157     0
+6: rank_ndcg_abstain keep_pick             p90 0.645   0.0     -Inf   203     0
+7: rank_ndcg_abstain keep_pick         utility 0.850   0.0     -Inf   148     0
+8: rank_ndcg_abstain keep_pick        reject95   Inf   0.0 0.000608     0     9
+   recall_auto precision wrong_yes top1_acc reject_precision reject_loss
+         <num>     <num>     <int>    <num>            <num>       <int>
+1:       38.14     95.07         7    73.73               NA           0
+2:       54.52     90.19        21    73.73               NA           0
+3:       32.77     96.67         4    73.73               NA           0
+4:        0.00        NA         0    73.73              100           0
+5:       42.37     95.54         7    58.47               NA           0
+6:       51.69     90.15        20    58.47               NA           0
+7:       40.40     96.62         5    58.47               NA           0
+8:        0.00        NA         0    58.47              100           0
+   specificity
+         <num>
+1:        0.00
+2:        0.00
+3:        0.00
+4:       13.58
+5:        0.00
+6:        0.00
+7:        0.00
+8:        6.17
+            variant      mode operating_point     t     m t_reject n_yes  n_no
+             <char>    <char>          <char> <num> <num>    <num> <int> <int>
+1: clogit_core_pany      free             p95 0.999     0     -Inf    31     0
+2: clogit_core_pany      free             p90 0.951     0     -Inf   153     0
+3: clogit_core_pany      free         utility 0.999     0     -Inf    29     0
+4: clogit_core_pany      free        reject95   Inf     0 3.71e-03     0     9
+5: clogit_core_pany keep_pick             p95 0.966     0     -Inf   111     0
+6: clogit_core_pany keep_pick             p90 0.858     0     -Inf   162     0
+7: clogit_core_pany keep_pick         utility 0.966     0     -Inf   111     0
+8: clogit_core_pany keep_pick        reject95   Inf     0 7.87e-06     0    10
+   recall_auto precision wrong_yes top1_acc reject_precision reject_loss
+         <num>     <num>     <int>    <num>            <num>       <int>
+1:        8.47     96.77         1    70.34               NA           0
+2:       38.98     90.20        15    70.34               NA           0
+3:        8.19    100.00         0    70.34               NA           0
+4:        0.00        NA         0    70.34              100           0
+5:       29.94     95.50         5    58.47               NA           0
+6:       41.24     90.12        16    58.47               NA           0
+7:       29.94     95.50         5    58.47               NA           0
+8:        0.00        NA         0    58.47              100           0
+   specificity
+         <num>
+1:        0.00
+2:        0.00
+3:        0.00
+4:        4.94
+5:        0.00
+6:        0.00
+7:        0.00
+8:        7.41
+            variant      mode operating_point     t     m t_reject n_yes  n_no
+             <char>    <char>          <char> <num> <num>    <num> <int> <int>
+1: clogit_rule_pany      free             p95 0.999     0     -Inf    32     0
+2: clogit_rule_pany      free             p90 0.960     0     -Inf   144     0
+3: clogit_rule_pany      free         utility 0.999     0     -Inf    29     0
+4: clogit_rule_pany      free        reject95   Inf     0 4.42e-03     0     9
+5: clogit_rule_pany keep_pick             p95 0.969     0     -Inf   113     0
+6: clogit_rule_pany keep_pick             p90 0.862     0     -Inf   163     0
+7: clogit_rule_pany keep_pick         utility 0.969     0     -Inf   113     0
+8: clogit_rule_pany keep_pick        reject95   Inf     0 1.47e-05     0    10
+   recall_auto precision wrong_yes top1_acc reject_precision reject_loss
+         <num>     <num>     <int>    <num>            <num>       <int>
+1:        8.76     96.88         1    70.34               NA           0
+2:       36.72     90.28        14    70.34               NA           0
+3:        8.19    100.00         0    70.34               NA           0
+4:        0.00        NA         0    70.34              100           0
+5:       30.51     95.58         5    58.47               NA           0
+6:       41.53     90.18        16    58.47               NA           0
+7:       30.51     95.58         5    58.47               NA           0
+8:        0.00        NA         0    58.47              100           0
+   specificity
+         <num>
+1:        0.00
+2:        0.00
+3:        0.00
+4:        4.94
+5:        0.00
+6:        0.00
+7:        0.00
+8:        7.41
+
+margin gate (free mode, recall_auto at precision level by m):
+Key: <variant, level>
+                  variant level         0      0.05       0.1       0.2
+                   <char> <num>     <num>     <num>     <num>     <num>
+ 1:           clogit_core    90 35.875706 35.875706 35.875706 35.875706
+ 2:           clogit_core    95 22.598870 22.598870 22.598870 22.598870
+ 3:      clogit_core_pany    90 38.983051 38.700565 38.700565 38.700565
+ 4:      clogit_core_pany    95  8.474576  8.192090  8.192090  8.192090
+ 5:           clogit_rule    90 38.135593 38.135593 38.135593 38.135593
+ 6:           clogit_rule    95 22.598870 22.598870 22.598870 22.598870
+ 7:      clogit_rule_pany    90 36.723164 36.440678 36.440678 36.440678
+ 8:      clogit_rule_pany    95  8.757062  8.474576  8.474576  8.474576
+ 9:     rank_ndcg_abstain    90 52.542373 52.542373 52.542373 54.519774
+10:     rank_ndcg_abstain    95 38.135593 38.135593 38.135593 37.853107
+11:       rank_pw_abstain    90 56.214689 56.214689 56.214689 53.107345
+12:       rank_pw_abstain    95 37.853107 37.853107 37.853107 37.853107
+13: rank_pw_abstain_nogap    90 55.649718 55.649718 55.649718 55.084746
+14: rank_pw_abstain_nogap    95 35.593220 35.593220 35.593220 35.028249
+done

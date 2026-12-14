@@ -38,6 +38,7 @@ Suggests:
     digest,
     reclin2,
     stringdist,
+    xgboost (>= 3.0),
     withr,
     testthat (>= 3.0.0)
 Config/testthat/edition: 3
