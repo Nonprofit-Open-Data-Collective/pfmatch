@@ -451,6 +451,8 @@ pf_match_grants <- function(grants, ref, config = npmatch::np_config(),
                                   only_truncated = trunc)
     if (is.null(bundle$reference$name_acro))
       bundle$reference <- pf_add_recovery_keys(bundle$reference)
+    if (is.null(bundle$reference$addr_key))   # bundle saved before the address key
+      bundle$reference$addr_key <- pf_address_key(bundle$reference)
   }
   t_prep <- proc.time()[["elapsed"]] - t0
   # ------------------------- TIMED MATCH WINDOW ---------------------------
@@ -462,6 +464,7 @@ pf_match_grants <- function(grants, ref, config = npmatch::np_config(),
     ref_index = bundle$ref_index)
   t_match <- proc.time()[["elapsed"]] - t0
   # ------------------------------------------------------------------------
+  res <- .pf_cap_address_yes(res)
   structure(
     list(result = res,
          grants = grants,
@@ -501,4 +504,19 @@ print.pf_match <- function(x, ...) {
   s <- ref$stamp$normalize_signature
   if (!is.null(s) && length(s)) return(as.character(s)[1])
   NULL
+}
+
+# The D3-address pass is retrieval only. A pick that only the address key
+# reached is capped at MAYBE: in the model lab (data-dev/model-lab/13-address/)
+# the cascade promoted 11 such picks to YES and 3 were right -- co-located
+# siblings (SACRED HEART CHURCH -> SACRED HEART CONFERENCE) and support arms
+# score high once the address agrees. They are decided downstream instead.
+.pf_cap_address_yes <- function(res) {
+  if (is.null(res$pass) || is.null(res$tier)) return(res)
+  cap <- as.character(res$pass) %in% "D3-address" & as.character(res$tier) %in% "YES"
+  if (!any(cap)) return(res)
+  if (is.factor(res$tier)) res$tier[cap] <- factor("MAYBE", levels = levels(res$tier))
+  else res$tier[cap] <- "MAYBE"
+  attr(res, "address_capped") <- sum(cap)
+  res
 }

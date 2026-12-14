@@ -23,7 +23,8 @@ FD <- "data-dev/model-lab/00-foundation"
 HOLD <- identical(Sys.getenv("LAB_SET"), "holdout")   # LAB_SET=holdout: build the 06-holdout frame
 OUT <- if (HOLD) Sys.getenv("LAB_DIR", "data-dev/model-lab/06-holdout") else FD
 source(file.path(FD, "features.R"))
-if (HOLD) { PF_F_PATHS$match <- file.path(OUT, "cache/match.rds"); PF_F_PATHS$refslim <- file.path(OUT, "cache/ref-slim.rds") }
+IN <- OUT; OUT <- Sys.getenv("LAB_OUT", OUT); ALT <- nzchar(Sys.getenv("LAB_OUT"))   # LAB_OUT: outputs elsewhere, truth read from IN
+if (HOLD || ALT) { PF_F_PATHS$match <- file.path(OUT, "cache/match.rds"); PF_F_PATHS$refslim <- file.path(OUT, "cache/ref-slim.rds") }
 LOG <- file.path(OUT, "build-log.txt"); cat("", file = LOG)
 say <- function(...) { m <- sprintf(...); message(m); cat(m, "\n", file = LOG, append = TRUE, sep = "") }
 dump <- function(x) paste(capture.output(print(x)), collapse = "\n")
@@ -77,7 +78,7 @@ if (ok) {
 ## ---- labels and groups ----------------------------------------------------------
 L <- M$labels
 if (HOLD) {   # holdout labels: the 8 labelled batches
-  HL <- rbindlist(lapply(Sys.glob(file.path(OUT, "batch-*-truth.csv")), fread, colClasses = "character"), fill = TRUE)
+  HL <- rbindlist(lapply(Sys.glob(file.path(IN, "batch-*-truth.csv")), fread, colClasses = "character"), fill = TRUE)
   L[, c("verdict", "correct_ein", "wrong_ein", "basis", "confidence") := NULL]
   L <- merge(L, HL[, .(grant_id, verdict, correct_ein, wrong_ein, basis, confidence)], by = "grant_id")
   L[, `:=`(model = "opus-5-5-subagent", stratum = NA_character_)]
@@ -206,7 +207,7 @@ saveRDS(FE, file.path(OUT, "candidates_full.rds"))
 say("candidates.rds: %d rows x %d cols; candidates_full.rds: %d rows", sum(FE$in_shortlist), ncol(FE) - 1L, nrow(FE))
 
 ## ---- baseline ---------------------------------------------------------------------------------
-if (HOLD) { say("holdout build finished in %.1f min", as.numeric(difftime(Sys.time(), t_start, units = "mins"))); quit(save = "no") }
+if (HOLD || ALT) { say("holdout build finished in %.1f min", as.numeric(difftime(Sys.time(), t_start, units = "mins"))); quit(save = "no") }
 source(file.path(FD, "eval.R"))
 res_path <- file.path(PF_LAB_DIR, "RESULTS.csv")
 if (file.exists(res_path)) { old <- fread(res_path); fwrite(old[approach != "00-foundation"], res_path) }

@@ -262,3 +262,92 @@ mode were labelled blind (`PRECISION.txt`).
   the relabelling's fix for that class directly; it shows +26 promotions at
   equal precision. Remaining errors: BMF-absent churches/foundations, sibling
   camp, chapter, society vs foundation.
+
+## Retrieval profile (`12-retrieval/`): the matchable cases nobody matches
+
+On the 797 round-4 groups, 692 matchable: right EIN on top 444 (64.2%), on the
+shortlist below the top 142 (20.5%), **retrieved but buried** below the
+shortlist 28 (4.0%, median rule rank 48: national brands and university units
+fanning out to hundreds of candidates), **never retrieved** 78 (11.3%).
+Of the 78: 6 EINs not in the reference, 3 out of state, 5 near-identical names
+(blocking misses), 21 partly similar, 43 different names (acronyms, renames,
+support organisations, PTAs filed under the state congress). **46 of the 72
+with a reference row sit at the filing's own house number + ZIP5**; no blocking
+pass keys on the address. Routes R1-R5 and the next steps are in
+`dev/DEVELOPMENT-PLAN.md` §A4-A5.
+
+## Retrieval routes (`12-retrieval/routes.R`, `routes2.R`): first pass
+
+Each route proposes EINs from the reference (`REF-augmented`, 3.88M rows) for
+the 799 round-4 identities; no re-match, no new labels.
+
+| Route | Fires | New pairs / firing identity | Never-retrieved reached (of 78) | Buried reached (of 28) |
+|---|---:|---:|---:|---:|
+| **R1a address: house number + ZIP5** | 665 | 5.6 | **47** | 13 |
+| R1a, address fan-out <= 20 EINs | 620 | 3.8 | 41 | 12 |
+| R1b address + any shared name token | 535 | 0.9 | 33 | – |
+| R2 acronym (same city/ZIP3) | 76 | 73 | 9 | – |
+| R3 support organisation of a public body | 60 | 12 | 4 (0 beyond R1a) | – |
+| R4 local-first shortlist, ZIP5 + all filed tokens | 8 | 1.0 | – | 4 |
+| R1a + R2 + R3 | | | 51 | |
+
+- **The address is a retrieval key, not an accept rule.** When the address
+  yields exactly one EIN it is right 64% of the time (75% with a shared name
+  token); 23-26 of those fire on NONE groups. It has to feed the ranker and
+  the promote head, not decide.
+- **R1a alone closes about half of the 15.3% gap**: 47 + 13 = 60 of 106
+  (57%) uncapped, 53 (50%) with a fan-out cap of 20, at a few candidate pairs
+  per identity (the cascade already scores hundreds).
+- R3 adds nothing beyond R1a (support organisations sit at the body's
+  address); R2 adds 4 at 73 pairs per identity, not worth it as built; R4's
+  tight forms rescue 4 of 28.
+- Not reachable by any route: 6 EINs absent from the reference, 3 out of
+  state, and about 20 renamed or differently named bodies at another address
+  (`Kirksville College of Osteopathic`, `Medford Leas`, `Tarrant County Comm
+  Foundation`): a reference-expansion and alias problem (Phase 0b, R5).
+
+## Address pass, end to end (`13-address/`)
+
+`pf_recovery_passes(address = TRUE)` adds D3-address (house number + ZIP5,
+capped at 20 EINs per address); the three labelled sets were re-matched and
+rebuilt with it (`run.sh`), framed with the round-4 relabels and folds
+(`frame5.R`) and retrained with the round-4 recipe (`train5.R`).
+Comparison in `COMPARE.txt` (`compare.R`), noN_trunc, out of fold, 797 groups:
+
+| | Round 4 | Round 5 (+address) | Router (r5 only where its pick came via the address) |
+|---|---:|---:|---:|
+| right EIN among candidates | 586 | **624** (+39, -1) | 624 |
+| top-1 on matchable | 74.9% | 76.7% | 77.0% |
+| promote, free (wrong) | 295 (14) | 304 (15) | 302 (16) |
+| promote, keep pick (wrong) | 303 (15) | 291 (14) | 308 (16) |
+| safe NO | 65 | 24 | – |
+
+- **Retrieval works; acceptance barely moves.** Of the 39 newly reachable
+  identities, 25 now rank first, but only 5 are promoted. They are hard cases
+  and stay in MAYBE, where they feed the review layer with the right
+  candidate.
+- **The extra candidates cost something elsewhere.** Among groups reachable
+  in both rounds, top-1 fell 516 -> 504 (address neighbours compete), and
+  the reject side lost most of its safe NOs, because NONE groups now have
+  plausible address candidates.
+- **The cascade must not accept on the address.** With the pass on, the
+  cascade itself promoted 13 address-reached picks to YES, 3 of them right
+  (co-located siblings such as SACRED HEART CHURCH -> SACRED HEART CONFERENCE).
+  `pf_match_grants()` now caps such picks at MAYBE.
+- A one-rule router (round-5 decision only where its top pick came via the
+  address pass) keeps most of both rounds' strengths, but it was designed on
+  these scores and needs a fresh draw. This is the genomic-cascade pattern:
+  address-reached candidates want a node of their own, not a mixed model.
+
+## Node probe, retrospective test (`14-probe/`)
+
+A fixed generic ensemble (xgboost, ranger, linear booster; no tuning) run on
+five moments of lab history, with a decision rule registered before the run
+(`probe.R` header). **Failed: 3 of 5 calls matched hindsight (bar: 4).**
+Headroom and the learning curve behaved as hoped (M1 accept node: +32 points
+of groups at 95%, where search later paid; M5 detectors: inside the interval;
+M4: the only rising curve, where labels were the lever). The reachability rule
+(95% *lower bound*) declared every node unreachable, including M1, and
+overrode the rest; the disagreement count flagged nodes indiscriminately; and
+node-only ensembles at 50-70 groups scored below the parent head. Revisions
+and the next test are in `dev/GENOMIC-CASCADE.md` section 9b.

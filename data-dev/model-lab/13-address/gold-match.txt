@@ -1,0 +1,9 @@
+10:19:38 identities: 450 (ORG_FOUND=354, NO_ORG_NOT_EXEMPT=39, NO_ORG_UNFINDABLE=30, UNRESOLVED=15, NO_ORG_INDIVIDUAL=12)
+10:19:49 frozen frame: 2131 grant rows for the 450 identities
+10:19:50 pf_prepare: 449 identities (449 of the 450 gold ids reproduced)
+10:21:06 passes: A1-name-zip5 A2-name-state A3-name-dba A4-dba-name A5-dba-dba B1-token-state B2-token-concat C1-name-any C2-dba-any D1-acronym D2-prefix D3-address
+10:25:38 recovery keys built in 4.5 min
+10:37:48 matched in 12.2 min
+10:37:48 pairs: 220371 rows, 448 identities, 130838 distinct EINs
+10:37:48 current tiers: YES=32 MAYBE=413 NO=4
+10:38:26 done in 18.8 min

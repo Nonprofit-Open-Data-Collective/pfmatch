@@ -1,0 +1,64 @@
+filed rows: 1184 over 799 identities 
+== routes over 799 groups (692 matchable, 78 never retrieved) ==
+               route fires proposed new_pairs new_per_fire right_any right_new of_never new_on_NONE_groups fires_NONE
+              <char> <int>    <int>     <int>        <num>     <int>     <int>    <int>              <int>      <int>
+1:       R1a_address   665     4560      3695          5.6       429        47       47                235         71
+2: R1b_address_token   535     1299       461          0.9       406        33       33                 35         46
+3:        R2_acronym    76     5929      5570         73.3        60         9        9                 55          6
+4:    R3_support_org    60     1006       743         12.4        14         4        4                 35         14
+5:         R1b+R2+R3   584     8128      6740         11.5       429        37       37                124         60 
+never-retrieved reached, by failure kind:
+      why R1a_address R1b_address_token R2_acronym R3_support_org     n
+   <char>       <int>             <int>      <int>          <int> <int>
+1:      A           0                 0          0              0     6
+2:      B           0                 0          0              0     3
+3:      C           3                 3          0              0     5
+4:      D          13                12          6              0    21
+5:      E          31                18          3              4    43 
+still unreached after R1b+R2+R3 (41):
+       why                                                         recip_name
+    <char>                                                             <char>
+ 1:      A                            IRVINGTON ON HUDSON PRESBYTERIAN CHURCH
+ 2:      E                                                    TUCC FOUNDATION
+ 3:      C                                             Alzheimers Association
+ 4:      A                                        UT HEALTH SCHOOL OF NURSING
+ 5:      A                                          ST MARY'S CATHOLIC CHURCH
+ 6:      E                                                  Masjidul Mumineen
+ 7:      D TEXAS A&M UNIVERSITY HEALTH SCIENCE CENTER SCHOOL OF PUBLIC HEALTH
+ 8:      E                                       WHEATON WARRENVILLE SOUTH HS
+ 9:      A                        FIRST UNITED METHODIST CHURCH OF BLAIRSTOWN
+10:      E                                                         PAWS CAUSE
+11:      E                                                                BGC
+12:      E                                  NATIONAL IMMIGRANT JUSTICE CENTER
+13:      B                                WISCONSIN PROVINCE SOCIETY OF JESUS
+14:      D                                    CLOVERLEAF EDUCATION FOUNDATION
+15:      D                                              METRO MEALS ON WHEELS
+16:      B                                       BOYS & GIRLS CLUB OF AMERICA
+17:      E                                             ASSOC FOR THE RETARDED
+18:      E                                         FRIENDS OF CHILDREN AT IHC
+19:      E                                  KIRKSVILLE COLLEGE OF OSTEOPATHIC
+20:      E                                                       MEDFORD LEAS
+21:      E                                      ROWAN COLLEGE OF SOUTH JERSEY
+22:      E                                      COWANESQUE VALLEY HIGH SCHOOL
+23:      E                                                        CENTERSTONE
+24:      E                                            WEST TENNESSEE STEM HUB
+25:      A                           HARING CENTER - UNIVERSITY OF WASHINGTON
+26:      B                                               ARROWHEAD BIBLE CAMP
+27:      E                                                            MAS NYC
+28:      E                                         ST JOSEPH VILLA FOUNDATION
+29:      E                                                      Campus Church
+30:      E                                                               ADDF
+31:      E                                                    SEPHARDIC PRESS
+32:      E                                             NJ ASSOC OF DEAF BLIND
+33:      E                                         LUTHERAN HOMES SOCIETY FDN
+34:      D                                                SF STATE FOUNDATION
+35:      E                                         Hospice of Central Georgia
+36:      D                                        THE NEW YORK MUSIC ENSEMBLE
+37:      A                                       FIRST PRESBYTERIAN CHURCH OF
+38:      C                                                    AMERICAN LEGION
+39:      E                                            KHAL CHASIDEI CHERNOBYL
+40:      D                         Catholic Center at Northeastern University
+41:      E                                     TARRANT COUNTY COMM FOUNDATION
+       why                                                         recip_name
+    <char>                                                             <char> 
+R4 local-first shortlist: adds 35867 off-shortlist local pairs over 243 groups (147.6 per group); buried right EINs that are local: 17 of 28 

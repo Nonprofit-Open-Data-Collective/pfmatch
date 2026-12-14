@@ -1,0 +1,19 @@
+Warning message:
+package 'xgboost' was built under R version 4.4.3 
+                variant   sample groups  top1   yes wrong  prec yes_keep wrong_keep    no no_lost  t_yes t_keep    t_no
+                 <char>   <char>  <int> <num> <int> <int> <num>    <int>      <int> <int>   <int>  <num>  <num>   <num>
+ 1:                 noN      all    797  76.4   251    12  95.2      292         14    26       1 0.8738 0.6844 0.04978
+ 2:                 noN     gold    428  75.9   146     7  95.2      167          9    15       0 0.8738 0.6844 0.04978
+ 3:                 noN holdout1    186  75.2    52     4  92.3       61          5     6       0 0.8738 0.6844 0.04978
+ 4:                 noN holdout2    183  78.8    53     1  98.1       64          0     5       1 0.8738 0.6844 0.04978
+ 5:           noN_trunc      all    797  76.7   304    15  95.1      291         14    24       1 0.8093 0.7030 0.04659
+ 6:           noN_trunc     gold    428  76.7   174     8  95.4      170          8    11       0 0.8093 0.7030 0.04659
+ 7:           noN_trunc holdout1    186  75.2    68     5  92.6       60          6     7       0 0.8093 0.7030 0.04659
+ 8:           noN_trunc holdout2    183  78.1    62     2  96.8       61          0     6       1 0.8093 0.7030 0.04659
+ 9: noN_trunc+truncrule      all    797  77.1   330    16  95.2      298         14    26       1 0.7805 0.6744 0.04863
+10: noN_trunc+truncrule     gold    428  76.9   185     9  95.1      173          8    12       0 0.7805 0.6744 0.04863
+11: noN_trunc+truncrule holdout1    186  76.4    75     5  93.3       62          6     8       0 0.7805 0.6744 0.04863
+12: noN_trunc+truncrule holdout2    183  78.1    70     2  97.1       63          0     6       1 0.7805 0.6744 0.04863
+[11:40:49] WARNING: src/c_api/c_api.cc:1573: Saving model in the UBJSON format as default.  You can use a file extension: `json` or `ubj` to choose between formats.
+[11:41:01] WARNING: src/c_api/c_api.cc:1573: Saving model in the UBJSON format as default.  You can use a file extension: `json` or `ubj` to choose between formats.
+saved final models, heads and thresholds

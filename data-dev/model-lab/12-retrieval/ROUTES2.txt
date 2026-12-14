@@ -1,0 +1,19 @@
+address set size per firing identity: median 2, 90% 14, 99% 86 
+when the address yields exactly ONE EIN (194 identities): right 125, wrong-EIN on matchable 46, on NONE groups 23 (precision 64.4%) 
+when exactly ONE address EIN passes the token gate (279): right 208 (74.6%); NONE groups 26 
+by the cascade's own tier (fires / right in address set):
+   rule_tier fires right_in never
+      <char> <int>    <int> <int>
+1:     MAYBE   621      395    56
+2:       YES    31       27     1
+3:        NO    13        7     9 
+never-retrieved reached: R1a 47, R1a+R3 47, R1a+R2+R3 51 (of 78; 6 have no reference row) 
+R4 zip5                     adds  3466 pairs over 121 groups (28.6/group); rescues 7 of 28 buried 
+R4 zip5 & jac>=0.3          adds   410 pairs over  56 groups (7.3/group); rescues 3 of 28 buried 
+R4 zip5 & all filed tokens  adds     8 pairs over   8 groups (1.0/group); rescues 4 of 28 buried 
+R4 city & all filed tokens  adds    59 pairs over  25 groups (2.4/group); rescues 4 of 28 buried 
+R1a with address fan-out <= 5: fires 495, EIN pairs 1095, never-retrieved reached 32, buried reached 11 
+R1a with address fan-out <= 10: fires 572, EIN pairs 1690, never-retrieved reached 37, buried reached 11 
+R1a with address fan-out <= 20: fires 620, EIN pairs 2374, never-retrieved reached 41, buried reached 12 
+R1a with address fan-out <= 50: fires 652, EIN pairs 3302, never-retrieved reached 44, buried reached 12 
+R1a with address fan-out <= Inf: fires 665, EIN pairs 4560, never-retrieved reached 47, buried reached 13 

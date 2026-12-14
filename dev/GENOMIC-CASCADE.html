@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Genomic cascade</title>
+<meta name="claude:search" content="An illustrated explainer of a genomic cascade: a decision tree whose nodes each clear confident accepts and confident rejects with separate models and route the ambiguous rest to narrower child problems. Diagrams show node anatomy, score regions, example trees, and an interactive grow-anneal-lock search across generations, a cheap ensemble probe that decides whether a node is worth searching, homologous crossover between genomes, and adaptive per-node labelling with design weights. Also known as a cascade classifier, selective classification tree, or evolutionary tree search.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#f2f2f2);--red:light-dark(#e4002b,#ff4d6a);--grey:light-dark(#6b6b6b,#a3a3a3);--line:light-dark(#d9d9d9,#333);--pane:light-dark(#f3f3f3,#1a1a1a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Archivo,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));border-top:6px solid var(--ink)}
+.in{max-width:1240px;margin:0 auto}
+h1{font-stretch:112%;font-weight:800;font-size:clamp(36px,6vw,52px);line-height:1.05;margin:0 0 14px}
+h2{font-stretch:112%;font-weight:800;font-size:clamp(26px,3.4vw,36px);line-height:1.1;margin:0 0 12px}
+h3{font-weight:700;font-size:18px;margin:22px 0 6px}
+p,li{max-width:70ch}
+.lead{font-size:clamp(18px,2vw,21px);line-height:1.45;max-width:62ch}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start}
+.left{display:grid;grid-template-columns:minmax(0,180px) minmax(0,1fr);gap:clamp(16px,3vw,40px)}
+.num{font-stretch:125%;font-weight:800;font-size:clamp(40px,7vw,84px);line-height:.95;color:var(--red)}
+@media(max-width:820px){.grid,.left{grid-template-columns:minmax(0,1fr)}}
+figure{margin:18px 0}
+figcaption{color:var(--grey);font-size:14px;margin-top:8px;max-width:75ch}
+svg{max-width:100%;height:auto;display:block}
+.scroll,pre{overflow-x:auto}
+nav.scroll{display:flex;gap:18px;padding:12px 0 0;font-size:14px;white-space:nowrap}
+nav a{color:var(--ink);flex:none}
+a{color:var(--red)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:700;border-bottom:2px solid var(--ink)}
+pre{background:var(--pane);padding:16px;font-size:13.5px;line-height:1.45;margin:0}
+code{font-family:ui-monospace,Consolas,monospace;font-size:.92em;overflow-wrap:anywhere}
+.note{font-size:14px;color:var(--grey)}
+.steps{list-style:none;padding:0;margin:16px 0;display:grid;gap:0}
+.steps li{display:grid;grid-template-columns:2.4em minmax(0,1fr);gap:10px;padding:12px 0;border-top:1px solid var(--line);max-width:none}
+.steps b.k{font-stretch:125%;font-weight:800;font-size:22px;color:var(--red);line-height:1.1}
+.ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:8px 0 4px}
+button{font:inherit;font-weight:700;min-height:44px;padding:0 16px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+input[type=range]{width:min(100%,420px);accent-color:var(--red);height:44px}
+.temp{height:12px;background:var(--pane);margin:6px 0 2px;max-width:420px}
+.temp i{display:block;height:100%;background:var(--red)}
+.bars{display:grid;gap:10px;margin:14px 0}
+.bar{display:grid;grid-template-columns:minmax(0,10.5em) minmax(0,1fr) 5.5em;gap:10px;align-items:center;font-size:14.5px}
+.bar .t{background:var(--pane);height:26px;position:relative}
+.bar .t i{position:absolute;inset:0 auto 0 0;background:var(--ink)}
+.bar .t i.r{background:var(--red)}
+.bar .v{font-variant-numeric:tabular-nums;text-align:right}
+.copy{float:right;min-height:36px;font-size:14px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:700}.stack td:empty{display:none}.bar{grid-template-columns:minmax(0,7.5em) minmax(0,1fr) 4.5em}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.svgt{font:13px Archivo,system-ui,sans-serif;fill:currentColor}
+.svgs{font:11.5px Archivo,system-ui,sans-serif;fill:currentColor;opacity:.75}
+.svgb{font:700 13.5px Archivo,system-ui,sans-serif;fill:currentColor}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band" style="border-top-width:14px">
+<div class="in">
+<p class="note" style="margin:0 0 10px">pfmatch development note · 14 December 2026 · proposal, nothing built</p>
+<h1>Genomic cascade</h1>
+<p class="lead">A matching cascade grown as a tree of three-way decisions. Each node clears what it is sure of in <b>both</b> directions with separate models, and sends the rest to narrower, harder sub-problems. A genetic search grows such trees many times, and locks them in place from the root down as they stop changing.</p>
+<nav class="scroll" aria-label="Sections"><a href="#node">The node</a><a href="#split">Splits</a><a href="#trees">Example trees</a><a href="#stop">Stopping</a><a href="#probe">Probe</a><a href="#search">Search</a><a href="#cross">Crossover</a><a href="#labels">Labels and weights</a><a href="#cart">Against a decision tree</a><a href="#genome">The genome</a></nav>
+
+<figure>
+<svg viewBox="0 0 1000 470" role="img" aria-label="Today's pfmatch cascade drawn as a genomic tree: scope, retrieval and accept nodes, each with confident exits on both sides, and a router sending the ambiguous rest to specialised child nodes.">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs>
+<g id="hero"></g>
+</svg>
+<figcaption>Today's cascade as a genome. Black: the main path. Each node has a <b>yes-side</b> exit (right) and a <b>no-side</b> exit (left), and its router sends what neither side claims down to child nodes. The figures are measured in the model lab. The three child nodes are the ones the lab found by hand or proposed.</figcaption>
+</figure>
+</div>
+</header>
+
+<section class="band" id="node">
+<div class="in grid">
+<div>
+<h2>A node makes one decision, three ways</h2>
+<p>A node is not a split on a feature. It is a small decision problem with its own population, its own features and two models, one tuned to say "yes" safely and one tuned to say "no" safely. Ambiguity is not a third model: it is whatever neither model claims.</p>
+<ul class="steps">
+<li><b class="k">1</b><div><b>Decision</b>: what is being decided, and over what unit. The unit changes down the tree: an identity (scope, accept), an identity's candidate set (retrieval), a set of pairs (ranking).</div></li>
+<li><b class="k">2</b><div><b>Entry gate</b>: the test that defines who arrives here, e.g. <code>recipient_kind == public_body</code>. Stored on the node, so a subtree is self-describing and can be moved or swapped.</div></li>
+<li><b class="k">3</b><div><b>Local features</b>: computed only over the cases routed here, out of fold. "SCHOOL" is uninformative at a public-body node and informative everywhere else.</div></li>
+<li><b class="k">4</b><div><b>Accept head</b>: a model plus a threshold solved so that the <i>lower confidence bound</i> on its precision clears the floor (95%).</div></li>
+<li><b class="k">5</b><div><b>Reject head</b>: a separate model, free to use other features and another unit. In the lab, detectors hurt the pair model but made a group-level reject model work.</div></li>
+<li><b class="k">6</b><div><b>Ambiguous set</b>: neither head is confident, or both are (a conflict). Both kinds go to the router, with the two scores attached.</div></li>
+<li><b class="k">7</b><div><b>Router</b>: a rule list or a shallow tree over case attributes and the two scores, sending each ambiguous case to a child node or to a terminal (MAYBE, LLM review).</div></li>
+</ul>
+</div>
+<figure>
+<svg viewBox="0 0 520 640" role="img" aria-label="Anatomy of a node: cases pass the entry gate, gain local features, are scored by an accept head and a reject head; confident cases exit as YES or NO, the rest go to a router that feeds child nodes.">
+<g id="anat"></g>
+</svg>
+<figcaption>Anatomy of one node. The two heads are fitted on this node's population only; their thresholds are solved, not searched.</figcaption>
+</figure>
+</div>
+</section>
+
+<section class="band" id="split">
+<div class="in grid">
+<figure style="margin-top:0">
+<svg viewBox="0 0 520 470" role="img" aria-label="Score plane with the accept score on the horizontal axis and the reject score on the vertical axis. The right strip is accepted, the top strip rejected, the top-right corner is conflict, and the large lower-left area is ambiguous and goes to the router.">
+<g id="plane"></g>
+</svg>
+<figcaption>Every case at a node lands somewhere on the plane of its two scores. The thresholds carve out the confident exits; the router works on everything else.</figcaption>
+</figure>
+<div>
+<h2>Splits come from two models and a router, not one impurity score</h2>
+<p>An ordinary tree picks the single feature split that makes its children purest. Here a split happens in two steps.</p>
+<h3>Step 1: the heads remove the easy cases</h3>
+<p>The accept head and the reject head each claim the cases they are sure of. With precision floors on both, a case leaves only when one head is confident and the other is not. In the lab, the accept head clears <b>36.5%</b> of MAYBE at <b>97.1%</b>. The reject head clears <b>nothing</b> at 95%, so today all of the remaining 63.5% goes to the router.</p>
+<h3>Step 2: the router splits what is left</h3>
+<p>The heterogeneity scout looks at the ambiguous cases <i>only</i> and asks which pivot best separates them into easier and harder groups. A pivot is kept only if the two child nodes, each with its own heads, beat one node with one pair of heads on held-out folds. The candidate pivots:</p>
+<ul>
+<li>case attributes: recipient kind, blocking pass, purpose, dollar band, repeat recipient, address type, name length;</li>
+<li>detector flags: person care-of a school, generic name, crowded candidate set;</li>
+<li>bands of the two scores: neither confident, near a threshold, conflict.</li>
+</ul>
+<p>The public-body split is the template. The general model treated public bodies as hard. Split out and given their own rule (link to the support organisation), they cleared <b>6.5 more points</b> of MAYBE at unchanged precision, the largest single gain in the lab.</p>
+</div>
+</div>
+</section>
+
+<section class="band" id="trees">
+<div class="in">
+<h2>Three trees the search might hold</h2>
+<p>The search keeps several populations ("islands"), each started from a different first split, so it does not settle on the first decomposition that works. Three examples follow. The first is today's cascade. The other two are illustrations of what a search could produce, not results.</p>
+<div class="ctl" role="group" aria-label="Choose an example tree">
+<button id="t0" aria-pressed="true">A. Today (seed)</button>
+<button id="t1" aria-pressed="false">B. Split by recipient kind</button>
+<button id="t2" aria-pressed="false">C. Split by score region</button>
+</div>
+<figure>
+<div class="scroll"><svg id="ex" viewBox="0 0 1000 420" role="img" aria-label="Example genomic tree."></svg></div>
+<figcaption id="excap"></figcaption>
+</figure>
+</div>
+</section>
+
+<section class="band" id="stop">
+<div class="in left">
+<div class="num">6</div>
+<div>
+<h2>Six reasons a node stops splitting</h2>
+<p>A node becomes a terminal (MAYBE, LLM review, or a final YES/NO exit) when any of these holds. The first three are statistical; the last three say the remaining problem is not one the tree can solve.</p>
+<ul class="steps">
+<li><b class="k">1</b><div><b>Too few cases.</b> Below about 60 labelled groups, or 15 per class, a node cannot own heads; it borrows its parent's (partial pooling) or stops.</div></li>
+<li><b class="k">2</b><div><b>The lower bound will not clear.</b> Every action must meet its floor on the <i>lower</i> confidence bound of its own counts. 24 right out of 24 bounds at 0.88, so a sliver can never accept.</div></li>
+<li><b class="k">3</b><div><b>The split's gain is inside the noise.</b> The two-child version must beat the one-node version by more than its bootstrap interval, on folds the split did not see.</div></li>
+<li><b class="k">4</b><div><b>The errors are label disputes.</b> If the remaining wrong calls are cases labellers disagree on, precision cannot be measured past the double-labelling agreement rate.</div></li>
+<li><b class="k">5</b><div><b>The information is not in the data.</b> When the residual needs a fact no feature holds (an EIN absent from the reference, a rename), the answer is new data, not a deeper tree.</div></li>
+<li><b class="k">6</b><div><b>Cost.</b> A depth cap and a complexity penalty (nodes, literals, models) in the fitness; the cheaper terminal (LLM review at cost 0.2) wins ties.</div></li>
+</ul>
+</div>
+</div>
+</section>
+
+<section class="band" id="probe">
+<div class="in">
+<h2>Probe a node in minutes before searching it for hours</h2>
+<p class="lead">A theory under test: one fixed, untuned recipe run on a new node's cases says whether full model search is worth it there, or whether the node should stop, buy labels, or look for new information instead.</p>
+<div class="grid">
+<div>
+<h3>The probe</h3>
+<ul class="steps">
+<li><b class="k">F</b><div><b>Floor</b>: the parent node's heads, applied unchanged. What the node gets for free.</div></li>
+<li><b class="k">C</b><div><b>Ceiling</b>: a generic ensemble (default boosting, penalised logit, random forest, averaged) on all base features plus the node's local features at defaults. Tuned search rarely beats a well-set boosting model by much, so this approximates the best models can do with the features we have.</div></li>
+<li><b class="k">S</b><div><b>Signal</b>: the same ensemble on shuffled labels, 20 times. If the real score sits inside that spread, there is nothing to learn.</div></li>
+<li><b class="k">L</b><div><b>Learning curve</b>: the ensemble at 25, 50, 75 and 100% of the node's labels. Still rising means labels, not models, are the lever.</div></li>
+<li><b class="k">R</b><div><b>Reachability</b>: the best lower bound the node's n can support, and the ensemble's bound at its best threshold. Below the floor, nothing can be certified yet.</div></li>
+<li><b class="k">D</b><div><b>Disagreement</b>: cases where every model disagrees with the label. Read a sample: label disputes and missing facts mean search will not help.</div></li>
+</ul>
+</div>
+<div>
+<h3>What it decides</h3>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Probe shows</th><th>Do</th></tr></thead>
+<tbody>
+<tr><td>No signal</td><td><b>Stop</b>: MAYBE or LLM review; read the disagreements for missing data</td></tr>
+<tr><td>Signal, ceiling ≈ floor</td><td><b>Stop splitting</b>: keep the parent's heads</td></tr>
+<tr><td>Curve rising, bound unreachable</td><td><b>Buy labels</b> for this node, then probe again</td></tr>
+<tr><td>Ceiling well above floor, curve flat</td><td><b>Search</b>: the full lab treatment</td></tr>
+<tr><td>Headroom, but disagreements are disputes or absent facts</td><td><b>New information</b>: a convention, data or a feature</td></tr>
+</tbody></table></div>
+<h3>How to test the theory</h3>
+<p><b>Backwards first, at no labelling cost.</b> Re-run the probe on the data that existed at the start of five pieces of lab work, and check its advice against what the work achieved:</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Moment</th><th>What search achieved</th><th>Probe should say</th></tr></thead>
+<tbody>
+<tr><td>Accept node, round 1</td><td>0 → 36.5% of MAYBE at 97% by round 4</td><td>Search</td></tr>
+<tr><td>Reject side, rounds 2–3</td><td>Stuck at 85–89%, under the floor</td><td>Labels or new information</td></tr>
+<tr><td>Public bodies, before the convention</td><td>Gain came from relabelling</td><td>New information</td></tr>
+<tr><td>Public bodies, relabelled</td><td>5 new accepts, all right</td><td>Buy labels</td></tr>
+<tr><td>Detectors in the pair model</td><td>Top-1 fell 76.3 → 75.1</td><td>Stop</td></tr>
+</tbody></table></div>
+<p><b>Then forwards</b>, probing every node the genetic search proposes before its full evaluation. Pass, fixed in advance: right on at least 4 of the 5 cases; rank correlation of at least 0.6 between probe headroom and realised gain; at least 80% of "stop" calls confirmed; under 5% of the compute.</p>
+<h3>First test: failed, 3 of 5</h3>
+<p>Run backwards on the five moments with the rule fixed beforehand, the probe matched hindsight 3 times, one short of the bar. Two parts worked: <b>headroom</b> was large where search later paid (the accept node: from no safe accepts to 32% of groups at 95%) and inside its interval where it did not (detectors in the pair model), and the <b>learning curve</b> rose only where labels were the lever. Three parts need revision: a 95% <i>lower-bound</i> reachability test called every node unreachable and overrode the rest; counting shared errors flagged every node; and ensembles fitted on 50–70 groups alone scored below their parent. The revised probe uses the deployment standard for reachability, pools small nodes with their parent, reads disagreements instead of counting them, and will be tested on new moments.</p>
+<p class="note">Where it could fail: gains that come from features or conventions rather than models (the public-body case) are invisible to an ensemble on the old features; that is why "new information" is an outcome and the disagreement sample is read by a person.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band" id="search">
+<div class="in grid">
+<div>
+<h2>Grow many times, cool slowly, lock from the root down</h2>
+<p>The search runs two loops. The <b>inner loop</b> is not evolved: given a tree, it fits every head, solves every threshold and fits the learned routers, all out of fold. The <b>outer loop</b> searches over structure (gates, splits, routers, retrieval routes) and over head <i>specifications</i> (model type, feature families, local features, guards).</p>
+<p><b>Why lock from the root:</b> a change near the top changes which cases reach every node below it. While the root keeps moving, no child can specialise, because its training population keeps shifting. So the temperature falls over generations, and a layer locks when its structure has stayed the same among the best genomes for several generations <i>and</i> across reshuffled folds. Once it is locked, the search mutates only the layers below it, and the routed populations of the locked layers can be cached.</p>
+<p><b>Thawing</b> is allowed, but rare and logged. A new retrieval route changes every candidate set below it; the address pass now under test is exactly such a move.</p>
+<h3>Mutations</h3>
+<ul>
+<li><b>Split, merge, prune</b> a node; <b>re-gate</b> a router literal;</li>
+<li><b>route by score</b> (send conflicts and near-threshold cases to their own child);</li>
+<li><b>swap a head's model</b> (boosting, penalised logit, ridge, a short rule list); change its <b>feature families</b>; add a <b>local feature</b>; add or drop a <b>guard</b>;</li>
+<li><b>add or drop a retrieval route</b> (slowest timescale: run once with every route on and tag each pair, so choosing routes is a filter);</li>
+<li><b>crossover</b>: swap whole subtrees between genomes whose entry gates select mostly the same cases.</li>
+</ul>
+</div>
+<div>
+<figure style="margin-top:0">
+<div class="ctl"><label for="gen"><b>Generation</b> <span id="genl"></span></label></div>
+<input type="range" id="gen" min="0" max="5" step="1" value="0" aria-describedby="gcap">
+<div class="note">Temperature</div>
+<div class="temp"><i id="tbar"></i></div>
+<svg id="ann" viewBox="0 0 560 470" role="img" aria-label="The tree across generations, with locked layers filled in black."></svg>
+<figcaption id="gcap"></figcaption>
+</figure>
+<p class="note">Illustration of the schedule, not a run. Filled black: locked. Outlined: still searched. Dashed red: a candidate being tried. Red fill: a thawed layer.</p>
+</div>
+</div>
+</section>
+
+<section class="band" id="cross">
+<div class="in">
+<h2>Crossover swaps parts that handle the same cases</h2>
+<p class="lead">In Holland's strings, position <i>i</i> means the same thing in both parents. In a tree genome, names and positions mean nothing across genomes, so parents are aligned by the cases a node handles before anything is exchanged.</p>
+<figure>
+<div class="scroll"><svg id="xo" viewBox="0 0 1000 470" role="img" aria-label="Two parent genomes and their child. The child takes the accept model from parent A and the reject model from parent B, merges the homologous public-body nodes gene by gene, and grafts parent A's crowded-name child and parent B's conflict child onto one router."></svg></div>
+<figcaption>Black: inherited from parent A. Red: inherited from parent B. Outlined: merged gene by gene from both. The child inherits specifications only; every model is refitted on the cases the child routes to it, and its fitness is measured afresh.</figcaption>
+</figure>
+<div class="grid">
+<div>
+<h3>Homology: same cases, not same name</h3>
+<p>Two nodes are homologous when their entry gates select mostly the same cases: at least 80% overlap of the routed case sets on the pooled labelled data. Only homologous material is exchanged.</p>
+<h3>Three operators</h3>
+<ul class="steps">
+<li><b class="k">1</b><div><b>Subtree swap.</b> Replace parent A's subtree with parent B's homologous one, such as B's whole public-body branch.</div></li>
+<li><b class="k">2</b><div><b>Within-node mix.</b> At a homologous node, take each gene from either parent: the accept model from A, the reject model from B, the guards as a union. Because the two heads are separate models, mixing them is natural: this is the accept/reject triangulation made into a breeding operator.</div></li>
+<li><b class="k">3</b><div><b>Router graft.</b> The child's router takes the union of both parents' children. Shared children merge by operator 2, and the order of the router's gates is re-solved because they can overlap.</div></li>
+</ul>
+<p><b>Why these operators.</b> Holland's schema theorem says short, local building blocks survive crossover: one guard, one model spec, one subtree. Long-range blocks, such as a root router together with a leaf's model, are easily broken. Homologous crossover keeps the local blocks intact, and layer locking removes the long-range part.</p>
+</div>
+<div>
+<h3>Combining many runs is a different job</h3>
+<p>Crossover is for search. Genomes grown on different data subsets or seeds are combined in three other ways:</p>
+<ul class="steps">
+<li><b class="k">C</b><div><b>Structural consensus.</b> Group nodes from every run's best genomes by the cases they handle. A node found in 70% or more of runs is real heterogeneity; a node found once is noise. This is the locking rule applied across runs, and it yields the consensus tree.</div></li>
+<li><b class="k">F</b><div><b>Gene frequencies.</b> Count how often each guard, local feature, router test or model type appears among the best genomes, and sample new genomes from those frequencies (an estimation-of-distribution algorithm). This pools what the population learned without needing aligned parents.</div></li>
+<li><b class="k">A</b><div><b>Averaging within a shared structure.</b> Once the structure is agreed, models from different runs can be averaged node by node, with thresholds re-solved on the averaged score. Across different structures only a vote on final decisions is safe, and it gives up the per-node confidence table.</div></li>
+</ul>
+<p>A building block that wins on one data subset and nowhere else is suspect, so stability across subsets is part of the fitness, not a check made afterwards.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band" id="labels">
+<div class="in grid">
+<div>
+<h2>Each node asks for the labels it needs</h2>
+<p>A generic training set spends labels in proportion to how many cases each node holds. But what a node needs to learn has little to do with its size, and the deep nodes, where the search works, starve. Labels have three uses, each with its own sampling rule:</p>
+<table class="stack">
+<thead><tr><th>Use</th><th>Sampling rule</th></tr></thead>
+<tbody>
+<tr><td>Train a head</td><td>Sample freely: cases near the thresholds, rare subtypes, cases where the two heads disagree.</td></tr>
+<tr><td>Certify an action</td><td>A random sample within the node's region, weighted by 1/π. For accepts, label only what the node accepts.</td></tr>
+<tr><td>Choose a split</td><td>Oversample the smaller side of the pivots the scout ranks highest.</td></tr>
+</tbody>
+</table>
+<h3>Weights that survive a change of tree</h3>
+<p>Every label records its inclusion probability π over the <b>whole unlabelled pool</b>, not over the node that asked for it. When the tree changes and a case lands in another node, its weight is still correct, and the node's precision is estimated as</p>
+<pre><code>precision(node, action) = Σ (1/π_i) · right_i  /  Σ (1/π_i)     over labelled cases the action takes</code></pre>
+<p>Training uses every label. Weights matter for certification and calibration. The lab learned this the hard way: a stratified holdout said 98.1%, the simple random draw 95.4%.</p>
+<h3>The labelling loop</h3>
+<ul class="steps">
+<li><b class="k">1</b><div><b>Seed</b> with the generic set and a small pure random stream across the pool, which continues every round.</div></li>
+<li><b class="k">2</b><div><b>Posterior per node and action</b>: a Beta distribution on precision, with a prior borrowed from the parent node, weighted as a few labels.</div></li>
+<li><b class="k">3</b><div><b>Decision value</b>: the chance that more labels move a lower bound across the floor, switching an action on or off, times the number of full-file cases that action covers.</div></li>
+<li><b class="k">4</b><div><b>Buy the batch</b> where the value is highest, only in <b>locked</b> layers. While a layer still moves, its populations shift and targeted labels are partly wasted.</div></li>
+</ul>
+</div>
+<div>
+<figure style="margin-top:0">
+<h3 style="margin-top:0">Same 800 labels, two allocations</h3>
+<div class="ctl" role="group" aria-label="Choose an allocation"><button id="a0" aria-pressed="true">Generic sample</button><button id="a1" aria-pressed="false">Adaptive</button></div>
+<div class="bars" id="alloc"></div>
+<figcaption>Bars: labels landing in each node's own region. Right column: the best 95% lower bound on precision those labels can support (every label right, Clopper-Pearson). The floor is 0.95. The node shares (84 / 8 / 5 / 3%) are illustrative; the bounds are computed.</figcaption>
+</figure>
+<p>With a generic sample, the three child nodes cannot clear the floor <i>even if every label is right</i>. The adaptive allocation moves labels from the large node, which needs far fewer to stay certified, to the small ones that cannot be certified without them.</p>
+</div>
+</div>
+</section>
+
+<section class="band" id="cart">
+<div class="in">
+<h2>Yes: easy cases leave at the top, hard ones sink</h2>
+<div class="grid">
+<div>
+<p>Compared with an ordinary decision tree, this one <b>sorts by difficulty</b>. An ordinary tree sends every case to exactly one leaf, and its depth order follows impurity reduction, not difficulty: an easy case can sit at depth 7 and a coin flip at depth 2. Here each node <i>removes</i> the cases it can settle, so the population that flows down is progressively harder. It is closer to the attentional cascade used in face detection than to an ordinary decision tree: cheap, confident decisions first, expensive attention on what is left.</p>
+<p>Two qualifications:</p>
+<ul>
+<li><b>Depth means "hard for the general model", not hard in itself.</b> A router can send a group sideways to a specialist that finds it easy. Public bodies were hard for the general head and easy once split out with their own rule.</li>
+<li><b>The bottom holds two different kinds of hard.</b> <i>Edge cases</i> are precise but rare: more specific features or targeted labels resolve them, so splitting should continue. <i>Noisy regions</i> are irreducible: label disputes, missing data, true ambiguity. The stopping rules exist to tell these apart: edge cases get another split or more labels; noise gets a terminal (MAYBE or LLM review) and the search stops spending there.</li>
+</ul>
+<p>One exception runs the other way. <b>Retrieval failures sit near the root</b> even though they are the hardest cases of all. 15.3% of matchable MAYBE identities have the right EIN missing or buried, and no node below retrieval can fix that. The tree orders by difficulty <i>within what retrieval found</i>.</p>
+</div>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th></th><th>Ordinary decision tree</th><th>Genomic cascade</th></tr></thead>
+<tbody>
+<tr><td>Node does</td><td>One feature split</td><td>A three-way decision: accept, reject, route</td></tr>
+<tr><td>Split chosen by</td><td>Child purity (Gini, entropy)</td><td>Utility gain of two specialised nodes over one, held out</td></tr>
+<tr><td>Abstains?</td><td>No: every leaf predicts</td><td>Yes: MAYBE is a measured output</td></tr>
+<tr><td>Models per node</td><td>None (a constant per leaf)</td><td>Two, each with its own features and unit</td></tr>
+<tr><td>Features</td><td>Global</td><td>Global plus local, tabulated on the node's own cases</td></tr>
+<tr><td>Depth order</td><td>By impurity reduction</td><td>By difficulty for the models above</td></tr>
+<tr><td>Confidence</td><td>One overall accuracy</td><td>A precision bound per node and action</td></tr>
+<tr><td>Training data</td><td>One sample</td><td>Labels bought per node, weighted by 1/π</td></tr>
+<tr><td>Grown by</td><td>Greedy, once</td><td>Many times, annealed, locked from the root</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band" id="genome">
+<div class="in grid">
+<div>
+<h2>The genome is a tree written down</h2>
+<p>A genome is a YAML tree of node genes plus a few global settings. Searched: structure, gates, routers, model types, feature families, local features, guards, retrieval routes. Fitted inside each evaluation: model weights. Solved: thresholds. Fixed by people: the labelling convention, error costs and precision floors. No fitness function can choose its own labels.</p>
+<p><b>Fitness</b> is the utility of the whole tree on held-out folds: correct decisions minus 10 per wrong YES, 3 per wrong NO, 1 per MAYBE, 0.2 per LLM call. It is subject to every node and action meeting its floor on the lower bound. The best genomes are kept on a front of utility, lower-bound precision, simplicity and stability. The evaluated winner <i>is</i> the per-region confidence table.</p>
+<p><b>First test.</b> Seed the search with today's cascade minus three findings we made by hand: the public-body split, the separate reject head, and the choice between keeping and re-picking. Pass if the search rediscovers at least two and matches 36.5% at 97.1% on the second random draw. If it cannot rediscover known findings, it will not find new ones at this data size.</p>
+<p class="note">Full specification: <code>dev/GENOMIC-CASCADE.md</code> in pfmatch.</p>
+</div>
+<figure style="margin-top:0">
+<button class="copy" id="cp">Copy</button>
+<pre id="yml"><code>genome:
+  id: g-0412
+  globals:            # fixed by people
+    label_convention: public body -> support org
+    costs: {wrong_yes: 10, wrong_no: 3, maybe: 1, llm: 0.2}
+    floor: {accept: 0.95, reject: 0.95}   # lower bound
+  candidate_pool: superset-13
+  root: scope
+nodes:
+  accept:
+    decision: accept_pick
+    unit: pair set -> identity
+    gate: "true"
+    features:
+      base: [-family:N, +trunc]
+      local: [rank(rule_score), te(funder)]
+    accept: {model: xgboost, solve: lb >= 0.95, mode: keep_pick}
+    reject: {model: ridge, unit: identity,
+             features: [group, detectors]}
+    guards: [{if: person_co_edu, forbid: YES}]
+    router:
+      type: tree
+      inputs: [p_acc, p_rej, recipient_kind, n_cand]
+      children:
+        - {to: public, gate: "kind == public_body"}
+        - {to: crowded, gate: "generic & n_cand > 100"}
+        - {to: MAYBE_LLM, gate: else}
+  public:
+    decision: accept_pick
+    gate: "kind == public_body"
+    features: {local: [support_word_same_city]}
+    accept: {model: glmnet, solve: lb >= 0.95}
+    reject: {rules: [no_support_org_candidate]}</code></pre>
+<figcaption>An excerpt of a genome, abbreviated.</figcaption>
+</figure>
+</div>
+</section>
+
+<script>
+{
+const NS='http://www.w3.org/2000/svg';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+// a node box: x,y centre; w,h; title; sub; style: 'main'|'out'|'cand'|'lock'|'thaw'|'term'
+function box(n){
+  const w=n.w||190,h=n.h||54,x=n.x-w/2,y=n.y-h/2;
+  const st=n.s||'out';
+  const fill=st==='lock'||st==='main'?'currentColor':st==='thaw'?'var(--red)':'var(--bg)';
+  const stroke=st==='cand'?'var(--red)':'currentColor';
+  const dash=st==='cand'||st==='term'?' stroke-dasharray="5 4"':'';
+  const tc=st==='lock'||st==='main'||st==='thaw'?'var(--bg)':'currentColor';
+  return `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${fill}" stroke="${stroke}" stroke-width="2"${dash}/>`+
+    `<text x="${n.x}" y="${n.y-(n.sub?4:-5)}" text-anchor="middle" class="svgb" style="fill:${tc}">${esc(n.t)}</text>`+
+    (n.sub?`<text x="${n.x}" y="${n.y+14}" text-anchor="middle" class="svgs" style="fill:${tc}">${esc(n.sub)}</text>`:'');
+}
+function exitPill(x,y,txt,red){
+  const w=Math.max(54,txt.length*7.2+18);
+  return `<rect x="${x-w/2}" y="${y-13}" width="${w}" height="26" rx="13" fill="${red?'var(--red)':'var(--bg)'}" stroke="${red?'var(--red)':'currentColor'}" stroke-width="1.5"/>`+
+   `<text x="${x}" y="${y+4.5}" text-anchor="middle" class="svgt" style="fill:${red?'#fff':'currentColor'};font-weight:700">${esc(txt)}</text>`;
+}
+function edge(a,b,label,dash){
+  const y1=a.y+(a.h||54)/2,y2=b.y-(b.h||54)/2,my=(y1+y2)/2;
+  return `<path d="M${a.x},${y1} C${a.x},${my} ${b.x},${my} ${b.x},${y2-3}" fill="none" stroke="currentColor" stroke-width="1.6"${dash?' stroke-dasharray="5 4"':''} marker-end="url(#ah)"/>`+
+   (label?`<text x="${b.x}" y="${y2-10}" text-anchor="middle" class="svgs">${esc(label)}</text>`:'');
+}
+function side(n,yesTxt,noTxt){
+  const w=n.w||190; let s='';
+  if(yesTxt){const px=n.x+w/2+70;s+=`<line x1="${n.x+w/2}" y1="${n.y}" x2="${px-40}" y2="${n.y}" stroke="currentColor" stroke-width="1.6" marker-end="url(#ah)"/>`+exitPill(px,n.y,yesTxt,true);}
+  if(noTxt){const px=n.x-w/2-70;s+=`<line x1="${n.x-w/2}" y1="${n.y}" x2="${px+40}" y2="${n.y}" stroke="currentColor" stroke-width="1.6" marker-end="url(#ah)"/>`+exitPill(px,n.y,noTxt,false);}
+  return s;
+}
+function draw(svg,T){
+  const by={};T.nodes.forEach(n=>by[n.id]=n);
+  let s=`<defs><marker id="ah${svg.id}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs>`;
+  T.nodes.forEach(n=>{if(n.p&&by[n.p])s+=edge(by[n.p],n,n.el,n.s==='cand')});
+  T.nodes.forEach(n=>{s+=side(n,n.yes,n.no)});
+  T.nodes.forEach(n=>{s+=box(n)});
+  s=s.replace(/url\(#ah\)/g,`url(#ah${svg.id})`);
+  if(svg.tagName.toLowerCase()==='g')svg.innerHTML=s; else svg.innerHTML=s;
+}
+
+// ---- hero: today's cascade ----
+const HERO={nodes:[
+ {id:'s',t:'Scope',sub:'exempt-org grant at all?',x:500,y:40,s:'main',no:'OOS'},
+ {id:'r',t:'Retrieval',sub:'right EIN among candidates?',x:500,y:140,s:'main',p:'s',no:'no candidates',el:'in scope'},
+ {id:'a',t:'Accept the pick',sub:'MAYBE tier',x:500,y:245,s:'main',p:'r',yes:'YES 36.5% · 97.1%',no:'NO: none at 95%',w:200},
+ {id:'pb',t:'Public bodies',sub:'link to support org',x:190,y:385,p:'a',el:'kind = public body',w:180},
+ {id:'cr',t:'Crowded names',sub:'local chapter first',x:420,y:385,p:'a',el:'generic, n_cand > 100',w:180},
+ {id:'cf',t:'Score conflict',sub:'both heads confident',x:650,y:385,p:'a',el:'p_acc & p_rej high',w:180},
+ {id:'m',t:'MAYBE → LLM',sub:'what nothing claims',x:870,y:385,p:'a',s:'term',el:'else',w:180}
+]};
+// the hero uses the doc-level marker id "ah"
+{const g=document.getElementById('hero');const svgEl=g.ownerSVGElement;svgEl.id='hsvg';draw(svgEl,HERO);
+ svgEl.setAttribute('aria-label',"Today's pfmatch cascade drawn as a genomic tree: scope, retrieval and accept nodes with confident exits on both sides, and a router sending the ambiguous rest to specialised child nodes.");}
+
+// ---- anatomy ----
+{const svg=document.getElementById('anat').ownerSVGElement;svg.id='asvg';
+ const N=[
+  {t:'Cases routed here',sub:'from the parent router',x:260,y:34,w:240,s:'term'},
+  {t:'Entry gate',sub:'kind == public_body',x:260,y:120,w:240},
+  {t:'Local features',sub:'computed on this node only',x:260,y:206,w:240},
+ ];
+ let s=`<defs><marker id="aha" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs>`;
+ const ar=(x1,y1,x2,y2,l,anc)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="currentColor" stroke-width="1.6" marker-end="url(#aha)"/>`+(l?`<text x="${(x1+x2)/2+(anc==='end'?-6:6)}" y="${(y1+y2)/2+4}" text-anchor="${anc||'start'}" class="svgs">${esc(l)}</text>`:'');
+ s+=ar(260,61,260,90)+ar(260,147,260,176);
+ s+=ar(230,233,140,288)+ar(290,233,380,288);
+ s+=box({t:'Accept head',sub:'tuned for precision on yes',x:130,y:318,w:220,s:'main'});
+ s+=box({t:'Reject head',sub:'own features, own unit',x:390,y:318,w:220,s:'main'});
+ s+=ar(130,345,130,392,'p_acc ≥ t_acc','start')+exitPill(130,410,'YES',true);
+ s+=ar(390,345,390,392,'p_rej ≥ t_rej','start')+exitPill(390,410,'NO',false);
+ s+=`<path d="M175,345 C200,440 240,450 252,470" fill="none" stroke="currentColor" stroke-width="1.6" marker-end="url(#aha)"/><path d="M345,345 C320,440 280,450 268,470" fill="none" stroke="currentColor" stroke-width="1.6" marker-end="url(#aha)"/>`;
+ s+=`<text x="260" y="445" text-anchor="middle" class="svgs">neither claims, or both</text>`;
+ s+=box({t:'Router',sub:'rules or a depth-2 tree',x:260,y:500,w:240,s:'thaw'});
+ s+=ar(200,527,110,590)+ar(260,527,260,590)+ar(320,527,410,590);
+ s+=box({t:'Child A',x:100,y:612,w:150,h:40})+box({t:'Child B',x:260,y:612,w:150,h:40})+box({t:'MAYBE / LLM',x:420,y:612,w:150,h:40,s:'term'});
+ N.forEach(n=>s+=box(n));
+ svg.innerHTML=s;}
+
+// ---- score plane ----
+{const svg=document.getElementById('plane').ownerSVGElement;
+ const X0=70,Y0=410,W=400,H=370,tx=X0+W*0.78,ty=Y0-H*0.8;
+ let s=`<rect x="${tx}" y="${Y0-H}" width="${X0+W-tx}" height="${H}" fill="var(--red)" opacity=".85"/>`+
+  `<rect x="${X0}" y="${Y0-H}" width="${W}" height="${ty-(Y0-H)}" fill="currentColor" opacity=".85"/>`+
+  `<rect x="${tx}" y="${Y0-H}" width="${X0+W-tx}" height="${ty-(Y0-H)}" fill="var(--pane)" stroke="currentColor" stroke-width="2"/>`+
+  `<rect x="${X0}" y="${ty}" width="${tx-X0}" height="${Y0-ty}" fill="var(--pane)"/>`+
+  `<line x1="${X0}" y1="${Y0}" x2="${X0+W}" y2="${Y0}" stroke="currentColor" stroke-width="2"/><line x1="${X0}" y1="${Y0}" x2="${X0}" y2="${Y0-H}" stroke="currentColor" stroke-width="2"/>`+
+  `<text x="${X0+W/2}" y="${Y0+32}" text-anchor="middle" class="svgt">accept score p_acc</text>`+
+  `<text x="${X0-40}" y="${Y0-H/2}" text-anchor="middle" class="svgt" transform="rotate(-90 ${X0-40} ${Y0-H/2})">reject score p_rej</text>`+
+  `<text x="${tx}" y="${Y0+16}" text-anchor="middle" class="svgs">t_acc</text><text x="${X0-8}" y="${ty+4}" text-anchor="end" class="svgs">t_rej</text>`+
+  `<text x="${(tx+X0+W)/2}" y="${(ty+Y0)/2}" text-anchor="middle" class="svgb" style="fill:#fff">YES</text>`+
+  `<text x="${(X0+tx)/2}" y="${(Y0-H+ty)/2+5}" text-anchor="middle" class="svgb" style="fill:var(--bg)">NO</text>`+
+  `<text x="${(tx+X0+W)/2}" y="${(Y0-H+ty)/2-2}" text-anchor="middle" class="svgs">conflict</text><text x="${(tx+X0+W)/2}" y="${(Y0-H+ty)/2+12}" text-anchor="middle" class="svgs">→ router</text>`+
+  `<text x="${(X0+tx)/2}" y="${(ty+Y0)/2-6}" text-anchor="middle" class="svgb">Ambiguous</text><text x="${(X0+tx)/2}" y="${(ty+Y0)/2+14}" text-anchor="middle" class="svgs">neither head is confident → router</text>`;
+ // router pivots shown as dashed cut lines inside the ambiguous region
+ s+=`<line x1="${X0+120}" y1="${ty}" x2="${X0+120}" y2="${Y0}" stroke="var(--red)" stroke-width="1.6" stroke-dasharray="5 4"/><text x="${X0+126}" y="${Y0-12}" class="svgs">pivot: kind = public body</text>`;
+ s+=`<line x1="${X0+120}" y1="${ty+70}" x2="${tx}" y2="${ty+70}" stroke="var(--red)" stroke-width="1.6" stroke-dasharray="5 4"/><text x="${X0+126}" y="${ty+62}" class="svgs">pivot: near a threshold</text>`;
+ svg.innerHTML=s;}
+
+// ---- example trees ----
+const EX=[
+ {cap:"A. Today's cascade as the seed genome. The accept node has both heads, but the reject head clears nothing at 95%, so everything it does not accept goes to MAYBE. Every child below it is a candidate.",nodes:[
+  {id:'s',t:'Scope',x:500,y:40,s:'main',no:'OOS'},
+  {id:'r',t:'Retrieval',sub:'name passes',x:500,y:135,s:'main',p:'s',no:'NO'},
+  {id:'a',t:'Accept the pick',sub:'xgboost · keep pick',x:500,y:235,s:'main',p:'r',yes:'YES',no:'NO (ridge)',w:200},
+  {id:'m',t:'MAYBE → LLM',x:500,y:350,p:'a',s:'term',el:'everything else'}]},
+ {cap:"B. Illustration: an island whose router splits by recipient kind after the accept node. The public-body child has its own model and a rule-based reject (no support organisation candidate). Individuals get a reject-only node.",nodes:[
+  {id:'s',t:'Scope',x:500,y:40,s:'main',no:'OOS'},
+  {id:'r',t:'Retrieval',sub:'name + address',x:500,y:130,s:'main',p:'s',no:'NO'},
+  {id:'a',t:'Accept the pick',sub:'general heads',x:500,y:225,s:'main',p:'r',yes:'YES',no:'NO',w:200},
+  {id:'pb',t:'Public body',sub:'glmnet · support org',x:170,y:355,p:'a',el:'public body',yes:'YES',w:170},
+  {id:'ind',t:'Person-like name',sub:'reject-only node',x:500,y:355,p:'a',el:'person-like',no:'NO',w:170},
+  {id:'m',t:'MAYBE → LLM',x:830,y:355,p:'a',s:'term',el:'else',w:170}]},
+ {cap:"C. Illustration: an island whose router splits on the two scores. Conflicts (both heads confident) and near-threshold cases get their own children with local features; the rest go to MAYBE. Same data, different decomposition: the search keeps both and lets them compete.",nodes:[
+  {id:'s',t:'Scope',x:500,y:40,s:'main',no:'OOS'},
+  {id:'r',t:'Retrieval',sub:'name + address',x:500,y:130,s:'main',p:'s',no:'NO'},
+  {id:'a',t:'Accept the pick',sub:'general heads',x:500,y:225,s:'main',p:'r',yes:'YES',no:'NO',w:200},
+  {id:'cf',t:'Conflict',sub:'sibling vs chapter rules',x:170,y:355,p:'a',el:'both confident',yes:'YES',w:170},
+  {id:'nt',t:'Near threshold',sub:'local rank features',x:500,y:355,p:'a',el:'p_acc near t',yes:'YES',w:170},
+  {id:'m',t:'MAYBE → LLM',x:830,y:355,p:'a',s:'term',el:'else',w:170}]}
+];
+const exs=document.getElementById('ex'),excap=document.getElementById('excap');
+function showEx(i){draw(exs,EX[i]);excap.textContent=EX[i].cap;exs.setAttribute('aria-label',EX[i].cap);
+ ['t0','t1','t2'].forEach((id,j)=>document.getElementById(id).setAttribute('aria-pressed',j===i?'true':'false'));}
+['t0','t1','t2'].forEach((id,j)=>document.getElementById(id).addEventListener('click',()=>showEx(j)));
+showEx(0);
+
+// ---- annealing ----
+const G=[
+ {g:'0',T:1,cap:'Generation 0. The seed: scope, retrieval and accept are fixed by today\'s cascade, but nothing is locked. Temperature high: large moves are accepted even when slightly worse.',st:{s:'out',r:'out',a:'out',m:'term'}},
+ {g:'1–15',T:.85,cap:'Generations 1–15. Many trees are grown. Candidate children appear and disappear under the accept node: a public-body split and a score-conflict split are tried.',st:{s:'out',r:'out',a:'out',pb:'cand',cf:'cand',m:'term'}},
+ {g:'16',T:.6,cap:'Generation 16. Scope and retrieval have not changed among the best genomes for several generations and two fold redraws: they lock. The public-body child survives; the conflict child is pruned; a crowded-name child is tried.',st:{s:'lock',r:'lock',a:'out',pb:'out',cr:'cand',m:'term'}},
+ {g:'22',T:.5,cap:'Generation 22. A thaw: a new retrieval route (the address pass) is proposed. Retrieval reopens because the change alters every candidate set below it. Thaws are rare, deliberate and logged.',st:{s:'lock',r:'thaw',a:'out',pb:'out',cr:'cand',m:'term'}},
+ {g:'30',T:.25,cap:'Generation 30. Retrieval relocks with the address route; the accept node locks. Only the children are still searched, and the routed populations above them are cached, so each evaluation is cheap.',st:{s:'lock',r:'lock',a:'lock',pb:'out',cr:'out',m:'term'}},
+ {g:'40',T:.05,cap:'Generation 40. Cold. The children lock. Labels are now bought for the locked nodes whose lower bounds are limited by too few cases. The tree is compiled into package code and scored once on the locked holdout.',st:{s:'lock',r:'lock',a:'lock',pb:'lock',cr:'lock',m:'term'}}
+];
+const BASE={s:{t:'Scope',x:280,y:40},r:{t:'Retrieval',x:280,y:135,p:'s'},a:{t:'Accept the pick',x:280,y:235,p:'r',w:200},
+ pb:{t:'Public body',x:80,y:370,p:'a',w:140},cr:{t:'Crowded',x:230,y:370,p:'a',w:130},cf:{t:'Conflict',x:370,y:370,p:'a',w:120},m:{t:'MAYBE',x:490,y:370,p:'a',w:110}};
+const ann=document.getElementById('ann'),gen=document.getElementById('gen'),genl=document.getElementById('genl'),gcap=document.getElementById('gcap'),tbar=document.getElementById('tbar');
+function showGen(i){const G0=G[i];const nodes=Object.keys(G0.st).map(k=>Object.assign({id:k,s:G0.st[k]},BASE[k]));
+ draw(ann,{nodes});genl.textContent=G0.g;gcap.textContent=G0.cap;tbar.style.width=(G0.T*100)+'%';ann.setAttribute('aria-label',G0.cap);}
+gen.addEventListener('input',()=>showGen(+gen.value));showGen(0);
+
+// ---- crossover ----
+{const X=document.getElementById('xo');
+ draw(X,{nodes:[
+  {id:'aA',t:'Accept (A)',sub:'acc xgb keep · rej ridge',x:250,y:40,s:'main',w:220},
+  {id:'pA',t:'Public',sub:'glmnet · reject rule',x:130,y:160,p:'aA',s:'main',w:120},
+  {id:'cA',t:'Crowded',sub:'local chapter',x:250,y:160,p:'aA',s:'main',w:110},
+  {id:'mA',t:'MAYBE',x:370,y:160,p:'aA',s:'term',w:100},
+  {id:'aB',t:'Accept (B)',sub:'acc xgb free · rej xgb',x:750,y:40,s:'thaw',w:220},
+  {id:'pB',t:'Public',sub:'xgb · school token',x:630,y:160,p:'aB',s:'thaw',w:120},
+  {id:'fB',t:'Conflict',sub:'both confident',x:750,y:160,p:'aB',s:'thaw',w:110},
+  {id:'mB',t:'MAYBE',x:870,y:160,p:'aB',s:'term',w:100},
+  {id:'aC',t:'Accept (child)',sub:'acc from A · rej from B',x:500,y:300,s:'out',w:230},
+  {id:'pC',t:'Public',sub:'acc B · rej A',x:290,y:420,p:'aC',s:'out',w:130},
+  {id:'cC',t:'Crowded',sub:'from A',x:430,y:420,p:'aC',s:'main',w:110},
+  {id:'fC',t:'Conflict',sub:'from B',x:570,y:420,p:'aC',s:'thaw',w:110},
+  {id:'mC',t:'MAYBE',x:710,y:420,p:'aC',s:'term',w:100}]});
+ const ex=`<path d="M190,190 C240,250 300,260 330,385" fill="none" stroke="currentColor" stroke-width="1.4" stroke-dasharray="3 4"/>`+
+  `<path d="M570,190 C450,250 330,260 300,385" fill="none" stroke="var(--red)" stroke-width="1.4" stroke-dasharray="3 4"/>`+
+  `<text x="440" y="236" text-anchor="middle" class="svgs">homologous: 91% same cases</text>`+
+  `<text x="40" y="250" class="svgb">Parent A</text><text x="960" y="250" text-anchor="end" class="svgb" style="fill:var(--red)">Parent B</text>`+
+  `<text x="500" y="466" text-anchor="middle" class="svgb">Child</text>`;
+ X.insertAdjacentHTML('beforeend',ex);}
+
+// ---- allocation bars ----
+const AL=[
+ {lab:'Accept node, rest',gen:672,ad:300},{lab:'Public bodies',gen:64,ad:200},{lab:'Crowded names',gen:40,ad:160},{lab:'Score conflict',gen:24,ad:140}];
+const lb=n=>Math.pow(0.05,1/n);
+const al=document.getElementById('alloc');
+function showAl(k){al.innerHTML=AL.map(r=>{const n=k?r.ad:r.gen,b=lb(n),ok=b>=0.95;
+ return `<div class="bar"><span>${esc(r.lab)}<br><span class="note">${n} labels</span></span><span class="t"><i class="${ok?'':'r'}" style="width:${(n/672*100).toFixed(1)}%"></i></span><span class="v"><b style="color:${ok?'inherit':'var(--red)'}">${b.toFixed(3)}</b></span></div>`}).join('');
+ ['a0','a1'].forEach((id,j)=>document.getElementById(id).setAttribute('aria-pressed',j===k?'true':'false'));}
+['a0','a1'].forEach((id,j)=>document.getElementById(id).addEventListener('click',()=>showAl(j)));showAl(0);
+
+// ---- copy ----
+document.getElementById('cp').addEventListener('click',async e=>{try{await navigator.clipboard.writeText(document.getElementById('yml').textContent);e.target.textContent='Copied'}catch(_){e.target.textContent='Select and copy'}});
+}
+</script>
+</body>
+</html>

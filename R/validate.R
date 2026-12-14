@@ -224,7 +224,7 @@ pf_validate_grants <- function(grants, strict = FALSE, verbose = TRUE) {
 # The only reference columns a run can supply for itself: pf_add_recovery_keys()
 # derives all three from name_key. That is why their absence is a warning when
 # the run is going to call it anyway, and a failure when it is not.
-.pf_derivable_cols <- function() c("name_acro", "name_pre", "name_is_acro")
+.pf_derivable_cols <- function() c("name_acro", "name_pre", "name_is_acro", "addr_key")
 
 # Name the release a signature belongs to rather than printing a bare hash. A
 # hash is a good fingerprint and a poor label, and npnormalize 0.1.9 can date

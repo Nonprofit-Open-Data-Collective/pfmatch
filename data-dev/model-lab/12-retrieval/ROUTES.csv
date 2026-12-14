@@ -1,0 +1,6 @@
+route,fires,proposed,new_pairs,new_per_fire,right_any,right_new,of_never,new_on_NONE_groups,fires_NONE
+R1a_address,665,4560,3695,5.6,429,47,47,235,71
+R1b_address_token,535,1299,461,0.9,406,33,33,35,46
+R2_acronym,76,5929,5570,73.3,60,9,9,55,6
+R3_support_org,60,1006,743,12.4,14,4,4,35,14
+R1b+R2+R3,584,8128,6740,11.5,429,37,37,124,60

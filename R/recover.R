@@ -97,8 +97,15 @@ pf_initials <- function(name_key) {
 #' @param only_truncated Optional logical vector, one per row. When supplied,
 #'   `name_pre` is `NA` wherever it is `FALSE`, so the prefix pass never fires on
 #'   a name that was not cut off.
-#' @return `d` with the three columns added.
-pf_add_recovery_keys <- function(d, prefix_len = 18L, only_truncated = NULL) {
+#' @param addr_max For the address key: on a reference frame (one with an
+#'   `.ein` column), an address holding more than this many distinct EINs gets
+#'   no key, so office towers and registered-agent addresses do not fan out.
+#'   A query frame is never capped.
+#' @return `d` with the recovery columns added: `name_acro`, `name_pre`,
+#'   `name_is_acro` and `addr_key` (house number + ZIP5, `NA` for PO boxes and
+#'   rows without either).
+pf_add_recovery_keys <- function(d, prefix_len = 18L, only_truncated = NULL,
+                                 addr_max = 20L) {
   ac <- pf_initials(d$name_key)
   nk <- ifelse(is.na(d$name_key), "", d$name_key)
   blank <- function(x) ifelse(is.na(x), "", x)
@@ -111,7 +118,29 @@ pf_add_recovery_keys <- function(d, prefix_len = 18L, only_truncated = NULL) {
   }
   d$name_is_acro <- !grepl(" ", nk, fixed = TRUE) & nchar(nk) >= 3L & nchar(nk) <= 8L &
                     !grepl("[0-9]", nk)
+  d$addr_key <- pf_address_key(d, addr_max)
   d
+}
+
+#' House number + ZIP5 key for the address pass
+#'
+#' `NA` where either part is missing or the row is a PO box. On a reference
+#' frame (with `.ein`), addresses shared by more than `addr_max` distinct EINs
+#' are dropped.
+#' @noRd
+pf_address_key <- function(d, addr_max = 20L) {
+  num <- if (is.null(d$street_num)) rep(NA_character_, nrow(d)) else as.character(d$street_num)
+  zip <- if (is.null(d$zip5)) rep(NA_character_, nrow(d)) else as.character(d$zip5)
+  po  <- if (is.null(d$is_po_box)) rep(FALSE, nrow(d)) else d$is_po_box %in% TRUE
+  ok  <- !is.na(num) & nzchar(num) & grepl("^[0-9]+$", num) & !is.na(zip) &
+         grepl("^[0-9]{5}$", zip) & !po
+  key <- ifelse(ok, paste(num, zip), NA_character_)
+  if (!is.null(d$.ein) && is.finite(addr_max)) {
+    kd <- data.table::data.table(k = key, e = d$.ein)[!is.na(k)]
+    n  <- kd[, list(n = data.table::uniqueN(e)), by = "k"]
+    key[key %in% n$k[n$n > addr_max]] <- NA_character_
+  }
+  key
 }
 #' Stage 4 recovery passes
 #'
@@ -130,10 +159,17 @@ pf_add_recovery_keys <- function(d, prefix_len = 18L, only_truncated = NULL) {
 #' @param state Block these passes on state as well. `TRUE` keeps them cheap;
 #'   `FALSE` is the recall-maximising setting for a small residual.
 #' @param max_ref_freq,min_pair_idf Token pruning for the acronym pass.
+#' @param address Add pass D3-address: block on house number + ZIP5
+#'   (`addr_key` from [pf_add_recovery_keys()]), with no name key at all. Off by
+#'   default. In the model lab it retrieved the right EIN for 47 of 78 matchable
+#'   identities that no name-keyed pass found (`data-dev/model-lab/12-retrieval/`),
+#'   but a lone address EIN is right only about two times in three, so a pick
+#'   this pass alone reached is capped at MAYBE by [pf_match_grants()] and
+#'   decided downstream.
 #' @return A list of pass specifications.
 #' @export
 pf_recovery_passes <- function(state = TRUE, max_ref_freq = 5000,
-                               min_pair_idf = 8) {
+                               min_pair_idf = 8, address = FALSE) {
   by <- if (state) "state" else NULL
   keys <- function(k) if (state) c(k, "state") else k
   list(
@@ -147,8 +183,11 @@ pf_recovery_passes <- function(state = TRUE, max_ref_freq = 5000,
     # pass A1, the most efficient pass in the whole cascade.
     list(name = "D2-prefix", desc = "name prefix + ZIP5 (truncated source names)",
          args = list(by = NULL, by_x = c("name_pre", "zip5"),
-                     by_y = c("name_pre", "zip5"), token = FALSE))
-  )
+                     by_y = c("name_pre", "zip5"), token = FALSE)),
+    if (address)
+      list(name = "D3-address", desc = "house number + ZIP5, no name key",
+           args = list(by = NULL, by_x = "addr_key", by_y = "addr_key", token = FALSE))
+  ) |> Filter(f = Negate(is.null))
 }
 #' Recover a recipient name typed into the street field
 #'

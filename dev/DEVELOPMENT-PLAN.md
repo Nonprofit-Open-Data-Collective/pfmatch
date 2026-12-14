@@ -1,5 +1,246 @@
 # pfmatch development plan
 
+**Rewritten 2026-12-14** around one organising idea, after the model lab
+(`data-dev/model-lab/`, `dev/REFINEMENT-LAB-FRAMEWORK.md`) overturned two of
+this plan's standing conclusions: that no MAYBE can be auto-accepted, and that
+the pairwise ranker had to wait for Phase 4. Part A is the plan going forward.
+Part B keeps the infrastructure phases written 2026-08 to 2026-11 (reference
+expansion, dyads, the production run, partitions, adjudication layers), with
+the passages the lab made obsolete marked as such. `data-dev/model-lab/LAB-PLAN.md`
+is now the round-1 problem card only; its standing parts are merged into §A3.
+
+---
+
+# Part A. Decompose the cascade, stage by stage
+
+## A1. The organising idea
+
+**No single model performs well everywhere.** The lab's own evidence:
+
+* The promote model (pair-level boosting) clears 36.5% of MAYBE at 97.1%, but
+  the same scores give almost no safe NO. Detectors added *to the pair model*
+  made it worse (top-1 76.3 -> 75.1); the same detectors in a separate
+  *group-level reject head* moved safe NO from 6 to 62 (`05-detectors/`).
+* Accept and reject fail on different cases. Wrong accepts are siblings,
+  chapters and entity-vs-foundation pairs; wrong rejects are public bodies that
+  have a support organisation and crowded generic names.
+* The largest single gain of the lab came from splitting a category out and
+  settling it (public bodies -> their support organisation): +6.5 points of
+  MAYBE clearance at unchanged precision, more than any feature round.
+
+So the plan for every stage is the same shape:
+
+1. **A confident-accept model** tuned for precision on what it claims.
+2. **A confident-reject model** built separately, on its own features (group
+   level, detectors, absence evidence), tuned for precision on *its* claims.
+3. **MAYBE is what neither claims**, and it is itself a population to model:
+   it gets its own router, not the leftovers of the two heads.
+4. **Routers and gates** send each case to the sub-model that performs best on
+   it. A router is found by a **heterogeneity search**: slice the out-of-fold
+   errors by candidate attributes (pass, purpose, recipient kind, dollar band,
+   repeat recipient, address type, name length), test whether a split beats
+   one model (framework §4: error slicing, instability test, nested
+   comparison, partial pooling), and keep the split only if it wins on a
+   locked holdout.
+5. **Each split is a new, smaller problem** with its own problem card,
+   labels, error budget and stopping rule. The cascade becomes a tree of
+   small, well-measured decisions rather than one global threshold.
+
+`dev/GENOMIC-CASCADE.md` (2026-12-14) writes this tree down as a genome (nodes
+with accept and reject heads, gates, local features, routers) and proposes a
+grow-anneal-lock genetic search over it, so the splitting done by hand in
+rounds 1-4 can be proposed and tested by a search.
+
+## A2. The stages, and where each one stands
+
+| Stage | Accept side | Reject side | Router / gate | Status | Next |
+|---|---|---|---|---|---|
+| **S0. Scope** (is this an exempt-org grant at all?) | — | individuals, foreign (`OOS`), person c/o school guard | `pf_recipient_kind()` | rules only | measure as its own stage: share and precision per kind |
+| **S1. Retrieval** (is the right EIN among the candidates?) | 11 blocking passes + recovery passes, all **name-keyed** | — | none | **11.3% of matchable MAYBE never retrieved, 4.0% retrieved but buried** (§A4) | address-keyed pass, alias/acronym routes, support-organisation route |
+| **S2. Ranking** (which candidate?) | cascade score; `pf_rerank_maybe()` E1/E2(/E4); promote head's re-pick | — | dyad collapse (same body twice) | top-1 on MAYBE 61 -> 80% (holdout 2) | distil into cascade rules (§A5 step 6) |
+| **S3. Accept** (is the pick right?) | cascade YES; **promote head** (keep pick, 36.5% of MAYBE at 97.1%) | — | person c/o guard | packaged, opt-in (`refine =`) | per-region error table; production run |
+| **S4. Reject** (no exempt recipient) | — | cascade NO; reject head (85%, not packaged); `pf_not_exempt_guard()` (conflicts with the support-org convention) | recipient-kind detectors | **below target** | separate reject model per kind; guard that spares support-org candidates |
+| **S5. Residual** (what nothing claims) | LLM adjudication layers 1-2 | LLM layer 3 (search) establishes absence | cheap arm's own confidence | measured on 27/91 cases (Part B, Phase 4b) | route only the residual, with the region as context |
+
+Two properties to keep while splitting:
+
+* **Every gate is measured as its own stage**, with its error count, before
+  anything downstream is credited. A gate that mis-routes 5% of cases caps the
+  sub-model behind it.
+* **Each stage ships a confidence by region**, not one overall number
+  (framework §12): "a YES in region R is wrong about 1 time in N".
+
+## A3. Method (standing rules, merged from `LAB-PLAN.md` and the framework)
+
+**Unit and labels.** One deduplicated recipient identity (`PFI-...`); choose 0
+or 1 EIN; NONE is a real answer (individual, not exempt, unfindable). Labels
+are made by web-search labellers under `dev/TRUTH-LABELING-PROTOCOL.md`;
+conventions are written down *before* a labelling round (the public-body rule,
+2026-12-14, is the model of this).
+
+**Samples.**
+* *Training* pools every labelled round, unweighted.
+* *Evaluation* uses design weights (inclusion probabilities recorded per
+  round), and **every round keeps a pure simple random stream** that no model
+  chose. Two simple random draws now exist (`09-random/`, `11-random2/`).
+* *Holdouts* are scored once, with thresholds frozen beforehand. A spent
+  holdout becomes training data.
+* *Paired comparisons*: score old and new systems on the same fresh draw and
+  label the union of their accepts (round 4 did this with 190 labels).
+
+**Labels are the binding constraint, so they are audited.**
+* **Noise floor** (framework §11, not yet done): double-label a random sample
+  with an independent labeller; the disagreement rate bounds every claimed
+  gain.
+* Confident model-vs-label disagreements go to adjudication before they count.
+
+**Shipping form.** Rules compiled into package code where a short rule list
+recovers most of a model's gain; otherwise an opt-in model step with its
+thresholds, training record and check script in `inst/extdata/` and
+`data-dev/model-lab/` (the promote head's `head.dcf` and `package-check4.R`).
+
+**Stopping rules** (framework §8): stop a line of work when the gain is inside
+the bootstrap interval, when the residual errors are label disputes, when the
+residual needs information no feature encodes (then go to data, not search),
+or when a fitted learning curve says more labels buy less than the next
+round costs.
+
+## A4. Focus: the matchable cases nobody matches
+
+`data-dev/model-lab/12-retrieval/` (`profile.R`, `PROFILE.txt`,
+`never-retrieved.csv`, `buried.csv`), on the 797 labelled MAYBE groups of
+round 4:
+
+| Of 692 matchable MAYBE identities | n | share |
+|---|---:|---:|
+| right EIN is the cascade's top candidate | 444 | 64.2% |
+| retrieved, on the shortlist, not on top (ranking's job, S2) | 142 | 20.5% |
+| **retrieved but buried** below the lab shortlist (median rule rank 48) | 28 | 4.0% |
+| **never retrieved** by any pass | 78 | 11.3% |
+
+So **15.3% of the matchable cases cannot be matched by anything downstream of
+retrieval**, however good the ranking and accept models get.
+
+*Scope:* these are MAYBE draws. The NO tier (21.9% of the 2026-08 benchmark) is
+mostly retrieval failures plus genuine absences, and the same routes apply
+there with a larger share; a labelled NO draw is needed to size it (the
+lab has none). Why the 78 were
+never retrieved:
+
+| Reason | n | same house no. + ZIP5 as the filing |
+|---|---:|---:|
+| A. EIN not in the reference (churches, university units) | 6 | — |
+| B. reference row in another state (HQ / province) | 3 | 0 |
+| C. same state, near-identical name: a blocking miss | 5 | 3 |
+| D. same state, partly similar name (`World Research Institute` / `World Resources Institute`, `Chabad House` / `Chabad of Austin`) | 21 | 13 |
+| E. same state, different name: acronym (`BGC`, `NAACP`, `NIJC`, `ADDF`, `MAS NYC`, `ECC Foundation`), rename (`Kirksville College of Osteopathic` -> `A T Still University`), support organisation (8 public bodies), PTA filed under its state congress (`PTA California Congress ...`) | 43 | 30 |
+| **total** | **78** | **46** |
+
+**The single largest finding: 46 of the 72 with a reference row (64%) sit at
+the filing's own house number and ZIP5, and no blocking pass keys on the
+address.** Every pass in `dev/CASCADE.md` blocks on a name key; geography only
+scores. The buried 28 are the mirror image: a generic or national name
+(`Red Cross`, `Planned Parenthood`, `Boys and Girls Club`, a university unit)
+fans out to hundreds of candidates and the local one sinks.
+
+This is a router problem in the sense of §A1: the failures fall into a few
+recognisable kinds, and each wants its own retrieval route:
+
+| Route | Reaches | Risk to measure |
+|---|---|---|
+| **R1. Address-keyed pass**: block on house number + street key + ZIP5, accept candidates whose name shares any content token, acronym or support word | up to 46 never-retrieved | office towers, fiscal sponsors, churches sharing a campus: fan-out per address (`dev/address-only-match.R` measured uniqueness for nameless grants) |
+| **R2. Acronym / initialism route**: expand short all-caps names against the reference's `name_acro`, inside the state | `BGC`, `NAACP`, `NIJC`, `ADDF`, `MAS`, `ECC`, `LHS` (~8) | collisions of short acronyms; gate on ZIP3/city |
+| **R3. Support-organisation route**: for a public body (S0 says so), retrieve `PTO`/`PTA`/`PTSA`/`FOUNDATION`/`FRIENDS OF`/`BOOSTER` + the body's distinctive token in the same city or ZIP; PTAs also under `PTA <STATE> CONGRESS` with the school in the DBA/sort name | 8 relabelled public bodies + 6 PTAs; 11 of the 42 relabelled support orgs were not among the candidates | a neighbouring school's PTO |
+| **R4. Local-chapter route** for national names: when the name is a known federated brand, retrieve the chapters in the filing's ZIP3/city regardless of rule score | most of the buried 28 | sibling-chapter errors (already the promote head's main error class) |
+| **R5. Alias expansion**: Schedule I observed names (Phase 0b stage 1, built, "not wired") and e-file affiliate names | renames, D-class near names | alias precision gate (Phase 0b rules) |
+| Out of reach | 6 EINs not in the reference, 3 out of state | reference expansion (Phase 0b stages 2-3) |
+
+**First measurement (2026-12-14, `12-retrieval/routes.R`, `routes2.R`):**
+
+| Route | Never-retrieved reached (of 78) | Buried reached (of 28) | New pairs per firing identity |
+|---|---:|---:|---:|
+| **R1 address (house no. + ZIP5)** | **47** | **13** | 5.6 (3.8 with fan-out <= 20) |
+| R1 with a shared-name-token gate | 33 | – | 0.9 |
+| R2 acronym | 9 | – | 73 |
+| R3 support organisation | 4 (none beyond R1) | – | 12 |
+| R4 local-first shortlist (tight) | – | 4 | 1.0 |
+
+R1 alone closes **57% of the 15.3% gap** (60 of 106). It is a *retrieval* key,
+not an accept rule: a unique address EIN is right only 64% of the time, so it
+must feed the ranker and promote head. R3 is subsumed by R1; R2 and R4 are
+not worth it as built. About 30 cases need data, not routes (absent EINs,
+out-of-state rows, renamed bodies at another address: R5 and Phase 0b).
+
+Each route is a gate plus a retrieval pass, measured on two numbers: **new
+right EINs retrieved** (recall) and **candidates added per identity** (cost and
+new confusions downstream). The promote and reject models then have to be
+re-checked on the widened candidate sets, because a route that adds the right
+EIN also adds neighbours.
+
+## A5. Next steps, in order
+
+1. **Retrieval, routes R1-R4.** *First pass done* (§A4): R1, the address
+   key, reaches 60 of the 106 unmatched-matchable cases. *End to end done*
+   (2026-12-14, `13-address/`): as an opt-in pass it raised reachable
+   identities 586 -> 624 and top-1 74.9 -> 76.7%, but promotions stayed flat
+   (keep pick 303 -> 291) and safe NOs fell 65 -> 24; picks reached only by
+   the address are now capped at MAYBE in `pf_match_grants()`. **Next:** give
+   address-reached candidates their own node (a router on the pass of the
+   top pick looked promising in-sample: keep pick 308) and test on a fresh
+   draw. Original plan for this step: add R1 as a
+   blocking pass (`street_num + zip5`, fan-out cap ~20) in
+   `pf_recovery_passes()`, re-run the lab match and feature build on the 799
+   groups so the new pairs get features, add an `addr_hit` feature, retrain
+   out of fold, and check that promote precision holds on the widened
+   candidate sets. Then score on a fresh simple random draw. Expected: up to
+   ~7 points more matchable MAYBE reachable, at a few pairs per identity.
+2. **Label-noise floor.** Double-label ~150 random labelled groups with an
+   independent labeller; publish the disagreement rate next to every
+   precision figure. *A few hours; qualifies every number in Part A.*
+3. **Refresh the problem map with a per-region confidence table** (framework
+   §12): regions by recipient kind, pass, re-pick vs keep, generic name,
+   support organisation; precision and Beta interval per region from the two
+   random draws and out-of-fold. Ship the region with each promoted row.
+4. **Reject side as its own model (S4).** Separate reject models by kind
+   (government body with no support-org candidate, individual, crowded generic
+   name), and fix `pf_not_exempt_guard()` to route a public body to NO only when
+   no support-organisation candidate exists. Target 95% on a fresh draw.
+5. **Heterogeneity scout on the accept side (S3)**: the seven slices of the
+   round-1 card (pass, purpose, dollar band, repeat recipient, funder count,
+   address present, e-file vintage) plus recipient kind, with error slicing
+   and the nested comparison. Adopt a split only on a locked holdout.
+6. **Distil (tier 3).** How much of the promote head a short rule list
+   recovers; whatever does, goes into the cascade itself (S2/S3) so the model
+   becomes an optional layer.
+7. **Production run with `refine =`** (Part B, Phase 1), then label a
+   simple random sample of its promoted rows to tighten the 6.5% error bound.
+8. **Fit a learning curve** on the 797 groups before buying the next large
+   labelling round.
+
+Step 1 is first because it is the only one that moves the 15% ceiling; the
+others raise precision or clearance *within* what retrieval already finds.
+
+## A6. Where things stand (2026-12-14)
+
+| Measure | Value | Source |
+|---|---|---|
+| MAYBE identities promoted to YES (keep pick) | **36.5%** (CI 31.8-41.4) | `11-random2/CLEARANCE.txt` |
+| precision of those promotions | **97.1%** (4 wrong of 138; error up to 6.5%) | `11-random2/PRECISION.txt` |
+| tier scale | ~8,200 of 22,490 MAYBE identities (TRI-V2) | |
+| top-1 on MAYBE, model vs cascade | 80.0% vs 61.4% (holdout 2, round 3) | `07-holdout2/` |
+| matchable MAYBE never retrieved / buried | 11.3% / 4.0% | `12-retrieval/` |
+| not-a-nonprofit MAYBE routed to NO | none at 95% (reject head 85%) | `07-holdout2/` |
+
+The 5,000-grant benchmark below (Part B) predates all of this and is kept for
+the infrastructure phases it measured.
+
+---
+
+# Part B. Infrastructure phases (2026-08 to 2026-11)
+
+*Kept as written, except where marked. Superseded statements are flagged
+**[superseded 2026-12-14]**.*
+
 Written 2026-08-20, consolidating the experiments of the last two days into
 ordered phases. Supersedes the ad-hoc ordering in `dev/SCALE-PLAN.md` §7 and
 `dev/ADJUDICATION-PLAN.md` §7, both of which remain accurate about their own
@@ -21,12 +262,12 @@ and on the NO tier the cheap model's advantage is **1.73x on the full bill**
 rather than the 5.1x token ratio, because search billing is the larger half of
 the invoice.
 
-## Where things stand
+## B0. Where things stood (2026-08)
 
 | tier | 5,000-grant benchmark | what is known about it |
 |---|---:|---|
 | YES | 56.4% | 99.8% state-consistent, 82.8% ZIP5. Treated as correct. |
-| MAYBE | 20.1% | 63% contain the right EIN. No safe auto-accept rule exists (72% precision, measured twice). Text enrichment resolves 80% of hard cases. |
+| MAYBE | 20.1% | 63% contain the right EIN. No safe auto-accept *rule* exists (72% precision, measured twice). Text enrichment resolves 80% of hard cases. **[superseded 2026-12-14: the promote head accepts 36.5% of MAYBE at 97.1%, §A6]** |
 | NO | 21.9% | Candidate-generation failures plus genuine absences (government units, foreign, defunct). |
 | OOS | 1.6% | Foreign only, after the recipient-type filter was narrowed. |
 
@@ -43,7 +284,9 @@ Findings that shape everything below, each with its own memo:
   cases. `dev/ENRICHMENT-FINDINGS.md`.
 * **No automated acceptance of MAYBE.** 72% precision on 200 labelled cases;
   independent verification upheld ~5 of 12 candidate-only labels.
-  `dev/ADJUDICATION-PLAN.md` §1.
+  `dev/ADJUDICATION-PLAN.md` §1. **[superseded 2026-12-14** for a learned
+  model: the ZIP5+margin *rule* failed, a boosted model on 182 features
+  with frozen thresholds holds at 97% on two fresh draws.**]**
 * **The operating-arm problem is the dominant structured error** and the cascade
   is at **27%** on it — worse than chance. `dev/AFFILIATION-FINDINGS.md`.
   **Now partly resolved**: collapsing disclosed substitutable pairs *before*
@@ -666,6 +909,10 @@ guarantee. Before any of it goes into user-facing documentation:
 
 ## Phase 5 — the pairwise ranker
 
+**[superseded 2026-12-14: built in the model lab and packaged as the promote
+head, trained on model-made labels rather than waiting for Phase 4; see
+§A2 S2-S3.]** Original text:
+
 Only after Phase 4 supplies labels. Pairwise, within-grant, trained on silver
 YES plus the Phase 3 features; the gold set held out, never trained on. Keeps
 the accept/abstain decision separate and rule-based until calibration data
@@ -675,7 +922,9 @@ exists. Design in `dev/FEATURE-ENGINEERING.md` §5.
 
 ## What is deliberately *not* on this list
 
-* **Auto-accepting MAYBE.** Measured twice, rejected twice.
+* ~~**Auto-accepting MAYBE.** Measured twice, rejected twice.~~ **[superseded
+  2026-12-14]** A rule was rejected twice; a learned model with frozen
+  thresholds now holds at 97% on two simple random draws (§A6).
 * **Blocking on NTEE.** `has_ntee` is anti-predictive (AUC 0.425) and missing
   most often on large organisations. Rank on it, never block.
 * **Recovering `SEE ATTACHED` grant detail from the XML.** Tested; the
@@ -732,6 +981,12 @@ reaches 0.79% of grants.** That is what diminishing returns looks like in the
 record rather than in the abstract.
 
 ### 3. The binding constraint is labels, not capability
+
+**[Revised 2026-12-14]** Partly overturned: with ~800 model-made labels, a
+model cleared a third of MAYBE at 97%, and settling one labelling convention
+was worth more than a feature round. Labels still bind (noise floor unmeasured,
+§A5 step 2), but capability is not exhausted: retrieval (§A4) and the reject
+side (§A2 S4) are capability problems. Original text:
 
 Already true, since `dev/FEATURE-ENGINEERING.md` §1. The accept decision cannot
 be fitted on 156 adjudicated cases of which independent verification upheld ~5 of

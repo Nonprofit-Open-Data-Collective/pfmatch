@@ -1,5 +1,11 @@
 # pfmatch model lab: plan and problem card
 
+> **2026-12-14:** this is the round-1 problem card, kept as the record of how
+> the lab started. The standing method (labels, samples, holdouts, shipping
+> form) and the stage-by-stage plan now live in `dev/DEVELOPMENT-PLAN.md`
+> Part A (§A3 method, §A5 next steps). The decision costs and deployment
+> constraints below still apply.
+
 *Started 2026-12-13 under `dev/REFINEMENT-LAB-FRAMEWORK.md` (pfmatch copy of the
 canonical npmatch note). Tier 1 (foundation) plus a first tier-2 experiment.
 Modeled on `../npmatch/data-dev/model-lab/` (same contract, same file names).*

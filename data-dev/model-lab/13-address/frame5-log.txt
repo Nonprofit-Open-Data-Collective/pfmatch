@@ -1,0 +1,16 @@
+gold: 90 address-pass pairs added to the shortlist
+holdout1: 52 address-pass pairs added to the shortlist
+holdout2: 17 address-pass pairs added to the shortlist
+relabel transitions:
+                 old               new     N
+              <char>            <char> <int>
+1: NO_ORG_NOT_EXEMPT         ORG_FOUND    42
+2: NO_ORG_NOT_EXEMPT NO_ORG_NOT_EXEMPT    28
+3: NO_ORG_NOT_EXEMPT        UNRESOLVED     9
+4: NO_ORG_NOT_EXEMPT NO_ORG_INDIVIDUAL     1
+5: NO_ORG_UNFINDABLE NO_ORG_UNFINDABLE     1
+relabelled to ORG_FOUND: 42 (EIN among candidates: 36); dropped UNRESOLVED: 9
+Warning message:
+In `[.data.table`(tr, , !"fold") :
+  column not removed because not found: [fold]
+train5: 104231 rows, 797 groups (gold=430 holdout2=183 holdout1=186); recoverable 624, NONE 107

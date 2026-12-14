@@ -4,7 +4,12 @@
 \alias{pf_add_recovery_keys}
 \title{Add acronym and prefix recovery columns to a normalized frame}
 \usage{
-pf_add_recovery_keys(d, prefix_len = 18L, only_truncated = NULL)
+pf_add_recovery_keys(
+  d,
+  prefix_len = 18L,
+  only_truncated = NULL,
+  addr_max = 20L
+)
 }
 \arguments{
 \item{d}{A normalized frame from \code{\link[npmatch:reexports]{npmatch::np_normalize()}}.}
@@ -14,9 +19,16 @@ pf_add_recovery_keys(d, prefix_len = 18L, only_truncated = NULL)
 \item{only_truncated}{Optional logical vector, one per row. When supplied,
 \code{name_pre} is \code{NA} wherever it is \code{FALSE}, so the prefix pass never fires on
 a name that was not cut off.}
+
+\item{addr_max}{For the address key: on a reference frame (one with an
+\code{.ein} column), an address holding more than this many distinct EINs gets
+no key, so office towers and registered-agent addresses do not fan out.
+A query frame is never capped.}
 }
 \value{
-\code{d} with the three columns added.
+\code{d} with the recovery columns added: \code{name_acro}, \code{name_pre},
+\code{name_is_acro} and \code{addr_key} (house number + ZIP5, \code{NA} for PO boxes and
+rows without either).
 }
 \description{
 Adds three blocking columns:

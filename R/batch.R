@@ -152,6 +152,9 @@ pf_run_batches <- function(grants, ref, dir = "data-dev/batches",
     ref$reference <- pf_add_recovery_keys(ref$reference)
     say("  built stage-4 reference keys once (%.1f s)", proc.time()[["elapsed"]] - t0)
   }
+  # A bundle saved before the address key existed has name_acro but no addr_key.
+  if (recover && is.null(ref$reference$addr_key))
+    ref$reference$addr_key <- pf_address_key(ref$reference)
   # Built AFTER the recovery keys, so a reference that arrives with them and one
   # that gains them here stamp the same: the two produce identical results and a
   # stamp that separated them would refuse a legitimate resume.

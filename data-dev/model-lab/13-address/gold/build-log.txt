@@ -1,0 +1,142 @@
+build started 2026-12-14 10:38:28
+match cache: built 2026-12-14 10:38:20, normalizer v1-5e901add4a04a5d6, npmatch 0.1.1.9000, pfmatch HEAD f3e0ed1
+pairs: 220371 rows, 448 identities, 130838 distinct EINs
+frame lookups from 41341 YES identities: 142368 funder-EIN pairs, 31826 EINs with a grantee prior, 37015 address-EIN anchors
+features built in 720s (A=38s B=6s C=3s D=16s E=2s F=22s G=3s H=0s I=1s J=0s K=0s Q=2s P=478s N=0s V=3s)
+veto cross-check veto_number      npmatch R/veto.R fires  1353, feature fires  1325, disagree 28
+veto cross-check veto_ordinal     npmatch R/veto.R fires     3, feature fires     3, disagree 0
+veto cross-check veto_direction   npmatch R/veto.R fires   237, feature fires   237, disagree 0
+veto cross-check veto_forprofit   npmatch R/veto.R fires     0, feature fires     0, disagree 0
+veto cross-check veto_legal_form  npmatch R/veto.R fires  6496, feature fires  6496, disagree 0
+veto cross-check veto_affiliate   npmatch R/veto.R fires   237, feature fires   178, disagree 59
+veto cross-check veto_government  npmatch R/veto.R fires  4101, feature fires  4101, disagree 0
+gold: 450 identities; verdicts: ORG_FOUND=354, NO_ORG_NOT_EXEMPT=39, NO_ORG_UNFINDABLE=30, UNRESOLVED=15, NO_ORG_INDIVIDUAL=12
+  labeler confidence: high=299 medium=118 low=33; basis: web=435 inference=13 reference=2
+  linkable 354; true EIN among the candidates (recoverable) 330; linkable but never retrieved 24; no candidates 2
+  frozen tiers: MAYBE=450 | current tiers: MAYBE=413 YES=32 NO=5
+  current vs frozen pick: same 417, different 31, no current pick 2
+UNRESOLVED dropped from the frame: 15 (PFI-0b1e0a0d1deef2f9 PFI-0c9a9c8c1c241134 PFI-12a6c1472cc42393 PFI-285fb104f2d79cde PFI-3d4833a463b6f396 PFI-4cf047ceb95fb940 PFI-5ab3d34d355dcc83 PFI-616c626993bbf7a1 PFI-63c950bf7ea80d9d PFI-668f798bfe69eb42 PFI-6be0c9f7af7cc6ff PFI-83fa46bacc2b2c5b PFI-9bc96d5c40bd4ebe PFI-d0b2e12ff57c4d5d PFI-dd55bb348ebde50c)
+shortlist: 74485 of 218679 rows (34.1%), 172.0 rows/identity (max 12019)
+true EIN among candidates: 330 identities; outside the shortlist: 17 (PFI-1bdf9fed9e06bcb3 PFI-2a2e0b862816e3f8 PFI-35ec914af3954e68 PFI-3e4df7bf3c714151 PFI-3f94067a526ba313 PFI-5d0138f3afb017d7 PFI-6dbc2a0a4a3cf274 PFI-8672fd1b929b7da4 PFI-8e0034f94b26564e PFI-944e83f7f8c0b884 PFI-a64d9c9de42c907e PFI-a7e412cc97791fd4 PFI-aa907ab1ab15ccdc PFI-d4ba9c5e350b7e7c PFI-ea44cb3a53cb4908 PFI-ec5f5e8face82990 PFI-fb034479e216fcee)
+rank of the true EIN by rule score: 1:217 2:38 3:12 4:9 5:3 6+:51
+constant on this frame (kept, but carry no signal here): placeholder_y, dba_eq_legal_x, zip9_eq, bmf_found, g_is_foreign, g_has_street, geo_zip9, veto_forprofit, veto_roman
+rule reliability (pair level, all candidates in the shortlist frame):
+                        rule fires_rows fires_groups fires_rows_linkable
+                      <char>      <int>        <int>               <int>
+ 1:              veto_number       1325            9                1240
+ 2:             veto_ordinal          2            2                   2
+ 3:           veto_direction        237           13                 128
+ 4:           veto_forprofit          0            0                   0
+ 5:          veto_legal_form       6474           99                5880
+ 6:           veto_affiliate        171           68                 156
+ 7:          veto_government       4101           12                2666
+ 8:               veto_roman          0            0                   0
+ 9:     kw_foundation_y_only       9142          332                7285
+10:        kw_friends_y_only       3134          215                2650
+11:        kw_booster_y_only      21112          192               17534
+12:        kw_chapter_y_only      13182          255               11381
+13:               arm_y_only       8759          329                6873
+14:               arm_x_only       5391           53                4982
+15:        arm_mix_and_arm_y        611          141                 482
+16:                sib_added      23599          252               19738
+17:           state_conflict      14899          124               14456
+18:    other_exact_while_not      60766          174               51386
+19: fd_cand_at_funder_street         16           11                  12
+20:         fd_funder_linked          2            1                   2
+21:       fr_same_funder_any        241          115                 174
+22:           fr_addr_anchor        323          254                 277
+23:         fr_grantee_prior       4393          365                3660
+24:           exact_name_zip        216           66                  80
+25:               legal_eq_x      51419          114               15153
+26:             pur_cov_high        962           95                 854
+                        rule fires_rows fires_groups fires_rows_linkable
+                      <char>      <int>        <int>               <int>
+    fires_true_ein fires_rule_pick veto_precision support_precision
+             <int>           <int>          <num>             <num>
+ 1:              0               0         1.0000            0.0000
+ 2:              0               0         1.0000            0.0000
+ 3:              0               0         1.0000            0.0000
+ 4:              0               0             NA                NA
+ 5:             15              30         0.9974            0.0026
+ 6:             16              30         0.8974            0.1026
+ 7:              4              12         0.9985            0.0015
+ 8:              0               0             NA                NA
+ 9:             24              51         0.9967            0.0033
+10:              4               8         0.9985            0.0015
+11:              2              17         0.9999            0.0001
+12:              5               6         0.9996            0.0004
+13:             35              68         0.9949            0.0051
+14:             12              22         0.9976            0.0024
+15:              8              15         0.9834            0.0166
+16:              2              18         0.9999            0.0001
+17:             21              48         0.9985            0.0015
+18:             50              45         0.9990            0.0010
+19:              1               0         0.9167            0.0833
+20:              0               0         1.0000            0.0000
+21:             47              40         0.7299            0.2701
+22:            164             135         0.4079            0.5921
+23:            185             148         0.9495            0.0505
+24:             53              64         0.3375            0.6625
+25:             57              67         0.9962            0.0038
+26:             39              26         0.9543            0.0457
+    fires_true_ein fires_rule_pick veto_precision support_precision
+             <int>           <int>          <num>             <num>
+    base_rate_linkable
+                 <num>
+ 1:             0.0023
+ 2:             0.0023
+ 3:             0.0023
+ 4:             0.0023
+ 5:             0.0023
+ 6:             0.0023
+ 7:             0.0023
+ 8:             0.0023
+ 9:             0.0023
+10:             0.0023
+11:             0.0023
+12:             0.0023
+13:             0.0023
+14:             0.0023
+15:             0.0023
+16:             0.0023
+17:             0.0023
+18:             0.0023
+19:             0.0023
+20:             0.0023
+21:             0.0023
+22:             0.0023
+23:             0.0023
+24:             0.0023
+25:             0.0023
+26:             0.0023
+    base_rate_linkable
+                 <num>
+group-level NONE cues (base NONE rate 0.187 over 433 groups):
+                 cue fires  none none_rate
+              <char> <int> <int>     <num>
+1:  g_looks_personal     4     1     0.250
+2: g_flag_individual    15     8     0.533
+3: g_flag_government    13    10     0.769
+4:      g_is_foreign     0     0       NaN
+NONE rate by declared recipient type:
+           g_rtype     n  none  rate
+            <fctr> <int> <int> <num>
+1:  public_charity   299    40 0.134
+2:   other_unknown   100    28 0.280
+3: nonprofit_other    18     4 0.222
+4:      individual    11     8 0.727
+5:   foundation_pf     5     1 0.200
+silver audit: 117 gold identities carry a triangulated label; silver = gold EIN on 40 (34.2%); gold says NO_ORG on 26; gold names another EIN on 51
+folds:
+Key: <strat>
+                 strat     1     2     3     4     5
+                <char> <int> <int> <int> <int> <int>
+1: b2_topup link_noret     1    NA    NA    NA    NA
+2:       b2_topup none     2     2     2     2     2
+3:      b2_topup recov     7     7     7     7     7
+4:   stage1 link_noret     5     5     5     4     4
+5:         stage1 none    15    14    14    14    14
+6:        stage1 recov    59    59    59    59    59
+features.csv: 205 built, 13 not built; by family: A=22 B=18 C=6 D=10 E=10 F=9 G=17 H=4 I=7 J=12 K=16 Q=19 P=30 N=16 V=9
+candidates.rds: 74485 rows x 219 cols; candidates_full.rds: 218679 rows
+holdout build finished in 12.5 min

@@ -4,13 +4,26 @@
 \alias{pf_recovery_passes}
 \title{Stage 4 recovery passes}
 \usage{
-pf_recovery_passes(state = TRUE, max_ref_freq = 5000, min_pair_idf = 8)
+pf_recovery_passes(
+  state = TRUE,
+  max_ref_freq = 5000,
+  min_pair_idf = 8,
+  address = FALSE
+)
 }
 \arguments{
 \item{state}{Block these passes on state as well. \code{TRUE} keeps them cheap;
 \code{FALSE} is the recall-maximising setting for a small residual.}
 
 \item{max_ref_freq, min_pair_idf}{Token pruning for the acronym pass.}
+
+\item{address}{Add pass D3-address: block on house number + ZIP5
+(\code{addr_key} from \code{\link[=pf_add_recovery_keys]{pf_add_recovery_keys()}}), with no name key at all. Off by
+default. In the model lab it retrieved the right EIN for 47 of 78 matchable
+identities that no name-keyed pass found (\verb{data-dev/model-lab/12-retrieval/}),
+but a lone address EIN is right only about two times in three, so a pick
+this pass alone reached is capped at MAYBE by \code{\link[=pf_match_grants]{pf_match_grants()}} and
+decided downstream.}
 }
 \value{
 A list of pass specifications.

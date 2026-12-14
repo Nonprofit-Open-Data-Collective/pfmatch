@@ -1,0 +1,24 @@
+groups compared: 797 (matchable 690) 
+recoverable: r4 586 -> r5 624 (newly 39, lost 1) 
+the 39 newly recoverable: right EIN ranked first 25; promoted free 5 (right 5); keep-pick 5 (right 4) 
+groups recoverable in both (585): top-1 r4 516 -> r5 504; free YES 290 -> 292; keep 294 -> 279 
+free mode, all groups:
+    round accepted wrong
+   <char>    <int> <int>
+1:     r4      295    14
+2:     r5      304    15 
+keep-pick mode, all groups:
+    round accepted wrong
+   <char>    <int> <int>
+1:     r4      303    15
+2:     r5      291    14 
+safe NO (reject): r4 65 (on matchable 18) -> r5 24 (on matchable 4) 
+NONE groups (107): median top score r4 0.053 -> r5 0.075; share with top score > 0.5: 0.11 -> 0.14 
+
+router: r5's top pick came via the address pass in 66 groups (25 of them right) 
+                       model top1_matchable free_yes free_wrong keep_yes keep_wrong
+                      <char>          <num>    <int>      <int>    <int>      <int>
+1:                        r4           74.9      295         14      303         15
+2:                        r5           76.7      304         15      291         14
+3: router r4 / r5-if-address           77.0      302         16      308         16 
+note: the router is evaluated on the same out-of-fold scores it was designed from (one rule, no tuning); it needs a fresh draw. 

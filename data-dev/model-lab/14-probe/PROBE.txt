@@ -1,0 +1,60 @@
+
+==== M1 accept node, round 1 (pick): 74151 rows, 433 groups, 355 columns ==== 
+floor   : top-1 0.679  vol95 0.000  volLB 0.000 
+ceiling : top-1 0.862  vol95 0.323  volLB 0.000   (members top-1: xgb 0.846, rf 0.840, lin 0.673) 
+signal  : top-1 0.846 vs shuffled 95th pct 0.126 (max 0.138) 
+headroom: vol95 +0.323, 90% interval [+0.120, +0.439] -> large 
+curve   : top-1 at 50% of groups 0.849, at 100% 0.846 -> gain per doubling -0.003 (flat) 
+reach   : ceiling certifies 0.000 of groups at lower bound >= 0.95; n groups 433 (best possible bound with all right: 0.993) 
+disagree: 26 of 46 ceiling errors are shared by every member and the floor (FLAG: read) 
+CALL    : NEW INFORMATION   | hindsight: SEARCH   | 7.0 min 
+
+==== M2 reject side, rounds 2-3 (binary): 621 rows, 621 groups, 22 columns ==== 
+floor   : AUC 0.879  vol95 0.042  volLB 0.000 
+ceiling : AUC 0.890  vol95 0.121  volLB 0.000   (members AUC: xgb 0.876, rf 0.893, lin 0.891) 
+signal  : AUC 0.876 vs shuffled 95th pct 0.541 (max 0.541) 
+headroom: vol95 +0.079, 90% interval [+0.040, +0.100] -> large 
+curve   : AUC at 50% of groups 0.865, at 100% 0.876 -> gain per doubling +0.011 (flat) 
+reach   : ceiling certifies 0.000 of groups at lower bound >= 0.95; n groups 621 (best possible bound with all right: 0.995) 
+disagree: 20 of 95 ceiling errors are shared by every member and the floor (no flag) 
+CALL    : NEW INFORMATION   | hindsight: BUY LABELS or NEW INFORMATION   | 0.5 min 
+
+==== M3 public bodies, before the convention (pick): 1475 rows, 52 groups, 323 columns ==== 
+floor   : top-1 0.889  vol95 0.058  volLB 0.000 
+ceiling : top-1 0.778  vol95 0.096  volLB 0.000   (members top-1: xgb 0.667, rf 0.667, lin 0.889) 
+signal  : top-1 0.667 vs shuffled 95th pct 0.111 (max 0.111) 
+headroom: vol95 +0.038, 90% interval [+0.000, +0.096] -> small 
+curve   : top-1 at 50% of groups 0.667, at 100% 0.667 -> gain per doubling +0.000 (flat) 
+reach   : ceiling certifies 0.000 of groups at lower bound >= 0.95; n groups 52 (best possible bound with all right: 0.944) 
+disagree: 0 of 2 ceiling errors are shared by every member and the floor (no flag) 
+CALL    : NEW INFORMATION   | hindsight: NEW INFORMATION   | 0.5 min 
+
+==== M4 public bodies, after relabelling (pick): 1916 rows, 68 groups, 330 columns ==== 
+floor   : top-1 0.762  vol95 0.162  volLB 0.000 
+ceiling : top-1 0.690  vol95 0.074  volLB 0.000   (members top-1: xgb 0.571, rf 0.690, lin 0.643) 
+signal  : top-1 0.571 vs shuffled 95th pct 0.071 (max 0.071) 
+headroom: vol95 -0.088, 90% interval [-0.265, -0.029] -> small 
+curve   : top-1 at 50% of groups 0.548, at 100% 0.571 -> gain per doubling +0.024 (rising) 
+reach   : ceiling certifies 0.000 of groups at lower bound >= 0.95; n groups 68 (best possible bound with all right: 0.957) 
+disagree: 8 of 13 ceiling errors are shared by every member and the floor (FLAG: read) 
+CALL    : BUY LABELS   | hindsight: BUY LABELS   | 0.7 min 
+
+==== M5 detectors inside the pair model (pick): 74151 rows, 433 groups, 375 columns ==== 
+floor   : top-1 0.862  vol95 0.323  volLB 0.000 
+ceiling : top-1 0.872  vol95 0.356  volLB 0.000   (members top-1: xgb 0.853, rf 0.853, lin 0.673) 
+signal  : top-1 0.853 vs shuffled 95th pct 0.132 (max 0.135) 
+headroom: vol95 +0.032, 90% interval [-0.062, +0.196] -> small 
+curve   : top-1 at 50% of groups 0.865, at 100% 0.853 -> gain per doubling -0.013 (flat) 
+reach   : ceiling certifies 0.000 of groups at lower bound >= 0.95; n groups 433 (best possible bound with all right: 0.993) 
+disagree: 30 of 42 ceiling errors are shared by every member and the floor (FLAG: read) 
+CALL    : NEW INFORMATION   | hindsight: STOP SPLITTING   | 6.6 min 
+
+==== SUMMARY ====
+                                    moment            call       call_flag                     hindsight right_call   head gain_doubling  reach n_groups shared
+                                    <char>          <char>          <char>                        <char>     <lgcl>  <num>         <num> <lgcl>    <int> <char>
+1:                 M1 accept node, round 1 NEW INFORMATION NEW INFORMATION                        SEARCH      FALSE  0.323        -0.003  FALSE      433  26/46
+2:              M2 reject side, rounds 2-3 NEW INFORMATION NEW INFORMATION BUY LABELS or NEW INFORMATION       TRUE  0.079         0.011  FALSE      621  20/95
+3: M3 public bodies, before the convention NEW INFORMATION NEW INFORMATION               NEW INFORMATION       TRUE  0.038         0.000  FALSE       52    0/2
+4:     M4 public bodies, after relabelling      BUY LABELS      BUY LABELS                    BUY LABELS       TRUE -0.088         0.024  FALSE       68   8/13
+5:      M5 detectors inside the pair model NEW INFORMATION NEW INFORMATION                STOP SPLITTING      FALSE  0.032        -0.013  FALSE      433  30/42 
+matches hindsight: 3 of 5 (pre-registered pass: >= 4)   total 16.6 min 

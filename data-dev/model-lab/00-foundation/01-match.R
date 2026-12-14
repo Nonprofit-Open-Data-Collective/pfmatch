@@ -21,7 +21,9 @@ setDTthreads(4)
 if (!file.exists("DESCRIPTION")) setwd("C:/Users/jdlec/Dropbox/00 - URBAN/00-GITHUB/pfmatch")
 suppressMessages(devtools::load_all(".", quiet = TRUE))
 HOLD <- identical(Sys.getenv("LAB_SET"), "holdout")   # LAB_SET=holdout: the 06-holdout draw, labels added in build.R
-OUT <- if (HOLD) Sys.getenv("LAB_DIR", "data-dev/model-lab/06-holdout") else "data-dev/model-lab/00-foundation"; CACHE <- file.path(OUT, "cache")
+OUT <- if (HOLD) Sys.getenv("LAB_DIR", "data-dev/model-lab/06-holdout") else "data-dev/model-lab/00-foundation"
+IN <- OUT; OUT <- Sys.getenv("LAB_OUT", OUT); CACHE <- file.path(OUT, "cache")   # LAB_OUT: write elsewhere, read inputs from IN
+ADDR <- identical(Sys.getenv("LAB_ADDR"), "1")                                     # LAB_ADDR=1: add the D3-address recovery pass
 dir.create(CACHE, FALSE, TRUE)
 say <- function(...) { m <- sprintf(...); message(format(Sys.time(), "%H:%M:%S "), m) }
 
@@ -42,7 +44,7 @@ cas <- rbindlist(c(lapply(1:5, function(s) rdc(file.path(DD, "round-stage1", spr
 cas <- unique(cas, by = "grant_id")
 lab <- merge(lab, cas, by = "grant_id", all.x = TRUE)
 if (HOLD) {
-  lab <- rdc(file.path(OUT, "holdout-cases.csv"))[, `:=`(sample = "holdout", verdict = NA_character_, population = "cb3c78ff0f1a9546")]
+  lab <- rdc(file.path(IN, "holdout-cases.csv"))[, `:=`(sample = "holdout", verdict = NA_character_, population = "cb3c78ff0f1a9546")]
 }
 say("identities: %d (%s)", nrow(lab), paste(lab[, .N, verdict][, sprintf("%s=%d", verdict, N)], collapse = ", "))
 
@@ -72,7 +74,8 @@ rec <- as.data.table(prep$recipients)
 say("pf_prepare: %d identities (%d of the %d gold ids reproduced)", nrow(rec),
     sum(lab$grant_id %in% rec$grant_id), nrow(lab))
 ref <- readRDS(file.path(DD, "REF-augmented.rds"))
-passes <- c(pf_staged_passes("lean", concat = TRUE), pf_recovery_passes(state = TRUE))
+passes <- c(pf_staged_passes("lean", concat = TRUE), pf_recovery_passes(state = TRUE, address = ADDR))
+say("passes: %s", paste(vapply(passes, `[[`, "", "name"), collapse = " "))
 t0 <- Sys.time()
 ref$reference <- pf_add_recovery_keys(ref$reference)
 say("recovery keys built in %.1f min", as.numeric(difftime(Sys.time(), t0, units = "mins")))

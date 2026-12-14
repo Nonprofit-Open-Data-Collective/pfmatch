@@ -1,0 +1,140 @@
+linkable (matchable) groups: 692 of 799 labelled 
+right EIN among all scored pairs: 614 (88.7%); on the lab shortlist: 586; ranked 1st by rule score: 444 
+NEVER RETRIEVED: 78 of 692 matchable (11.3%) -- by sample: gold 46/375, holdout2 14/160, holdout1 18/157 
+retrieved but off the shortlist: 28 
+never-retrieved EINs present in the reference: 72 of 78 (rows: 281) 
+why never retrieved:
+                                                                 why     N
+                                                              <char> <int>
+1:                                       A. EIN not in the reference     6
+2:                                 B. reference row in another state     3
+3:               C. same state, near-identical name: a blocking miss     5
+4:                                D. same state, partly similar name    21
+5: E. same state, different name (alias, rebrand, arm, abbreviation)    43 
+relabelled public bodies (support arm) among them: 8 
+zip agrees: 53; city agrees: 58 (of those with a reference row) 
+cases:
+       why    arm                                 recip_name        recip_city recip_state                                   ref_name        ref_city ref_state    jw
+    <char> <lgcl>                                     <char>            <char>      <char>                                     <char>          <char>    <char> <num>
+ 1:     A.  FALSE    IRVINGTON ON HUDSON PRESBYTERIAN CHURCH         IRVINGTON          NY                                       <NA>            <NA>      <NA>    NA
+ 2:     A.  FALSE                UT HEALTH SCHOOL OF NURSING           HOUSTON          TX                                       <NA>            <NA>      <NA>    NA
+ 3:     A.  FALSE                  ST MARY'S CATHOLIC CHURCH       SPRING LAKE          MI                                       <NA>            <NA>      <NA>    NA
+ 4:     A.  FALSE FIRST UNITED METHODIST CHURCH OF BLAIRSTOW        BLAIRSTOWN          NJ                                       <NA>            <NA>      <NA>    NA
+ 5:     A.  FALSE   HARING CENTER - UNIVERSITY OF WASHINGTON           SEATTLE          WA                                       <NA>            <NA>      <NA>    NA
+ 6:     A.  FALSE               FIRST PRESBYTERIAN CHURCH OF ARLINGTON HEIGHTS          IL                                       <NA>            <NA>      <NA>    NA
+ 7:     B.  FALSE        WISCONSIN PROVINCE SOCIETY OF JESUS         MILWAUKEE          WI WISCONSIN PROVINCE OF THE SOCIETY OF JESUS         CHICAGO        IL  0.93
+ 8:     B.  FALSE               BOYS & GIRLS CLUB OF AMERICA     SILVER SPRING          MD   BOYS & GIRLS CLUBS OF GREATER WASHINGTON      WASHINGTON        DC  0.89
+ 9:     B.  FALSE                       ARROWHEAD BIBLE CAMP          BRACKNEY          PA                       ARROWHEAD MINISTRIES    JOHNSON CITY        NY  0.84
+10:     C.  FALSE                                         N1          BROOKLYN          NY                              N1 FOUNDATION        BROOKLYN        NY  1.00
+11:     C.  FALSE                      COMMUNITY DEVELOPMENT          NEW YORK          NY              COMMUNITY DEVELOPMENT PROJECT        NEW YORK        NY  0.94
+12:     C.  FALSE                            AMERICAN LEGION         WESTFIELD          NY                   AMERICAN LEGION POST 327       WESTFIELD        NY  0.92
+13:     C.  FALSE                     Alzheimers Association     Mountain View          CA    ALZHEIMERS ASSOCIATION NORTHBAY CHAPTER      San Rafael        CA  0.91
+14:     C.  FALSE       NEW LIFE BAPTIST CHURCH OF OWENSBORO         OWENSBORO          KY               NEW LIFE CHURCH OF OWENSBORO       OWENSBORO        KY  0.91
+15:     D.  FALSE                   World Research Institute        Washington          DC              WORLD RESOURCES INSTITUTE WRI      WASHINGTON        DC  0.89
+16:     D.  FALSE                               CHABAD HOUSE            AUSTIN          TX                           CHABAD OF AUSTIN          AUSTIN        TX  0.89
+17:     D.  FALSE                                  POWER INC      PHILADELPHIA          PA                           POWER INTERFAITH      HARRISBURG        PA  0.88
+18:     D.  FALSE                        Saint Mary's Church             Aspen          CO           ST MARY CATHOLIC PARISH IN ASPEN           ASPEN        CO  0.87
+19:     D.  FALSE            CLOVERLEAF EDUCATION FOUNDATION            CLOVER          SC CLOVER LEADERS FOR EDUCATIONAL ADVANCEMENT          CLOVER        SC  0.84
+20:     D.  FALSE                                  GIRLS INC     SANTA BARBARA          CA GIRLS INCORPORATED OF GREATER SANTA BARBAR   SANTA BARBARA        CA  0.84
+21:     D.  FALSE                     Chabad of Agoura Hills      Agoura Hills          CA                       CHABAD OF THE CONEJO    AGOURA HILLS        CA  0.83
+22:     D.   TRUE TEXAS A&M UNIVERSITY HEALTH SCIENCE CENTER   COLLEGE STATION          TX                       TEXAS A M FOUNDATION COLLEGE STATION        TX  0.83
+23:     D.  FALSE                                 GIRLS' INC           OAKLAND          CA        GIRLS INCORPORATED OF ALAMEDA COUNT         OAKLAND        CA  0.82
+24:     D.  FALSE                THE NEW YORK MUSIC ENSEMBLE   JACKSON HEIGHTS          NY            THE NEW YORK NEW MUSIC ENSEMBLE     JACKSON HTS        NY  0.82
+25:     D.  FALSE                               GRACE CHURCH        CAPE CORAL          FL GRACE UNITED METHODIST CHURCH OF CAPE CORA      Cape Coral        FL  0.81
+26:     D.  FALSE PTA MARYLAND CONGRESS OF PARENT & TEACHERS        MANCHESTER          MD                      PTA DELAWARE CONGRESS      MANCHESTER        MD  0.81
+27:     D.  FALSE                      METRO MEALS ON WHEELS             BOISE          ID                   METRO COMMUNITY SERVICES        CALDWELL        ID  0.81
+28:     D.  FALSE Catholic Center at Northeastern University            Boston          MA                            CATHOLIC APPEAL          Canton        MA  0.80
+29:     D.  FALSE                       TEXAS FFA CONVENTION            AUSTIN          TX TEXAS ASSOCIATION OF FUTURE FARMERS OF AME          AUSTIN        TX  0.79
+30:     D.  FALSE                           JEWISH CHAPLAINS          NEW YORK          NY              JEWISH COMMUNITY CENTER ASSOC        New York        NY  0.79
+31:     D.  FALSE                        SF STATE FOUNDATION     SAN FRANCISCO          CA                            SFSU FOUNDATION   San Francisco        CA  0.79
+32:     D.  FALSE              NATIONAL DIABETES ASSOCIATION        ALEXANDRIA          VA           AMERICAN DIABETES ASSOCIATION DC      ALEXANDRIA        VA  0.79
+33:     D.  FALSE                       FIRST BAPTIST CHURCH            CASPER          WY                           CITY PARK CHURCH          CASPER        WY  0.77
+34:     D.  FALSE REDI (CINCNNATI USA REG CHAMBER FOUNDATION        CINCINNATI          OH        CINCINNATI USA REGIONAL CHAMBER FOU      Cincinnati        OH  0.77
+35:     D.  FALSE              St Elizabeth Ann Seton Church           Wichita          KS                     ST ELIZABETH ANN SETON         WICHITA        KS  0.76
+36:     E.  FALSE                                        BGC           BURBANK          CA                 BOYS GIRLS CLUB OF BURBANK         BURBANK        CA  0.73
+37:     E.  FALSE                 LUTHERAN HOMES SOCIETY FDN            TOLEDO          OH                             LHS FOUNDATION          TOLEDO        OH  0.73
+38:     E.  FALSE             TARRANT COUNTY COMM FOUNDATION        FORT WORTH          TX        COMMUNITY FOUNDATION OF NORTH TEXAS      FORT WORTH        TX  0.71
+39:     E.  FALSE                                      NAACP           ALTOONA          PA NATIONAL ASSOCIATION FOR THE ADVANCEMENT O         ALTOONA        PA  0.70
+40:     E.  FALSE                      YOUTH ACTIVITY CENTER        BOCA RATON          FL                CENTER FOR YOUTH ACTIVITIES      BOCA RATON        FL  0.70
+41:     E.  FALSE                                       HOME           CHICAGO          IL HOUSING OPPORTUNITIES MAINTENANCE FOR THE          CHICAGO        IL  0.69
+42:     E.  FALSE                     ASSOC FOR THE RETARDED           LOMBARD          IL      WEST SUBURBAN ASSOC FOR THE RETARDE D         LOMBARD        IL  0.67
+43:     E.   TRUE         School District of University City   University City          MO UNIVERSITY CITY PUBLIC SCHOOLS EDUCATION F     SAINT LOUIS        MO  0.66
+44:     E.  FALSE                Carafem (Femhealth USA Inc)        Washington          DC                              FEMHEALTH USA      WASHINGTON        DC  0.66
+45:     E.  FALSE THE COLLEGIATE RECOVERY COMMUNITY AT UNC C         CHARLOTTE          NC THE FOUNDATION OF THE UNIVERSITY OF NORTH        CHARLOTTE        NC  0.65
+46:     E.  FALSE                                 PAWS CAUSE            DALLAS          TX                              SPCA OF TEXAS          DALLAS        TX  0.64
+47:     E.  FALSE          KIRKSVILLE COLLEGE OF OSTEOPATHIC        KIRKSVILLE          MO    A T STILL UNIVERSITY OF HEALTH SCIENCES      KIRKSVILLE        MO  0.64
+48:     E.  FALSE             ADVENT HEALTH NEW SMYRNA BEACH  NEW SMYRNA BEACH          FL               SOUTHEAST VOLUSIA HEALTHCARE      NEW SMYRNA        FL  0.64
+49:     E.  FALSE                  FULMER LIBRARY FOUNDATION          SHERIDAN          WY         SHERIDAN COUNTY LIBRARY FOUNDATION        SHERIDAN        WY  0.64
+50:     E.  FALSE                                    MAS NYC          NEW YORK          NY          MUNICIPAL ART SOCIETY OF NEW YORK        NEW YORK        NY  0.64
+51:     E.  FALSE         TOHS GIRLS VOLLEYBALL BOOSTER CLUB     THOUSAND OAKS          CA                        LANCER BOOSTER CLUB   THOUSAND OAKS        CA  0.63
+52:     E.  FALSE                             ECC FOUNDATION           BUFFALO          NY          ERIE COMMUNITY COLLEGE FOUNDATION         BUFFALO        NY  0.62
+53:     E.  FALSE          CRESCENTA VALLEY HIGH SCHOOL PTSA      LA CRESCENTA          CA PTA CALIFORNIA CONGRESS OF PARENTS TEACHER    LA CRESCENTA        CA  0.61
+54:     E.  FALSE                 FRIENDS OF CHILDREN AT IHC            DALLAS          TX                 INTERFAITH FAMILY SERVICES          DALLAS        TX  0.61
+55:     E.  FALSE     Colorado Veterinary Medical Foundation            Denver          CO                            PETAID COLORADO          DENVER        CO  0.61
+56:     E.  FALSE                 ST JOSEPH VILLA FOUNDATION    SALT LAKE CITY          UT             SENIOR CHARITY CARE FOUNDATION          LAYTON        UT  0.61
+57:     E.  FALSE                    KHAL CHASIDEI CHERNOBYL          BROOKLYN          NY                     CONGREGATION CHERNOBIL        BROOKLYN        NY  0.61
+58:     E.  FALSE            EL DORADO PARK COMMUNITY CHURCH          CERRITOS          CA                  GENERATIONS FAMILY CHURCH        CERRITOS        CA  0.60
+59:     E.  FALSE                              Campus Church         Pensacola          FL                PENSACOLA CHRISTIAN COLLEGE       PENSACOLA        FL  0.60
+60:     E.  FALSE         Thomas Jefferson Middle School PTA      WinstonSalem          NC                PTA NORTH CAROLINA CONGRESS   WINSTON SALEM        NC  0.59
+61:     E.   TRUE              ROWAN COLLEGE OF SOUTH JERSEY          VINELAND          NJ       CUMBERLAND COUNTY COLLEGE FOUNDATION        VINELAND        NJ  0.59
+62:     E.  FALSE                          Masjidul Mumineen           Houston          TX             NIGERIAN MUSLIM ASSOCIATION OF         HOUSTON        TX  0.58
+63:     E.   TRUE               WHEATON WARRENVILLE SOUTH HS           WHEATON          IL   TIGER PAWS A NOT FOR PROFIT ORGANIZATION         WHEATON        IL  0.58
+64:     E.   TRUE                   CHARLES HAY WORLD SCHOOL         ENGLEWOOD          CO                      PTA COLORADO CONGRESS       ENGLEWOOD        CO  0.58
+65:     E.  FALSE                                       ADDF          NEW YORK          NY                   ALZHEIMER DRUG DISCOVERY        NEW YORK        NY  0.58
+66:     E.  FALSE          NATIONAL IMMIGRANT JUSTICE CENTER           CHICAGO          IL                                       NIJC         CHICAGO        IL  0.57
+67:     E.   TRUE                    WEST TENNESSEE STEM HUB         DYERSBURG          TN DYERSBURG STATE COMMUNITY COLLEGE FOUNDATI       DYERSBURG        TN  0.57
+68:     E.  FALSE                 Hospice of Central Georgia             Macon          GA                 NAVICENT HEALTH FOUNDATION           MACON        GA  0.55
+69:     E.  FALSE               GOLDEN VALLEY HUMANE SOCIETY     GOLDEN VALLEY          MN                      ANIMAL HUMANE SOCIETY     MINNEAPOLIS        MN  0.54
+70:     E.  FALSE                TEMESCAL CANYON HIGH SCHOOL     LAKE ELSINORE          CA                         PARENT BOOSTER USA   LAKE ELSINORE        CA  0.52
+71:     E.  FALSE                     PTA MINNESOTA CONGRESS       PARK RAPIDS          MN                                CENTURY PTA     PARK RAPIDS        MN  0.51
+72:     E.   TRUE              COWANESQUE VALLEY HIGH SCHOOL         WESTFIELD          PA        NORTHERN TIOGA EDUCATION FOUNDATION       WESTFIELD        PA  0.51
+73:     E.  FALSE                            SEPHARDIC PRESS          BROOKLYN          NY                 YAGDIYL TORAH PUBLICATIONS        BROOKLYN        NY  0.50
+74:     E.  FALSE                     NJ ASSOC OF DEAF BLIND          SOMERSET          NJ                  EVERAS COMMUNITY SERVICES        SOMERSET        NJ  0.50
+75:     E.   TRUE             JENSEN BEACH ELEMENTARY SCHOOL      JENSEN BEACH          FL                       PTA FLORIDA CONGRESS    JENSEN BEACH        FL  0.49
+76:     E.  FALSE                                CENTERSTONE        CARBONDALE          IL                                THE H GROUP  WEST FRANKFORT        IL  0.49
+77:     E.  FALSE                            TUCC FOUNDATION            DENVER          CO      UROLOGY CENTER OF COLORADO FOUNDATION          DENVER        CO  0.47
+78:     E.  FALSE                               MEDFORD LEAS           Medford          NJ                                THE ESTAUGH         MEDFORD        NJ  0.41
+       why    arm                                 recip_name        recip_city recip_state                                   ref_name        ref_city ref_state    jw
+    <char> <lgcl>                                     <char>            <char>      <char>                                     <char>          <char>    <char> <num> 
+never retrieved, with a reference row: same house number + ZIP5 as the filed address: 46; has a DBA row: 16 
+by reason, same house number + ZIP5:
+                                                                 why     n same_num_zip same_zip
+                                                              <char> <int>        <int>    <int>
+1:                                       A. EIN not in the reference     6            0        0
+2:                                 B. reference row in another state     3            0        0
+3:               C. same state, near-identical name: a blocking miss     5            3        4
+4:                                D. same state, partly similar name    21           13       14
+5: E. same state, different name (alias, rebrand, arm, abbreviation)    43           30       35 
+retrieved but off the shortlist (28): rank of the right EIN by rule score, median 48 (range 4-387)
+                                  recip_name recip_state                                 ref_name full_rank n_cand
+                                      <char>      <char>                                   <char>     <int>  <int>
+ 1: SCRIPPS MERCY HOSPITAL FOUNDATION - NURS          CA                           SCRIPPS HEALTH         4    103
+ 2:                 UNIV OF MN PEDIATRIC FDN          MN                       U OF MN FOUNDATION         9    952
+ 3:      MENDEZ NATL INSTITUTE OF TRANSPLANT          CA NATIONAL INSTITUTE OF TRANSPLANTATION FO        13     42
+ 4:              AMERICAN NATIONAL RED CROSS          NY              AMERICAN RED CROSS CHAUT CO        13     33
+ 5:                       PLANNED PARENTHOOD          CA PLANNED PARENTHOOD PASADENA AND SAN GABR        14     73
+ 6:      UNIVERSITY OF ILLINOIS RADHIR KOTHU          IL UNIVERSITY OF ILLINOIS UNIVERSITY OF ILL        25     56
+ 7:           SARCOMA FOUNDATION DAMASCUS MD          MD            SARCOMA FOUNDATION OF AMERICA        26    579
+ 8:            SUNY BROOME COMMUNITY COLLEGE          NY      BROOME COMMUNITY COLLEGE FOUNDATION        26    320
+ 9: Wisconsin Evangelical Lutheran Synod - W          WI           WISCONSIN LUTHERAN HIGH SCHOOL        29   9034
+10:                       LAKE ZURICH CSD 95          IL SCHOOL DISTRICT 95 EDUCATIONAL FOUNDATIO        31     68
+11:                              PATHFINDERS          CT THE PATHFINDERS ASSOCIATION OF MANCHESTE        33     35
+12:               Kershaw County Free Clinic          SC COMMUNITY MEDICAL CLINIC OF KERSHAW COUN        33     94
+13:                      CONG KEHILATH YAKOV          NY                   CONG KHILAS JAKOV PAPA        38    944
+14:            CAMBRIDGE COMMUNITY TELEVISON          MA  CAMBRIDGE PUBLIC ACCESS CORPORATION INC        47    397
+15:        BOYS AND GIRLS CLUB OF WILMINGTON          NC       BOYS & GIRLS CLUBS OF SOUTHEASTERN        49    352
+16:    ST VINCENT DE PAUL SOCIETY FORT WAYNE          IN FORT WAYNE SOCIETY OF ST VINCENT DE PAUL        49    150
+17:                          Maple Hills PTA          WA        MAPLE HILLS PARENT TEACHERS ASSOC        50     72
+18:                             TREE OF LIFE          CA   TREE OF LIFE A CRISIS PREGNANCY CENTER        54    110
+19:        LEUKEMIA AND LYMPHOMA SOCIETY INC          PA LEUKEMIA AND LYMPHOMA SOCIETY WESTERN PA        59     78
+20:     THE LOMA LINDA RONALD MCDONALD HOUSE          CA RONALD MCDONALD HOUSE CHARITIES OF SOUTH        60    488
+21:                                     ECHO          NY ECHO NATIONAL JEWISH INSTITUTE FOR HEALT        63     89
+22: CHILDREN & FAMILY JUSTICE CENTER BLUHM C          IL                  NORTHWESTERN UNIVERSITY        74    139
+23: Education & Research Fund of the Employe          DC         EBRI EDUCATION AND RESEARCH FUND        80    520
+24:                LA CROSSE SCHOOL DISTRICT          WI    LA CROSSE PUBLIC EDUCATION FOUNDATION        87    237
+25:              SOUTHWEST FLORIDA RED CROSS          FL AMERICAN NATIONAL RED CROSS FLORIDA CHAP       104    530
+26: NEW YORK UNIVERSITY STERN SCHOOL OF BUSI          NY                                NYU STERN       114  14854
+27: UNIVERSITY OF PITTSBURG MEDICAL CENTER (          PA                UPMC LIVINGATHOME PROGRAM       117    335
+28:                     ALSA - ORANGE COUNTY          CA ALS ASSOCIATION CALIFORNIA ORANGE COUNTY       387   1454
+                                  recip_name recip_state                                 ref_name full_rank n_cand
+                                      <char>      <char>                                   <char>     <int>  <int> 
