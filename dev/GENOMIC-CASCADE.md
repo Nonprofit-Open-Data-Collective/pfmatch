@@ -226,6 +226,14 @@ with **constraints, not just a sum**:
 Selection keeps a **Pareto front** over (utility, precision lower bound,
 complexity, stability), as in framework §5.
 
+**Measurement (from §9d).** Utility and vol95 are cut-off metrics. At about
+800 labelled groups their paired noise is 4–6 points of accept volume, so two
+genomes are compared **paired** (shared group bootstraps), and a difference
+counts only when its interval excludes 0. The ranking metric (top-1 among
+findable groups, or AUC for rejects) is about four times more sensitive; it
+is the comparison metric during search. Utility and bv95 with intervals are
+reported for the deployment decision.
+
 The node-by-node accounting is also the deliverable: the evaluated genome *is*
 the per-region confidence table of DEVELOPMENT-PLAN §A5 step 3, one row per
 node and action.
@@ -495,7 +503,7 @@ the cost), and certifiable nodes that a generic set never reaches.
 
 ## 6c. Theory to test: a cheap node probe before any search
 
-*Status: failed twice. Retrospectively (section 9b) it scored 3 of 5. Revised, on twelve planted moments (section 9c), it scored 6 of 12, below a constant "buy labels" rule (7 of 12). Large headroom is reliable; the rest is limited by the vol95 metric's noise at ~400 groups.*
+*Status: failed twice. Retrospectively (section 9b) it scored 3 of 5. Revised, on twelve planted moments (section 9c), it scored 6 of 12, below a constant "buy labels" rule (7 of 12). Large headroom is reliable. Re-scoring with paired intervals (section 9d) showed most of 9c's hindsight answers were themselves noise: at ~400 groups only very large gains are measurable. The probe can't be re-tested until there are fresh labels.*
 
 Full lab search at a node (paradigm agents, rule mining, heterogeneity
 scouting, tuned models) costs hours and many peeks at the folds. Most new
@@ -840,20 +848,157 @@ If a revised probe passes, it becomes the gate in front of every expensive step:
 of the lab tiers (a tier-2 model search only where the probe shows
 headroom), and of the genetic search (a pre-screen on proposed splits).
 
+### 9d. Calibrating the yardstick: the twelve moments re-scored
+
+*Written 2026-12-14, after 9c's result and before any re-scored number was
+computed (`15-probe2/rescore.R`, `yard.R`). This calibrates a metric; it is
+not a third test of the probe, because the moments and their results are
+already known.*
+
+**Question.** Is there a metric that measures a 3–5 point change at about 400
+groups? And under it, does the oracle become sensible: does restoring a
+hidden feature family stop *hurting*, and do the hindsight answers stop
+depending on single cases?
+
+**What is re-scored.** Every out-of-fold score table behind 9c is rebuilt:
+floor, ensemble, the model grid, lab + reserve, lab + hidden family, and the
+two half-label fits. The rebuild must reproduce 9c's vol95 numbers exactly.
+Each table has one row per node group: the top pick's score, and whether
+accepting it is right (for reject moments: whether rejecting is right).
+
+**Candidate metrics** (higher is better; groups ranked by score):
+* **v95**: 9c's metric, the share accepted at 95% point precision.
+* **bv95**: v95 averaged over 500 group bootstraps.
+* **U95**: clean-equivalent volume at 95%. This is the best over cut-offs k
+  of the sum over the top k of (right − 0.95), divided by 0.05 × n. It
+  equals v95 when the accepted set is error-free, and every error costs 19
+  right answers. It moves a little with each case, not only when the ninth
+  error crosses a line.
+* **AP50**: mean precision at k, averaged over k = 1 to n/2 (the top half).
+* **R**: the ranking metric (top-1 among findable groups for picks, AUC for
+  rejects), as in the probe's learning curve.
+
+**Noise.** For each metric and moment: the group-bootstrap SE of the metric,
+and the SE of a paired difference between two tables (same resamples). From
+that SE, the number of labelled groups needed to see a 3-point gain at
+one-sided 95% (SE ≤ 0.03 / 1.645), assuming SE shrinks as 1/√n.
+
+**Hindsight under a metric (replaces 9c's fixed 3/2-point bands).** A lever
+*counts* if the 90% paired-bootstrap interval of its gain lies above 0. Among
+counting levers, the acceptable answers are those not significantly below the
+best (the 90% interval of best minus it includes 0). If none counts: STOP.
+The references are as in 9c: search = best grid table minus floor; labels =
+base + reserve minus base; information = base + hidden minus base.
+
+**Calibration checks, fixed now:**
+1. Restoring a hidden family should not significantly hurt. Under v95 it
+   lowered the score in 5 of 7 moments. A good metric shows a significant
+   loss in none of the seven.
+2. Labels should help where the probe had half data (moment 4) and at the
+   full-population moments (1, 3, 5, 7).
+3. Moment 2 (floor = rule score) should show search as the answer.
+4. A metric is preferred if it has the smallest paired SE, passes 1–3, and
+   ranks models in the same order as v95 when v95's gaps are large (moment 2).
+
+The probe's calls are then re-scored against each metric's hindsight, for
+information only.
+
+**Result (2026-12-14, `15-probe2/YARD.txt`, `YARD-gains.csv`,
+`YARD-noise.csv`).** The rebuild reproduced every 9c number exactly (vol95 of
+floor, ensemble, every grid model and lab + reserve, to 1e-9).
+
+*Noise.* Median standard error of a paired lever gain at the node sizes
+tested (about 400 groups; 100–200 at moments 4 and 10–12):
+
+| Metric | Paired SE | Gains significant (of 31) | Groups to see +3 points |
+|---|---|---|---|
+| v95 (9c) | 6.3 pts | 1 | ~4,000 |
+| bv95 | 4.2 pts | 4 | ~1,650 |
+| U95 | 4.4 pts | 3 | ~1,700 |
+| AP50 | 0.8 pts | 4 | (different scale: gains are ~1 pt too) |
+| R (top-1 / AUC) | 1.1 pts | 9 | ~100 (top-1 points) |
+
+These SEs count only the evaluation sample (group bootstrap with model scores
+fixed). Training randomness and fold choice add to them, so they are lower
+bounds.
+
+*Checks.*
+1. **Hidden families.** No metric shows a significant loss from restoring a
+   hidden family, so 9c's "restoring P hurts" was noise. But none shows a
+   significant **gain** either, at any of the seven. At 400 groups the value
+   of a feature family is not measurable on any of these metrics. Point
+   estimates are still negative in 3–5 of 7.
+2. **Labels** count (interval above 0) at 0 of the five label moments under
+   v95, 2 under bv95 (3, 4), and 1 under U95, AP50 and R.
+3. **Moment 2 (search)** is found by every metric (z = 4–8).
+
+*What this means for 9c.* Under the significance rule, most moments' hindsight
+becomes STOP, "nothing measurable": 10 of 12 under v95, 8–9 under bv95, U95
+and AP50, 4 under R. **9c scored the probe against answers that were mostly
+noise.** Only moment 2 (search, all metrics) and moment 4 (labels, three
+metrics) have a real answer. The probe's calls match 3–8 of 12 depending on
+the metric, which says nothing either way. The probe can't be tested on
+re-slices of 797 groups.
+
+*Which yardstick.* No cut-off metric is good enough at 400 groups:
+bootstrap-averaging (bv95) removes a third of v95's noise, not the 2–3× needed.
+U95 is no better than bv95 and behaves oddly where gains are mixed. The
+ranking metric R, top-1 among findable groups (AUC for rejects), is the only
+one that detects most real differences. It measures ordering, though, not
+the 95%-precision decision the package ships.
+**Use R to compare models and structures, and bv95 with its interval to
+report the deployment number.** Never compare on a point v95.
+
+**What the interpreter (`run_genome`, §8) should do because of this:**
+1. **Return the per-group table, not summaries.** One row per group per outer
+   fold, with node path, score, decision, and whether it's right. Lab
+   scripts so far saved only summaries, which is why 9d had to re-run every
+   model. Every metric here can be computed afterwards from that table.
+2. **Compare genomes paired.** Provide `compare_genomes(a, b, B)` that
+   bootstraps groups with **shared resample indices** across the two
+   genomes and returns each metric's difference with its 90% interval. A
+   change counts only if the interval excludes 0.
+3. **Report R, bv95 (with SE) and point v95 / utility for each genome and
+   each node.** Rank candidates on R or on the lower bound of the paired
+   difference, never on point v95 or point utility. §4's utility is also a
+   cut-off metric and will be as lumpy as v95.
+4. **Expect the golden test to be the only sharp check.** `g0` must reproduce
+   r4's out-of-fold decisions exactly (difference = 0). Any comparison of a
+   *changed* genome at 797 groups resolves only differences of about
+   8+ points of accept volume, or about 2+ points of top-1.
+5. **Keep fold seeds and bootstrap seeds as arguments,** so fold redraws (§6
+   guard 3) can be added to the SE later.
+
+**Consequences for the plan.**
+* A search at 797 groups can rank structures only by large differences.
+  Labels come before search: the label planner (§6b, build step 5b) and the
+  label leads from 9c's reads move ahead of the outer loop.
+* The node probe (6c) can't be re-tested until there are fresh labels. Its
+  practical replacement stands: buy labels; search only on very large
+  headroom.
+
 ## 10. Build order
 
 1. Candidate superset with route tags (extend `13-address/` to all routes).
 2. Genome YAML schema + validator (feature names checked against the
    library; gates parse; units consistent).
+0. **Yardstick (done, §9d):** paired-bootstrap comparisons; R (top-1 / AUC)
+   for comparing, bv95 and utility with intervals for reporting.
 3. `run_genome()` interpreter with cross-fitting and node accounting; golden
-   test: `g0` reproduces the r4 out-of-fold decisions.
-4. Heterogeneity scout as a function of a node's population.
-5. Outer loop: episodes, annealing, locking, Pareto archive,
-   `GENERATIONS.csv` (framework Prompt 6).
-4b. Node probe (section 6c) and its retrospective test (section 9b): cheap,
-   uses only existing lab frames, and can run before anything else here.
+   test: `g0` reproduces the r4 out-of-fold decisions. Returns the per-group
+   table and a paired `compare_genomes()` (the five requirements at the end of
+   §9d).
+4b. Node probe (section 6c): **tested twice, failed** (§9b, §9c). Its test was
+   limited by the yardstick (§9d). Re-test only on fresh labels.
 5b. Label planner (section 6b): pool-level inclusion probabilities, per-node
    Beta posteriors, decision-value allocation. Run it once on the current
    tree (scope → accept → MAYBE) before the search exists: it already says
-   where the next labelling round should go.
+   where the next labelling round should go. **Moved ahead of the outer
+   loop (§9d):** at 797 groups a search can resolve only differences of
+   ~8+ points of accept volume. Include the label audit of 9c's reader
+   leads.
+4. Heterogeneity scout as a function of a node's population.
+5. Outer loop: episodes, annealing, locking, Pareto archive,
+   `GENERATIONS.csv` (framework Prompt 6), with selection on paired
+   intervals, not point utility.
 6. The rediscovery experiment (§9).

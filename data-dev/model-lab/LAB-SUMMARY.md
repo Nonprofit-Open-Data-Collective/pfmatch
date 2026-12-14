@@ -382,3 +382,23 @@ vol95 gain. The rule was pre-registered in `dev/GENOMIC-CASCADE.md` section 9c.
   - public universities labelled reject although their foundation is a
     candidate;
   - Salvation Army Indiana Division at the exact filed street.
+
+## Yardstick re-scoring (`15-probe2/rescore.R`, `yard.R`)
+
+Every score table behind the twelve moments was rebuilt (it reproduced 9c
+exactly) and scored on five metrics. Each comparison used a paired group
+bootstrap, and a gain counted only if its 90% interval excluded 0.
+Pre-declared in `dev/GENOMIC-CASCADE.md` section 9d.
+
+- **No cut-off metric resolves small gains at ~400 groups.** Paired SE of a
+  lever gain: vol95 6.3 points, bootstrap-averaged vol95 4.2, U95 4.4. Seeing
+  +3 points of accept volume would need about 1,700 groups per comparison.
+- **The ranking metric** (top-1 among findable groups; AUC for rejects) is the
+  most sensitive: 9 of 31 lever gains were significant, against 1 for vol95.
+  Use it to compare models and structures. Report bv95 and utility with
+  intervals.
+- **Most of 9c's hindsight was noise.** Under significance, 8–10 of 12
+  moments become "nothing measurable" on the volume metrics. Only the large
+  search case (moment 2) and the half-label case (moment 4) hold.
+- **Restoring a hidden family** neither significantly hurt nor helped on any
+  metric. The value of a feature family can't be measured at this size.

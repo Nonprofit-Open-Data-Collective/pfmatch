@@ -1,0 +1,7 @@
+M1 tables saved (floor ens lab deep rf lin rank labels info half1 half2 full_xgbp)  3.3 min 
+M3 tables saved (floor ens lab deep rf lin rank labels half1 half2 full_xgbp)  3.3 min 
+M5 tables saved (floor ens lab deep rf lin rank labels info half1 half2 full_xgbp)  3.2 min 
+M7 tables saved (floor ens lab deep rf lin rank labels info half1 half2 full_xgbp)  3.2 min 
+M10 tables saved (floor ens lab deep rf lin rank labels half1 half2 full_xgbp)  2.2 min 
+M12 tables saved (floor ens lab deep rf lin rank labels info half1 half2 full_xgbp)  2.5 min 
+done 
