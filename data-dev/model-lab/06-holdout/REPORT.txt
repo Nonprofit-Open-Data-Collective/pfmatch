@@ -1,0 +1,84 @@
+06-holdout: the locked holdout for the model lab (2026-12-14)
+
+DRAW AND LABELS
+- 200 fresh MAYBE identities from TRI-V2-MATCH (draw.R; seed 20261214). Same
+  sampler and strata as stage 1 (tier x pass x purpose_band). Disjoint from all
+  450 identities labelled before.
+- Labelled under dev/TRUTH-LABELING-PROTOCOL.md by 8 web-search subagents
+  (Opus 5.5), 25 identities each.
+- The gold set was labelled by claude-fable-5-1 through the API harness
+  (dev/label-shard.R). That harness could not run here because no API key is
+  set, so the labeler differs from the gold set's.
+- 12 UNRESOLVED were dropped, leaving 188 groups:
+    151 ORG_FOUND
+     17 NOT_EXEMPT
+     16 UNFINDABLE
+      4 INDIVIDUAL
+- Of the 151 ORG_FOUND, 135 are recoverable (true EIN among the candidates).
+- Labeler confidence: 85 high, 79 medium, 36 low.
+- Re-matched with the current code: 01-match.R and build.R with LAB_SET=holdout.
+
+PROTOCOL
+- Everything was fitted on the 435 training groups:
+    xgb_noN refit on all of them (depth 4, eta 0.05, 350 rounds);
+    the abstain head refit on its OOF summaries.
+- Every threshold was fixed from training before the holdout was scored, and
+  the holdout was scored once (score.R).
+
+RESULTS (188 groups; HOLDOUT-RESULTS.csv)
+  system                                top1   YES (wrong)  YES prec  NO (lost)  NO prec
+  cascade (current replay)              56.3    6 (2)        66.7      2 (1)     50.0
+  cascade + re-rank R1-R3               64.2    6 (1)        83.3      2 (1)
+  cascade + R1-R3 + P4 promote          64.2   33 (4)        87.9      2 (1)
+  cascade + detector routes             56.3    6 (2)               11 (2)      81.8
+  xgb promote, p95 threshold            77.5   75 (9)        88.0
+  xgb promote, keep the cascade pick    56.3   57 (5)        91.2
+  two heads: xgb p95 + reject head      77.5   75 (9)        88.0     18 (2)     88.9
+
+WHAT HELD
+- Re-picking held. xgb top-1 was 77.5 against the cascade's 56.3, the same
+  gap as in training (76.3 vs 58.5).
+- The re-rank edits held:
+    50 switches: 22 now right, 10 were right before; net +12 (+8 points top-1)
+    R1 (anchor + org text): net +9
+    R2 (house number): net +3
+  The training estimate was net +18 on 435 groups, so the rate is higher here.
+- The detectors mostly held:
+    public school    6 of 7 NONE
+    person c/o school 2 of 2
+    PTA state congress 3 of 3
+    person           6 of 6
+  The routes sent 9 MAYBEs to NO; 8 were right (89%).
+
+WHAT DID NOT HOLD
+- The 95% auto-accept did not hold. At the training p95 threshold the model
+  accepts 75 on the holdout, 9 of them wrong: 88.0% precision, with a 95%
+  upper bound of 20% on the error rate.
+- Keeping the cascade's pick gives 91.2% (5 wrong of 57). P4 gives 87.9%.
+- The reject head reaches 88.9% (2 recoverable lost of 18), against 95% in
+  training.
+- The 9 wrong YES are mostly real model errors, not label noise:
+    - truncated filed names where the model takes the shorter BMF name
+      (FAITH REGIONAL HEALTH SERVICES FOUN -> the hospital, not the
+      foundation; BROOKLYN LAW SCHOOL ALUMNI ASSOCIA -> the school);
+    - RAINFOREST ALLIANCE -> RAINFOREST ACTION NETWORK;
+    - a person "c/o" Loras College -> the college;
+    - parish vs school, and church vs its St Vincent de Paul society;
+    - Salvation Army division vs the parent.
+- Caveat: the labeler differs from the gold set's (see above). Part of the
+  shortfall may be labeler disagreement; the cases read as model errors.
+
+DECISION
+- Step 4 (packaging the models as automatic YES/NO heads) is NOT taken. The
+  95% promise does not hold on fresh data.
+- What holds and is in the package, opt-in:
+    pf_rerank_maybe()      top-1 +8 points; changes MAYBE picks, not tiers
+    pf_not_exempt_guard()  ~89% routes to NO
+    pf_recipient_kind()
+- The models remain useful for ordering the MAYBE review queue (top-1 77.5).
+
+NEXT
+- A truncation feature: the filed name ends mid-word and a candidate extends
+  it (FOUN, ASSOCIA).
+- A person "c/o" guard on promotion.
+- Refit, then test on a second fresh draw.

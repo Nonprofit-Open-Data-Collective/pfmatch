@@ -1,0 +1,18 @@
+simple random draw: 400 of 22,490 MAYBE identities (TRI-V2 frame); seed 20261216 
+re-matched tiers now: MAYBE=365 YES=27 NO=8; no candidates: 2; person c/o guard: 1 
+thresholds (fixed on 621 training groups): free 0.8637, keep pick 0.8002 
+clearance, re-pick allowed: 141 = 35.2% (95% CI 30.6-40.2) 
+clearance, keep pick:       136 = 34.0% (95% CI 29.4-38.9) 
+accepted with a pick that differs from the cascade's: 26 
+by cascade pass:
+      cascade_pass     n cleared share
+            <char> <int>   <int> <num>
+1:  B1-token-state   239      88  36.8
+2:    A1-name-zip5    51      22  43.1
+3:     C1-name-any    49      11  22.4
+4:   A2-name-state    25       6  24.0
+5: B2-token-concat    21       6  28.6
+6:      D1-acronym    11       7  63.6
+7:     A3-name-dba     4       1  25.0 
+tier-level projection: 35.2% (95% CI 30.6-40.2) of 22,490 MAYBE = 7,928 identities (from 6875 to 9030 at the CI) 
+wrote 141 accepted cases in 6 labelling batches 

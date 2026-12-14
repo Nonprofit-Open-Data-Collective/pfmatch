@@ -1,0 +1,923 @@
+rows per grant_id x ein dup: 0 
+             verdict linkable recoverable pick_right has_pick     N
+              <char>   <lgcl>      <lgcl>     <lgcl>   <lgcl> <int>
+1: NO_ORG_INDIVIDUAL    FALSE       FALSE      FALSE     TRUE    12
+2: NO_ORG_NOT_EXEMPT    FALSE       FALSE      FALSE     TRUE    39
+3: NO_ORG_UNFINDABLE    FALSE       FALSE      FALSE     TRUE    30
+4:         ORG_FOUND     TRUE        TRUE       TRUE     TRUE   207
+5:         ORG_FOUND     TRUE       FALSE      FALSE     TRUE    40
+6:         ORG_FOUND     TRUE        TRUE      FALSE     TRUE   105
+7:         ORG_FOUND     TRUE       FALSE      FALSE    FALSE     2
+error groups: 228 
+PFI-00f9412d3474b3ad ORG_FOUND rec=FALSE rt=MAYBE n=30 rtype=public_charity ind=0 gov=0 close=1 marg=0.42
+  X: IRVINGTON ON HUDSON PRESBYTERIAN CHURCH
+  P: PTA NEW YORK CONGRESS 18-207 IRVINGTON-ON-HUDSON [237036950] sc=0.78 z=1 c=0 st=1 str=0 num=y_missing arm=neither fdn=neither ch=neither bo=y_only sib=1 anyex=0 nex=0 anc=0.0 gp=0.0 sf=0 aff=0 lf=0 core=0 mix=0 bf=missing
+  T: - [-] rank=- sc=- z=- c=- st=- str=- num=- arm=- fdn=- anyex=- anc=- gp=- sf=-
+PFI-022de7eeda8ee438 ORG_FOUND rec=TRUE rt=MAYBE n=30 rtype=other_unknown ind=0 gov=0 close=1 marg=0.34
+  X: LAWYERS CLEARINGHOUSE
+  P: LAWYERS CLEARINGHOUSE [521643839] sc=0.72 z=0 c=0 st=0 str=0 num=y_missing arm=neither fdn=neither ch=neither bo=neither sib=0 anyex=1 nex=1 anc=0.0 gp=0.0 sf=0 aff=0 lf=0 core=1 mix=0 bf=public_charity
+  T: LAWYERS CLEARINGHOUSE ON AFFORDABLE HOUSING AND HOMELESSNESS INC [043501039] rank=19 sc=0.22 z=0 c=1 st=1 str=0 num=conflict arm=neither fdn=neither anyex=1 anc=0.7 gp=1.4 sf=0
+PFI-03dfd4d6f875a68d ORG_FOUND rec=TRUE rt=MAYBE n=9 rtype=other_unknown ind=0 gov=0 close=1 marg=0.27
+  X: VISTA CENTER
+  P: VISTA CENTER FOUNDATION [943172234] sc=0.99 z=1 c=1 st=1 str=1 num=equal arm=y_only fdn=y_only ch=neither bo=neither sib=0 anyex=1 nex=2 anc=0.0 gp=0.0 sf=0 aff=1 lf=0 core=1 mix=1 bf=public_charity
+  T: VISTA CENTER FOR THE BLIND AND VISUALLY IMPAIRED [941196206] rank=3 sc=0.388 z=1 c=1 st=1 str=1 num=equal arm=neither fdn=neither anyex=0 anc=0.7 gp=1.8 sf=0
+PFI-04a977ef441ebc4a NO_ORG_NOT_EXEMPT rec=FALSE rt=MAYBE n=30 rtype=public_charity ind=0 gov=0 close=1 marg=0.18
+  X: MILLBURN FREE PUBLIC LIBRARY
+  P: FRIENDS OF MILLBURN LIBRARY [222280527] sc=0.78 z=1 c=1 st=1 str=0 num=equal arm=y_only fdn=neither ch=neither bo=neither sib=0 anyex=0 nex=0 anc=0.7 gp=1.6 sf=0 aff=0 lf=0 core=0 mix=0 bf=public_charity
+  T: - [-] rank=- sc=- z=- c=- st=- str=- num=- arm=- fdn=- anyex=- anc=- gp=- sf=-
+PFI-081f998cc1893073 ORG_FOUND rec=FALSE rt=NO n=5 rtype=other_unknown ind=0 gov=0 close=5 marg=0.00
+  X: ALZHEIMER ASSOCIATION
+  P: TOMORROW WITHOUT ALZHEIMER S [273981844] sc=0.08 z=0 c=0 st=1 str=0 num=conflict arm=neither fdn=neither ch=neither bo=neither sib=0 anyex=0 nex=0 anc=0.0 gp=0.0 sf=0 aff=0 lf=0 core=0 mix=0 bf=public_charity
+  T: - [-] rank=- sc=- z=- c=- st=- str=- num=- arm=- fdn=- anyex=- anc=- gp=- sf=-
+PFI-0933e64fe6cb93b1 ORG_FOUND rec=FALSE rt=MAYBE n=30 rtype=public_charity ind=0 gov=0 close=1 marg=0.42
+  X: UT HEALTH SCHOOL OF NURSING
+  P: UT HOUSTON HEALTH SCIENCES SCHOLARSHIP FOUNDATION [760692443] sc=0.78 z=1 c=1 st=1 str=0 num=y_missing arm=y_only fdn=y_only ch=neither bo=neither sib=0 anyex=0 nex=0 anc=0.0 gp=0.0 sf=0 aff=0 lf=0 core=0 mix=0 bf=private_fdn
+  T: - [-] rank=- sc=- z=- c=- st=- str=- num=- arm=- fdn=- anyex=- anc=- gp=- sf=-
+PFI-09c3216fcb412688 ORG_FOUND rec=TRUE rt=MAYBE n=30 rtype=other_unknown ind=0 gov=0 close=6 marg=0.01
+  X: Valley Center Chamber
+  P: VALLEY CENTER ART ASSOCIATION [912161583] sc=0.90 z=1 c=1 st=1 str=0 num=x_missing arm=neither fdn=neither ch=neither bo=neither sib=0 anyex=0 nex=0 anc=0.0 gp=0.0 sf=0 aff=0 lf=0 core=0 mix=0 bf=public_charity
+  T: VALLEY CENTER CHAMBER OF COMMERCE [952624660] rank=2 sc=0.887272727272727 z=1 c=1 st=1 str=0 num=x_missing arm=neither fdn=neither anyex=0 anc=0 gp=0 sf=0
+PFI-09c6cdeee553e086 ORG_FOUND rec=TRUE rt=MAYBE n=30 rtype=other_unknown ind=0 gov=0 close=1 marg=0.37
+  X: QUEEN CITY PREGANCY CENTER
+  P: ASSOCIATION FOR SYSTEMS MANAGEMENT QUEEN CITY [237179944] sc=0.75 z=0 c=1 st=1 str=0 num=conflict arm=neither fdn=neither ch=neither bo=neither sib=0 anyex=0 nex=0 anc=0.0 gp=0.0 sf=0 aff=0 lf=0 core=0 mix=0 bf=not_c3
+  T: QUEEN CITY PRC [452410812] rank=2 sc=0.38 z=1 c=1 st=1 str=1 num=equal arm=neither fdn=neither anyex=0 anc=0.7 gp=1.1 sf=0
+PFI-09e80cc8c7469c4e NO_ORG_UNFINDABLE rec=FALSE rt=MAYBE n=30 rtype=public_charity ind=0 gov=0 close=3 marg=0.00
+  X: South Florida Rescue & Rehab
+  P: SOUTH FLORIDA OPIOID ALLIANCE [395165760] sc=0.74 z=0 c=0 st=1 str=0 num=conflict arm=neither fdn=neither ch=neither bo=neither sib=0 anyex=0 nex=0 anc=0.0 gp=0.0 sf=0 aff=0 lf=0 core=0 mix=0 bf=public_charity
+  T: - [-] rank=- sc=- z=- c=- st=- str=- num=- arm=- fdn=- anyex=- anc=- gp=- sf=-
+PFI-0f80b9a5d19bf25b ORG_FOUND rec=FALSE rt=MAYBE n=30 rtype=public_charity ind=0 gov=0 close=1 marg=0.11
+  X: TOHS GIRLS VOLLEYBALL BOOSTER CLUB
+  P: VHS GIRLS BASKETBALL BOOSTER CLUB [933526513] sc=0.73 z=0 c=0 st=1 str=0 num=conflict arm=both fdn=neither ch=neither bo=both sib=0 anyex=0 nex=0 anc=0.0 gp=0.0 sf=0 aff=0 lf=0 core=0 mix=0 bf=private_fdn
+  T: - [-] rank=- sc=- z=- c=- st=- str=- num=- arm=- fdn=- anyex=- anc=- gp=- sf=-
+PFI-10de0366ecd8d15b ORG_FOUND rec=TRUE rt=MAYBE n=30 rtype=public_charity ind=0 gov=0 close=1 marg=0.06
+  X: MERCY HEALTH FOUNDATION
+  P: MERCY HEALTH [311161086] sc=0.68 z=0 c=0 st=1 str=0 num=conflict arm=x_only fdn=x_only ch=neither bo=neither sib=0 anyex=1 nex=9 anc=0.0 gp=0.0 sf=0 aff=0 lf=0 core=1 mix=1 bf=public_charity
+  T: BON SECOURS MERCY HEALTH FOUNDATION [201072726] rank=16 sc=0.08 z=0 c=0 st=1 str=0 num=conflict arm=both fdn=both anyex=0 anc=0 gp=0 sf=0
+PFI-110fd7648cd8d2a0 ORG_FOUND rec=TRUE rt=MAYBE n=24 rtype=public_charity ind=0 gov=0 close=2 marg=0.00
+  X: FRANCISCAN ALLIANCE FOUNDATION
+  P: FRANCISCAN ALLIANCE [351330472] sc=0.90 z=0 c=1 st=1 str=0 num=conflict arm=x_only fdn=x_only ch=neither bo=neither sib=0 anyex=1 nex=2 anc=0.0 gp=0.0 sf=0 aff=0 lf=0 core=1 mix=0 bf=public_charity
+  T: FRANCISCAN ALLIANCE FOUNDATION INC [351955283] rank=2 sc=0.9 z=0 c=1 st=1 str=0 num=conflict arm=x_only fdn=both anyex=1 anc=0.7 gp=1.1 sf=0
+PFI-1145191857c1702d NO_ORG_UNFINDABLE rec=FALSE rt=MAYBE n=30 rtype=public_charity ind=0 gov=0 close=4 marg=0.00
+  X: ALLEGHENY HIGHLANDS TRIAL CLUB
+  P: THE ALLEGHANY HIGHLANDS REGIONAL LIBRARY FOUNDATION [271042815] sc=0.74 z=0 c=0 st=1 str=0 num=conflict arm=y_only fdn=y_only ch=neither bo=neither sib=0 anyex=0 nex=0 anc=0.0 gp=0.0 sf=0 aff=0 lf=0 core=0 mix=1 bf=public_charity
+  T: - [-] rank=- sc=- z=- c=- st=- str=- num=- arm=- fdn=- anyex=- anc=- gp=- sf=-
+PFI-11f47e62b5ad5dd3 ORG_FOUND rec=FALSE rt=MAYBE n=40 rtype=other_unknown ind=0 gov=0 close=2 marg=0.00
+  X: ST MARY'S CATHOLIC CHURCH
+  P: ST JAMES CATHOLIC CHURCH [381387115] sc=0.78 z=0 c=0 st=1 str=0 num=conflict arm=neither fdn=neither ch=neither bo=neither sib=0 anyex=0 nex=28 anc=0.0 gp=0.0 sf=0 aff=0 lf=0 core=0 mix=0 bf=public_charity
+  T: - [-] rank=- sc=- z=- c=- st=- str=- num=- arm=- fdn=- anyex=- anc=- gp=- sf=-
+PFI-129321fc60c9d769 NO_ORG_INDIVIDUAL rec=FALSE rt=MAYBE n=30 rtype=individual ind=1 gov=0 close=7 marg=0.00
+  X: Selemani Kikyeombe CO Weber State U
+  P: SOCIETY OF ELECTRONICS ENGINEERING TECHNOLOGY OF WEBER STATE COLLEGE [237110549] sc=0.78 z=1 c=1 st=1 str=0 num=y_missing arm=neither fdn=neither ch=neither bo=neither sib=0 anyex=0 nex=0 anc=0.0 gp=0.0 sf=0 aff=0 lf=1 core=0 mix=0 bf=public_charity
+  T: - [-] rank=- sc=- z=- c=- st=- str=- num=- arm=- fdn=- anyex=- anc=- gp=- sf=-
+PFI-14cf96f6d4af6303 ORG_FOUND rec=TRUE rt=MAYBE n=30 rtype=public_charity ind=0 gov=1 close=2 marg=0.03
+  X: WEDDINGTON MIDDLE SCHOOL PTSO
+  P: WEDDINGTON HIGH SCHOOL PARENT TEACHER STUDENT ORGANIZATION [352423031] sc=0.92 z=1 c=1 st=1 str=0 num=conflict arm=neither fdn=neither ch=neither bo=y_only sib=0 anyex=0 nex=0 anc=0.0 gp=0.0 sf=0 aff=0 lf=0 core=0 mix=0 bf=public_charity
+  T: WMS PTSO [462653736] rank=3 sc=0.779999 z=1 c=1 st=1 str=1 num=equal arm=neither fdn=neither anyex=0 anc=0 gp=0 sf=0
+PFI-151a6aca2058c2ec ORG_FOUND rec=FALSE rt=MAYBE n=30 rtype=public_charity ind=0 gov=0 close=11 marg=0.00
+  X: Chabad of Agoura Hills
+  P: THE FRIENDSHIP CIRCLE AGOURA HILLS [421607378] sc=0.78 z=1 c=1 st=1 str=1 num=equal arm=neither fdn=neither ch=neither bo=neither sib=0 anyex=0 nex=0 anc=0.7 gp=1.4 sf=0 aff=0 lf=0 core=0 mix=0 bf=public_charity
+  T: - [-] rank=- sc=- z=- c=- st=- str=- num=- arm=- fdn=- anyex=- anc=- gp=- sf=-
+PFI-1665c35aaa368671 NO_ORG_UNFINDABLE rec=FALSE rt=MAYBE n=7586 rtype=public_charity ind=0 gov=0 close=14 marg=0.02
+  X: PTA CALIFORNIA CONGRESS OF PARENTS TEACHERS & STUDENTS INC
+  P: PTA CALIFORNIA CONGRESS OF PARENTS TEACHERS & STUDENTS [770430070] sc=0.98 z=1 c=1 st=1 str=1 num=equal arm=neither fdn=neither ch=neither bo=both sib=0 anyex=1 nex=7385 anc=0.0 gp=0.0 sf=0 aff=0 lf=0 core=1 mix=0 bf=public_charity
+  T: - [-] rank=- sc=- z=- c=- st=- str=- num=- arm=- fdn=- anyex=- anc=- gp=- sf=-
+PFI-172b7269e0543675 NO_ORG_NOT_EXEMPT rec=FALSE rt=MAYBE n=30 rtype=other_unknown ind=0 gov=0 close=1 marg=0.38
+  X: Enfield Youth Services
+  P: ENFIELD YOUTH SPORTS ASSOCIATION [474611265] sc=0.74 z=0 c=1 st=1 str=0 num=conflict arm=neither fdn=neither ch=neither bo=neither sib=0 anyex=0 nex=0 anc=0.0 gp=0.0 sf=0 aff=0 lf=0 core=0 mix=0 bf=public_charity
+  T: - [-] rank=- sc=- z=- c=- st=- str=- num=- arm=- fdn=- anyex=- anc=- gp=- sf=-
+PFI-1733df20669af528 ORG_FOUND rec=TRUE rt=MAYBE n=42 rtype=public_charity ind=0 gov=0 close=32 marg=0.00
+  X: TOLEDO NW OHIO FOODBANK
+  P: MARITIME ACADEMY OF TOLEDO [201778861] sc=0.78 z=1 c=1 st=1 str=0 num=conflict arm=neither fdn=neither ch=neither bo=neither sib=0 anyex=0 nex=0 anc=0.0 gp=0.0 sf=0 aff=0 lf=0 core=0 mix=0 bf=public_charity
+  T: TOLEDO NORTHWESTERN OHIO FOODBANK [341441016] rank=1 sc=0.779999 z=1 c=1 st=1 str=0 num=equal arm=neither fdn=neither anyex=0 anc=0 gp=0 sf=0
+PFI-1b1f3adb1db7c96c ORG_FOUND rec=FALSE rt=MAYBE n=30 rtype=public_charity ind=0 gov=1 close=5 marg=0.04
+  X: CRESCENTA VALLEY HIGH SCHOOL
+  P: CRESCENTA VALLEY HIGH SCHOOL KOREAN PARENTS ASSOCIATION [842708462] sc=0.91 z=1 c=1 st=1 str=1 num=equal arm=neither fdn=neither ch=neither bo=neither sib=1 anyex=0 nex=0 anc=0.0 gp=0.0 sf=0 aff=0 lf=0 core=0 mix=0 bf=public_charity
+  T: - [-] rank=- sc=- z=- c=- st=- str=- num=- arm=- fdn=- anyex=- anc=- gp=- sf=-
+PFI-1bdf9fed9e06bcb3 ORG_FOUND rec=TRUE rt=MAYBE n=30 rtype=other_unknown ind=0 gov=0 close=1 marg=0.50
+  X: MENDEZ NATIONAL INSTITUTE OF TRANSP
+  P: NATIONAL INSTITUTE OF TRANSPLANTATION [953952658] sc=0.72 z=1 c=1 st=1 str=0 num=equal arm=neither fdn=neither ch=neither bo=neither sib=0 anyex=0 nex=0 anc=0.0 gp=0.0 sf=0 aff=0 lf=0 core=0 mix=1 bf=public_charity
+  T: - [-] rank=- sc=- z=- c=- st=- str=- num=- arm=- fdn=- anyex=- anc=- gp=- sf=-
+PFI-1bf4252c6f086874 NO_ORG_UNFINDABLE rec=FALSE rt=MAYBE n=5481 rtype=public_charity ind=0 gov=0 close=23 marg=0.02
+  X: PTA TEXAS CONGRESS
+  P: PTA TEXAS CONGRESS [943467031] sc=0.98 z=1 c=1 st=1 str=0 num=equal arm=neither fdn=neither ch=neither bo=both sib=0 anyex=1 nex=5145 anc=0.0 gp=0.0 sf=0 aff=0 lf=0 core=1 mix=0 bf=public_charity
+  T: - [-] rank=- sc=- z=- c=- st=- str=- num=- arm=- fdn=- anyex=- anc=- gp=- sf=-
+PFI-1c6a7d4c2e097ee6 NO_ORG_INDIVIDUAL rec=FALSE rt=MAYBE n=30 rtype=other_unknown ind=0 gov=0 close=2 marg=0.00
+  X: INDIVIDUAL SCHOLARSHIPS TO 2 INDIVIDUAL UC BERKELEY STUDENTS
+  P: UC BERKELEY MANAGEMENT [270652636] sc=0.78 z=1 c=1 st=1 str=0 num=conflict arm=neither fdn=neither ch=neither bo=neither sib=0 anyex=0 nex=0 anc=0.0 gp=0.0 sf=0 aff=0 lf=0 core=0 mix=0 bf=public_charity
+  T: - [-] rank=- sc=- z=- c=- st=- str=- num=- arm=- fdn=- anyex=- anc=- gp=- sf=-
+PFI-1e6b08b409f023de ORG_FOUND rec=TRUE rt=MAYBE n=19 rtype=public_charity ind=0 gov=0 close=1 marg=0.12
+  X: PHILADELPHIA SHAKESPEARE COMPANY
+  P: PHILADELPHIA SHAKESPEARE IN THE PARK [232469176] sc=0.75 z=0 c=1 st=1 str=0 num=y_missing arm=neither fdn=neither ch=neither bo=neither sib=0 anyex=0 nex=0 anc=0.0 gp=0.0 sf=0 aff=0 lf=0 core=0 mix=0 bf=missing
+  T: THE PHILADELPHIA SHAKESPEARE THEATRE [232649762] rank=2 sc=0.63 z=0 c=0 st=1 str=0 num=conflict arm=neither fdn=neither anyex=0 anc=0.7 gp=1.1 sf=0
+PFI-22ee1f6947d85026 NO_ORG_NOT_EXEMPT rec=FALSE rt=MAYBE n=30 rtype=public_charity ind=0 gov=0 close=2 marg=0.00
+  X: MIDDLE TWP VARSITY BASEBALL
+  P: MIDDLE TWP HIGH SCHOOL ALL-SPORTS BOOSTER CLUB [223423861] sc=0.78 z=1 c=0 st=1 str=0 num=conflict arm=y_only fdn=neither ch=neither bo=y_only sib=1 anyex=0 nex=0 anc=0.0 gp=0.0 sf=0 aff=0 lf=0 core=0 mix=0 bf=public_charity
+  T: - [-] rank=- sc=- z=- c=- st=- str=- num=- arm=- fdn=- anyex=- anc=- gp=- sf=-
+PFI-24c8a95760828a90 NO_ORG_UNFINDABLE rec=FALSE rt=MAYBE n=7778 rtype=public_charity ind=0 gov=0 close=6 marg=0.02
+  X: PTA CALIFORNIA CONGRESS OF PARENT
+  P: PTA CALIFORNIA CONGRESS OF PARENTS TEACHERS & STUDENTS [943104531] sc=0.90 z=1 c=1 st=1 str=1 num=equal arm=neither fdn=neither ch=neither bo=both sib=0 anyex=0 nex=0 anc=0.0 gp=0.0 sf=0 aff=0 lf=0 core=0 mix=0 bf=public_charity
+  T: - [-] rank=- sc=- z=- c=- st=- str=- num=- arm=- fdn=- anyex=- anc=- gp=- sf=-
+PFI-276814013d8365c0 ORG_FOUND rec=TRUE rt=MAYBE n=30 rtype=public_charity ind=0 gov=0 close=3 marg=0.00
+  X: Thaddeus Stevens Foundation & College of Technolog
+  P: THADDEUS STEVENS HOUSING [233010406] sc=0.78 z=1 c=1 st=1 str=0 num=conflict arm=neither fdn=x_only ch=neither bo=neither sib=0 anyex=0 nex=0 anc=0.0 gp=0.0 sf=0 aff=0 lf=0 core=0 mix=0 bf=public_charity
+  T: THADDEUS STEVENS FOUNDATION [236406980] rank=1 sc=0.779999 z=1 c=1 st=1 str=0 num=conflict arm=y_only fdn=both anyex=0 anc=0.7 gp=1.1 sf=1
+PFI-27a7e603ee70122e ORG_FOUND rec=TRUE rt=MAYBE n=30 rtype=public_charity ind=0 gov=0 close=1 marg=0.40
+  X: KIPP KC LEGACY HIGH SCHOOL
+  P: KIPP KC SOAR [821564249] sc=0.78 z=1 c=1 st=1 str=1 num=equal arm=neither fdn=neither ch=neither bo=neither sib=0 anyex=0 nex=0 anc=0.7 gp=0.7 sf=0 aff=0 lf=0 core=0 mix=0 bf=private_fdn
+  T: KIPP KANSAS CITY [208552002] rank=2 sc=0.38 z=1 c=1 st=1 str=1 num=equal arm=neither fdn=neither anyex=0 anc=1.1 gp=1.4 sf=0
+PFI-27dcca7ab9a16749 ORG_FOUND rec=TRUE rt=MAYBE n=26 rtype=nonprofit_other ind=0 gov=0 close=1 marg=0.13
+  X: KOREAN AMERICAN ASSOC
+  P: KOREAN AMERICAN SERVICES FOUNDATION [232265583] sc=0.75 z=0 c=1 st=1 str=0 num=y_missing arm=y_only fdn=y_only ch=neither bo=neither sib=0 anyex=0 nex=8 anc=0.0 gp=0.0 sf=0 aff=0 lf=1 core=0 mix=0 bf=missing
+  T: KOREAN AMERICAN ASSOCIATION OF GREATER PHILADELPHIA [510325643] rank=23 sc=0.08 z=0 c=0 st=1 str=0 num=conflict arm=neither fdn=neither anyex=0 anc=0 gp=0 sf=0
+PFI-29a186108cf026ec NO_ORG_UNFINDABLE rec=FALSE rt=MAYBE n=21 rtype=public_charity ind=0 gov=0 close=2 marg=0.01
+  X: NAACP
+  P: NAACP LDF [131655255] sc=0.73 z=0 c=1 st=1 str=0 num=conflict arm=neither fdn=neither ch=neither bo=neither sib=0 anyex=0 nex=1 anc=0.0 gp=0.7 sf=0 aff=0 lf=0 core=0 mix=0 bf=public_charity
+  T: - [-] rank=- sc=- z=- c=- st=- str=- num=- arm=- fdn=- anyex=- anc=- gp=- sf=-
+PFI-2a2e0b862816e3f8 ORG_FOUND rec=TRUE rt=MAYBE n=30 rtype=public_charity ind=0 gov=0 close=1 marg=0.08
+  X: PARTNERS IN EDUCATION
+  P: PARTNERS IN EDUCATION [770229920] sc=0.68 z=0 c=0 st=1 str=0 num=conflict arm=neither fdn=neither ch=neither bo=neither sib=0 anyex=1 nex=25 anc=0.0 gp=0.0 sf=0 aff=0 lf=0 core=1 mix=1 bf=public_charity
+  T: SANTA BARBARA PARTNERS IN EDUCATION A CALIF NON PROFIT PUBLIC BEN [770549803] rank=28 sc=0.36 z=1 c=1 st=1 str=0 num=conflict arm=neither fdn=neither anyex=0 anc=0.7 gp=1.4 sf=0
+PFI-2c4943a55b78f6d9 NO_ORG_UNFINDABLE rec=FALSE rt=MAYBE n=46 rtype=public_charity ind=0 gov=0 close=1 marg=0.15
+  X: ST ANDREWS EPISCOPAL CHURCH
+  P: ST PETERS EPISCOPAL CHURCH [910686926] sc=0.75 z=0 c=1 st=1 str=0 num=conflict arm=neither fdn=neither ch=neither bo=neither sib=0 anyex=0 nex=41 anc=0.0 gp=0.0 sf=0 aff=0 lf=0 core=0 mix=0 bf=public_charity
+  T: - [-] rank=- sc=- z=- c=- st=- str=- num=- arm=- fdn=- anyex=- anc=- gp=- sf=-
+PFI-2f12b15af8d5b28a ORG_FOUND rec=TRUE rt=MAYBE n=30 rtype=public_charity ind=0 gov=0 close=2 marg=0.02
+  X: AMERICAN RED CROSS - CENTRAL OKLAHOMA CHAPTER
+  P: AMERICAN RED CROSS ADAMS COUNTY CHAPTER [640335749] sc=0.78 z=1 c=1 st=1 str=1 num=equal arm=neither fdn=neither ch=both bo=neither sib=0 anyex=0 nex=0 anc=0.0 gp=0.0 sf=0 aff=0 lf=0 core=0 mix=0 bf=public_charity
+  T: AMERICAN RED CROSS OF CENTRAL AND WESTERN OKLAHOMA [530196605] rank=2 sc=0.755 z=1 c=1 st=1 str=1 num=equal arm=neither fdn=neither anyex=0 anc=1.1 gp=3.8 sf=0
+PFI-2f921ace0d897217 ORG_FOUND rec=TRUE rt=MAYBE n=15 rtype=public_charity ind=0 gov=0 close=3 marg=0.00
+  X: Haven for Hope
+  P: HAVEN FOR HOPE [320673274] sc=0.72 z=0 c=0 st=0 str=0 num=x_missing arm=neither fdn=neither ch=neither bo=neither sib=0 anyex=1 nex=3 anc=0.0 gp=0.0 sf=0 aff=0 lf=0 core=1 mix=0 bf=public_charity
+  T: HAVEN FOR HOPE OF BEXAR COUNTY [208075412] rank=7 sc=0.36 z=1 c=1 st=1 str=0 num=x_missing arm=neither fdn=neither anyex=0 anc=0.7 gp=0.7 sf=0
+PFI-31352f4449c36eca ORG_FOUND rec=TRUE rt=MAYBE n=30 rtype=public_charity ind=0 gov=0 close=2 marg=0.00
+  X: VILLA MARIA ACADEMY
+  P: VILLA MARIA ACADEMY [231355130] sc=0.90 z=0 c=0 st=1 str=0 num=conflict arm=neither fdn=neither ch=neither bo=neither sib=0 anyex=1 nex=2 anc=0.0 gp=2.1 sf=0 aff=0 lf=0 core=1 mix=0 bf=public_charity
+  T: VILLA MARIA CATHERDRAL PREPARATORY CATHOLIC SCHOOL SYSTEM [272953927] rank=9 sc=0.22 z=0 c=1 st=1 str=0 num=conflict arm=neither fdn=neither anyex=0 anc=0 gp=1.1 sf=0
+PFI-323089fad07ea508 ORG_FOUND rec=FALSE rt=MAYBE n=30 rtype=public_charity ind=0 gov=0 close=1 marg=0.11
+  X: FIRST UNITED METHODIST CHURCH OF BLAIRSTOWN
+  P: FIRST UNITED METHODIST CHURCH [222087324] sc=0.75 z=0 c=0 st=1 str=0 num=conflict arm=neither fdn=neither ch=neither bo=neither sib=0 anyex=0 nex=0 anc=0.0 gp=0.0 sf=0 aff=0 lf=0 core=0 mix=0 bf=public_charity
+  T: - [-] rank=- sc=- z=- c=- st=- str=- num=- arm=- fdn=- anyex=- anc=- gp=- sf=-
+PFI-34d45d8662d5d011 NO_ORG_NOT_EXEMPT rec=FALSE rt=MAYBE n=30 rtype=public_charity ind=0 gov=1 close=1 marg=0.11
+  X: KERSHAW COUNTY SCHOOL DISTRICT
+  P: KERSHAW COUNTY SCHOOL MINISTRIES [393870898] sc=0.89 z=1 c=1 st=1 str=0 num=conflict arm=neither fdn=neither ch=x_only bo=neither sib=0 anyex=0 nex=0 anc=0.0 gp=0.0 sf=0 aff=0 lf=0 core=0 mix=0 bf=public_charity
+  T: - [-] rank=- sc=- z=- c=- st=- str=- num=- arm=- fdn=- anyex=- anc=- gp=- sf=-
+PFI-355184eac78fd454 NO_ORG_NOT_EXEMPT rec=FALSE rt=MAYBE n=30 rtype=public_charity ind=0 gov=0 close=4 marg=0.00
+  X: OAKDALE HIGH SCHOOL
+  P: OAKDALE JUNIOR HIGH SCHOOL PARENTTEACHER CLUB [208437387] sc=0.78 z=1 c=1 st=1 str=0 num=conflict arm=neither fdn=neither ch=neither bo=neither sib=0 anyex=0 nex=0 anc=0.0 gp=0.0 sf=0 aff=0 lf=0 core=0 mix=0 bf=public_charity
+  T: - [-] rank=- sc=- z=- c=- st=- str=- num=- arm=- fdn=- anyex=- anc=- gp=- sf=-
+PFI-35ec914af3954e68 ORG_FOUND rec=TRUE rt=MAYBE n=30 rtype=other_unknown ind=0 gov=0 close=3 marg=0.00
+  X: PLANNED PARENTHOOD
+  P: PLANNED PARENTHOOD FOUNDATION [133772613] sc=0.72 z=0 c=0 st=0 str=0 num=conflict arm=y_only fdn=y_only ch=neither bo=neither sib=0 anyex=1 nex=3 anc=0.0 gp=0.0 sf=0 aff=1 lf=0 core=1 mix=1 bf=public_charity
+  T: - [-] rank=- sc=- z=- c=- st=- str=- num=- arm=- fdn=- anyex=- anc=- gp=- sf=-
+PFI-36420f41a3defc3e ORG_FOUND rec=TRUE rt=MAYBE n=30 rtype=public_charity ind=0 gov=0 close=2 marg=0.00
+  X: ROCK CITY CHURCH
+  P: CROSS CITY CHURCH [273146669] sc=0.76 z=0 c=1 st=1 str=0 num=conflict arm=neither fdn=neither ch=neither bo=neither sib=0 anyex=0 nex=4 anc=0.0 gp=0.0 sf=0 aff=0 lf=0 core=0 mix=0 bf=public_charity
+  T: ROCK CITY CHURCH [272242524] rank=3 sc=0.68 z=0 c=0 st=1 str=0 num=conflict arm=neither fdn=neither anyex=1 anc=0 gp=0 sf=0
+PFI-37878c7085390f21 ORG_FOUND rec=TRUE rt=MAYBE n=30 rtype=public_charity ind=0 gov=0 close=1 marg=0.10
+  X: BOY SCOUTS
+  P: BOY SCOUTS [720781748] sc=0.72 z=0 c=0 st=0 str=0 num=y_missing arm=neither fdn=neither ch=neither bo=neither sib=0 anyex=1 nex=1 anc=0.0 gp=0.0 sf=0 aff=0 lf=0 core=1 mix=0 bf=missing
+  T: BOY SCOUTS OF AMERICA [951643983] rank=10 sc=0.38 z=1 c=1 st=1 str=1 num=equal arm=neither fdn=neither anyex=0 anc=0.7 gp=2.3 sf=0
+PFI-3a024ee9c977fba6 ORG_FOUND rec=FALSE rt=MAYBE n=30 rtype=public_charity ind=0 gov=0 close=1 marg=0.11
+  X: EL DORADO PARK COMMUNITY CHURCH
+  P: BUENA PARK COMMUNITY CHURCH [330769817] sc=0.72 z=1 c=1 st=1 str=0 num=conflict arm=neither fdn=neither ch=neither bo=neither sib=0 anyex=0 nex=0 anc=0.0 gp=0.0 sf=0 aff=0 lf=0 core=0 mix=0 bf=public_charity
+  T: - [-] rank=- sc=- z=- c=- st=- str=- num=- arm=- fdn=- anyex=- anc=- gp=- sf=-
+PFI-3b906c537570ee20 NO_ORG_UNFINDABLE rec=FALSE rt=MAYBE n=30 rtype=public_charity ind=0 gov=0 close=10 marg=0.00
+  X: MONTCLAIR ST MARKS UNITED METHODIST CHURCH
+  P: THE TRUSTEES OF UNION BAPTIST CHURCH AT MONTCLAIR [221574536] sc=0.78 z=1 c=1 st=1 str=0 num=conflict arm=neither fdn=neither ch=neither bo=neither sib=0 anyex=0 nex=0 anc=0.0 gp=0.0 sf=0 aff=0 lf=0 core=0 mix=0 bf=public_charity
+  T: - [-] rank=- sc=- z=- c=- st=- str=- num=- arm=- fdn=- anyex=- anc=- gp=- sf=-
+PFI-3d52d0bda30d7df5 ORG_FOUND rec=TRUE rt=MAYBE n=30 rtype=public_charity ind=0 gov=0 close=2 marg=0.00
+  X: UNIVERSITY OF ARIZONA GALILEO CIRCLE
+  P: UNIVERSITY OF ARIZONA ALUMNI ASSOCIATION [866052716] sc=0.88 z=1 c=1 st=1 str=0 num=conflict arm=y_only fdn=neither ch=neither bo=y_only sib=1 anyex=0 nex=0 anc=0.0 gp=0.0 sf=0 aff=0 lf=0 core=0 mix=0 bf=public_charity
+  T: UNIVERSITY OF ARIZONA FOUNDATION [866050388] rank=2 sc=0.876666666666667 z=1 c=1 st=1 str=0 num=equal arm=y_only fdn=y_only anyex=0 anc=0 gp=0 sf=0
+PFI-3dad16e30d29790d ORG_FOUND rec=TRUE rt=MAYBE n=30 rtype=public_charity ind=0 gov=0 close=1 marg=0.16
+  X: CENTER CITY RESIDENTS ASSOCIATION
+  P: CENTER CITY FOUNDATION [237029847] sc=0.76 z=1 c=1 st=1 str=0 num=y_missing arm=y_only fdn=y_only ch=neither bo=neither sib=0 anyex=0 nex=0 anc=0.0 gp=0.0 sf=0 aff=0 lf=1 core=0 mix=0 bf=public_charity
+  T: CENTER CITY RESIDENTS ASSOCIATION OF PHILADELPHIA [231430638] rank=3 sc=0.388 z=1 c=1 st=1 str=1 num=equal arm=neither fdn=neither anyex=0 anc=0 gp=0 sf=0
+PFI-3dde34d22d68b355 NO_ORG_UNFINDABLE rec=FALSE rt=MAYBE n=341 rtype=public_charity ind=0 gov=0 close=47 marg=0.00
+  X: AMERICAN FAMILY ASSOC FOUNDATION
+  P: AMERICAN FAMILY ASSOCIATION [061294478] sc=0.96 z=1 c=1 st=1 str=0 num=y_missing arm=x_only fdn=x_only ch=neither bo=neither sib=0 anyex=1 nex=340 anc=0.0 gp=0.0 sf=0 aff=0 lf=1 core=0 mix=0 bf=missing
+  T: - [-] rank=- sc=- z=- c=- st=- str=- num=- arm=- fdn=- anyex=- anc=- gp=- sf=-
+PFI-3e4df7bf3c714151 ORG_FOUND rec=TRUE rt=MAYBE n=30 rtype=other_unknown ind=0 gov=0 close=1 marg=0.40
+  X: SCRIPPS MERCY HOSPITAL FOUNDATION - NURSING EXCELLENCE FUND
+  P: THE MEDICAL STAFF OF SCRIPPS MERCY HOSPITAL [330322701] sc=0.78 z=1 c=1 st=1 str=1 num=equal arm=x_only fdn=x_only ch=neither bo=neither sib=0 anyex=0 nex=0 anc=0.0 gp=0.0 sf=0 aff=0 lf=0 core=0 mix=0 bf=not_c3
+  T: - [-] rank=- sc=- z=- c=- st=- str=- num=- arm=- fdn=- anyex=- anc=- gp=- sf=-
+PFI-3ed4072af42384d4 ORG_FOUND rec=TRUE rt=MAYBE n=21 rtype=public_charity ind=0 gov=0 close=9 marg=0.00
+  X: CHABAD AT CHESTNUT HILL
+  P: THE CHESTNUT HILL SCHOOL [042178868] sc=0.78 z=1 c=1 st=1 str=0 num=conflict arm=neither fdn=neither ch=neither bo=neither sib=0 anyex=0 nex=0 anc=0.0 gp=0.0 sf=0 aff=0 lf=0 core=0 mix=0 bf=public_charity
+  T: CHABAD CENTER AT CHESTNUT HILL [043542984] rank=3 sc=0.779999 z=1 c=1 st=1 str=1 num=equal arm=neither fdn=neither anyex=0 anc=1.4 gp=2.2 sf=1
+PFI-3f94067a526ba313 ORG_FOUND rec=FALSE rt=MAYBE n=732 rtype=public_charity ind=0 gov=0 close=5 marg=0.03
+  X: PTA MARYLAND CONGRESS OF PARENT & TEACHERS INC
+  P: PTA MARYLAND CONGRESS OF PARENTS & TEACHERS [262145978] sc=0.93 z=1 c=1 st=1 str=0 num=conflict arm=neither fdn=neither ch=neither bo=both sib=0 anyex=0 nex=287 anc=0.0 gp=0.0 sf=0 aff=0 lf=0 core=0 mix=0 bf=public_charity
+  T: - [-] rank=- sc=- z=- c=- st=- str=- num=- arm=- fdn=- anyex=- anc=- gp=- sf=-
+PFI-425b8a71df37a28b NO_ORG_UNFINDABLE rec=FALSE rt=MAYBE n=72 rtype=public_charity ind=0 gov=0 close=1 marg=0.08
+  X: UNITED METHODIST CHURCH
+  P: THE UNITED METHODIST CHURCH IN MADISON [221637930] sc=0.76 z=0 c=0 st=1 str=0 num=conflict arm=neither fdn=neither ch=neither bo=neither sib=0 anyex=0 nex=40 anc=0.0 gp=0.0 sf=0 aff=0 lf=0 core=0 mix=0 bf=public_charity
+  T: - [-] rank=- sc=- z=- c=- st=- str=- num=- arm=- fdn=- anyex=- anc=- gp=- sf=-
+PFI-432b4901c0fccf82 ORG_FOUND rec=TRUE rt=MAYBE n=30 rtype=other_unknown ind=0 gov=0 close=2 marg=0.03
+  X: NASHVILLE AQUATIC PROGRAM
+  P: NASHVILLE PUBLIC ACCESSDEFIBRILLATION PROGRAM [205967523] sc=0.76 z=0 c=1 st=1 str=0 num=conflict arm=neither fdn=neither ch=neither bo=neither sib=0 anyex=0 nex=0 anc=0.0 gp=0.0 sf=0 aff=0 lf=0 core=0 mix=0 bf=public_charity
+  T: NASHVILLE AQUATIC CLUB [620678884] rank=12 sc=0.22 z=0 c=1 st=1 str=0 num=conflict arm=neither fdn=neither anyex=0 anc=0.7 gp=1.6 sf=0
+PFI-43d1e338d9aba97a NO_ORG_UNFINDABLE rec=FALSE rt=MAYBE n=13 rtype=other_unknown ind=0 gov=0 close=1 marg=0.56
+  X: ST MATTHEWS COMMUNITY PRESCHOOL
+  P: ST CHARLES COMMUNITY PRESCHOOL [262826032] sc=0.78 z=1 c=1 st=1 str=0 num=y_missing arm=neither fdn=neither ch=neither bo=neither sib=0 anyex=0 nex=0 anc=0.0 gp=0.0 sf=0 aff=0 lf=0 core=0 mix=0 bf=public_charity
+  T: - [-] rank=- sc=- z=- c=- st=- str=- num=- arm=- fdn=- anyex=- anc=- gp=- sf=-
+PFI-445e196cd15fb312 NO_ORG_UNFINDABLE rec=FALSE rt=MAYBE n=30 rtype=other_unknown ind=0 gov=0 close=3 marg=0.00
+  X: REV MATTHEW WOOSTER WELLESLEY HILLS CONGREGATIONAL CHURCH
+  P: WELLESLEY HILLS WOMANS CLUB SCHOLARSHIP [046047961] sc=0.78 z=1 c=0 st=1 str=0 num=conflict arm=neither fdn=neither ch=neither bo=neither sib=0 anyex=0 nex=0 anc=0.0 gp=0.0 sf=0 aff=0 lf=0 core=0 mix=0 bf=public_charity
+  T: - [-] rank=- sc=- z=- c=- st=- str=- num=- arm=- fdn=- anyex=- anc=- gp=- sf=-
+PFI-44b50454f262b51f NO_ORG_NOT_EXEMPT rec=FALSE rt=MAYBE n=1 rtype=other_unknown ind=0 gov=0 close=1 marg=0.72
+  X: TRI COMMUNITY
+  P: TRI-COMMUNITY FOUNDATION [815410188] sc=0.72 z=0 c=0 st=0 str=0 num=conflict arm=y_only fdn=y_only ch=neither bo=neither sib=0 anyex=1 nex=1 anc=0.0 gp=0.0 sf=0 aff=1 lf=0 core=1 mix=0 bf=public_charity
+  T: - [-] rank=- sc=- z=- c=- st=- str=- num=- arm=- fdn=- anyex=- anc=- gp=- sf=-
+PFI-4550487351be55de NO_ORG_UNFINDABLE rec=FALSE rt=MAYBE n=6 rtype=other_unknown ind=0 gov=0 close=2 marg=0.00
+  X: QUERENCIA FOUNDATION
+  P: QUERENCIA FOUNDATION [412311211] sc=0.72 z=0 c=0 st=0 str=0 num=conflict arm=both fdn=both ch=neither bo=neither sib=0 anyex=1 nex=2 anc=0.0 gp=0.0 sf=0 aff=0 lf=0 core=1 mix=0 bf=public_charity
+  T: - [-] rank=- sc=- z=- c=- st=- str=- num=- arm=- fdn=- anyex=- anc=- gp=- sf=-
+PFI-4580f31aabd86cc7 ORG_FOUND rec=TRUE rt=MAYBE n=15 rtype=public_charity ind=0 gov=0 close=1 marg=0.33
+  X: BONE MORROW FNDTN
+  P: BONE MORROW FOUNDATION [562008265] sc=0.72 z=0 c=0 st=0 str=0 num=conflict arm=y_only fdn=both ch=neither bo=neither sib=0 anyex=1 nex=1 anc=0.0 gp=0.0 sf=0 aff=0 lf=0 core=0 mix=0 bf=public_charity
+  T: BONE MARROW AND CANCER FOUNDATION [133674198] rank=2 sc=0.388 z=1 c=1 st=1 str=1 num=equal arm=y_only fdn=both anyex=0 anc=1.4 gp=2.2 sf=1
+PFI-463577b7458c3eb8 ORG_FOUND rec=TRUE rt=MAYBE n=30 rtype=public_charity ind=0 gov=0 close=2 marg=0.00
+  X: JUNIOR LEAGUE OF MIAMI
+  P: JUNIOR LEAGUE OF MIAMI FOUNDATION [201213167] sc=0.90 z=0 c=0 st=1 str=0 num=conflict arm=y_only fdn=y_only ch=neither bo=neither sib=0 anyex=1 nex=2 anc=0.0 gp=0.0 sf=0 aff=1 lf=0 core=1 mix=1 bf=public_charity
+  T: JUNIOR LEAGUE OF MIAMI [590637869] rank=2 sc=0.9 z=0 c=0 st=1 str=0 num=conflict arm=neither fdn=neither anyex=1 anc=0 gp=0 sf=0
+PFI-4845e23b2d6cc7f1 ORG_FOUND rec=TRUE rt=MAYBE n=30 rtype=public_charity ind=0 gov=0 close=3 marg=0.01
+  X: MASSACHUSETTS COMMUNITY OUTREACH
+  P: MASSACHUSETTS COMMUNITY THEATRE [352346478] sc=0.78 z=0 c=0 st=1 str=0 num=conflict arm=neither fdn=neither ch=neither bo=neither sib=0 anyex=0 nex=0 anc=0.0 gp=0.0 sf=0 aff=0 lf=0 core=0 mix=0 bf=public_charity
+  T: MASSACHUSETTS COMMUNITY OUTREACH INITIATIVE [264350182] rank=4 sc=0.628837209302326 z=0 c=0 st=1 str=0 num=conflict arm=neither fdn=neither anyex=0 anc=0 gp=0 sf=0
+PFI-48ca1aef50ebcc78 ORG_FOUND rec=TRUE rt=MAYBE n=30 rtype=public_charity ind=0 gov=0 close=1 marg=0.40
+  X: BROAD CENTER FOR THE MANAGEMENT OF SCHOOL SYSTEMS
+  P: BROAD CENTER FOR URBAN SUPERINTENDENTS [383614670] sc=0.78 z=1 c=1 st=1 str=0 num=y_missing arm=neither fdn=neither ch=neither bo=neither sib=0 anyex=0 nex=0 anc=0.0 gp=0.0 sf=0 aff=0 lf=0 core=0 mix=0 bf=public_charity
+  T: THE BROAD CENTER [202692176] rank=3 sc=0.22 z=0 c=1 st=1 str=0 num=conflict arm=neither fdn=neither anyex=0 anc=0 gp=0 sf=0
+PFI-4905c73cede01f3a ORG_FOUND rec=TRUE rt=MAYBE n=30 rtype=other_unknown ind=0 gov=0 close=6 marg=0.00
+  X: MESIVTA YESHIVA CHAIM
+  P: RABBINICAL ACADEMY MESIVTA RABBI CHAIM BERLIN [112145827] sc=0.78 z=1 c=1 st=1 str=0 num=conflict arm=neither fdn=neither ch=neither bo=neither sib=0 anyex=0 nex=0 anc=0.0 gp=0.0 sf=0 aff=0 lf=0 core=0 mix=0 bf=public_charity
+  T: MESIVTA YESHIVA RABBI CHAIM BERLIN [112225154] rank=1 sc=0.779999 z=1 c=1 st=1 str=0 num=conflict arm=neither fdn=neither anyex=0 anc=1.1 gp=2.2 sf=0
+PFI-4aedc5333f6df9c4 ORG_FOUND rec=TRUE rt=MAYBE n=30 rtype=public_charity ind=0 gov=0 close=4 marg=0.02
+  X: University of Chicago Urban Education Institute
+  P: HABITAT FOR HUMANITY INC UNIVERSITY OF CHICAGO CAMPUS CHAPTER [363775504] sc=0.90 z=1 c=1 st=1 str=0 num=y_missing arm=neither fdn=neither ch=y_only bo=neither sib=0 anyex=0 nex=0 anc=1.4 gp=2.2 sf=0 aff=0 lf=1 core=0 mix=0 bf=public_charity
+  T: UNIVERSITY OF CHICAGO URBAN LABS [362177139] rank=5 sc=0.758006756756757 z=0 c=1 st=1 str=0 num=conflict arm=neither fdn=neither anyex=0 anc=0 gp=4.1 sf=1
+PFI-4c242cd6e38976ea ORG_FOUND rec=TRUE rt=MAYBE n=30 rtype=public_charity ind=0 gov=0 close=1 marg=0.38
+  X: DAYBREAK -DAYTON OH
+  P: DAYTON HOUSE OF HOSPITALITY [311092287] sc=0.76 z=1 c=1 st=1 str=0 num=y_missing arm=neither fdn=neither ch=neither bo=neither sib=0 anyex=0 nex=0 anc=0.0 gp=0.0 sf=0 aff=0 lf=0 core=0 mix=0 bf=public_charity
+  T: DAYBREAK [310864474] rank=2 sc=0.38 z=1 c=1 st=1 str=1 num=equal arm=neither fdn=neither anyex=0 anc=0.7 gp=3.6 sf=0
+PFI-4c93755e414befc4 NO_ORG_NOT_EXEMPT rec=FALSE rt=MAYBE n=30 rtype=other_unknown ind=0 gov=0 close=11 marg=0.00
+  X: Parkers Prairie Independent School District #547
+  P: PARKERS PRAIRIE FIREMENS AUXILIARY [363501180] sc=0.78 z=1 c=0 st=1 str=0 num=conflict arm=y_only fdn=neither ch=x_only bo=neither sib=1 anyex=0 nex=0 anc=0.0 gp=0.0 sf=0 aff=0 lf=0 core=0 mix=0 bf=not_c3
+  T: - [-] rank=- sc=- z=- c=- st=- str=- num=- arm=- fdn=- anyex=- anc=- gp=- sf=-
+PFI-4c93f618a15ef1a6 ORG_FOUND rec=TRUE rt=MAYBE n=30 rtype=public_charity ind=0 gov=0 close=15 marg=0.00
+  X: SAN RAMON VALLEY EDUCATION FOUNDATION- QUAIL RUN LEARNING FUND
+  P: SAN RAMON VALLEY EDUCATION FOUNDATION [020740700] sc=0.78 z=1 c=1 st=1 str=0 num=conflict arm=both fdn=both ch=neither bo=neither sib=0 anyex=0 nex=0 anc=0.0 gp=0.0 sf=0 aff=0 lf=1 core=0 mix=0 bf=public_charity
+  T: SAN RAMON VALLEY EDUCATION FOUNDATION [134339530] rank=2 sc=0.779999 z=1 c=1 st=1 str=1 num=equal arm=both fdn=both anyex=0 anc=0.7 gp=0.7 sf=0
+PFI-4e955a1450ade988 ORG_FOUND rec=TRUE rt=MAYBE n=30 rtype=nonprofit_other ind=0 gov=0 close=3 marg=0.00
+  X: CHILDRENS HOME
+  P: CHILDRENS HOME FOUNDATION [200038024] sc=0.68 z=0 c=0 st=1 str=0 num=conflict arm=y_only fdn=y_only ch=neither bo=neither sib=0 anyex=1 nex=3 anc=0.0 gp=0.0 sf=0 aff=1 lf=0 core=1 mix=1 bf=public_charity
+  T: CHILDRENS HOME SOCIETY INC [590192430] rank=2 sc=0.68 z=0 c=0 st=1 str=0 num=conflict arm=neither fdn=neither anyex=1 anc=0.7 gp=3.1 sf=0
+PFI-4f3c71f9cb79c864 NO_ORG_NOT_EXEMPT rec=FALSE rt=MAYBE n=30 rtype=other_unknown ind=0 gov=1 close=2 marg=0.00
+  X: JULESBURG SCHOOL DISTRICT RE-1
+  P: FUTURE HOMEMAKERS OF AMERICA INC JULESBURG HIGH SCHOOL [237555544] sc=0.78 z=1 c=1 st=1 str=0 num=y_missing arm=neither fdn=neither ch=x_only bo=neither sib=0 anyex=0 nex=0 anc=0.0 gp=0.0 sf=0 aff=0 lf=0 core=0 mix=0 bf=missing
+  T: - [-] rank=- sc=- z=- c=- st=- str=- num=- arm=- fdn=- anyex=- anc=- gp=- sf=-
+PFI-4f63b980dd560af6 ORG_FOUND rec=FALSE rt=NO n=NA rtype=NA ind=NA gov=NA close=- marg=NA
+  X: NA
+  P: - [-] sc=NA z=- c=- st=- str=- num=- arm=- fdn=- ch=- bo=- sib=- anyex=- nex=- anc=NA gp=NA sf=- aff=- lf=- core=- mix=- bf=-
+  T: - [-] rank=- sc=- z=- c=- st=- str=- num=- arm=- fdn=- anyex=- anc=- gp=- sf=-
+PFI-53120cab35677c1a ORG_FOUND rec=TRUE rt=MAYBE n=28 rtype=public_charity ind=0 gov=0 close=10 marg=0.00
+  X: UNIVERSITY OF MISSISSIPPI
+  P: UNIVERSITY OF MISSISSIPPI [640884671] sc=0.96 z=1 c=0 st=1 str=0 num=conflict arm=neither fdn=neither ch=neither bo=neither sib=0 anyex=1 nex=3 anc=0.0 gp=0.0 sf=0 aff=0 lf=0 core=1 mix=1 bf=public_charity
+  T: UNIVERSITY OF MISSISSIPPI [646001159] rank=9 sc=0.96 z=1 c=1 st=1 str=0 num=y_missing arm=neither fdn=neither anyex=1 anc=0 gp=0 sf=0
+PFI-549efb7bc792190b NO_ORG_UNFINDABLE rec=FALSE rt=YES n=30 rtype=public_charity ind=0 gov=0 close=1 marg=0.10
+  X: Yeshiva Imrei Emes
+  P: YESHIVA BEIS MEIR [112939953] sc=0.88 z=1 c=1 st=1 str=0 num=conflict arm=neither fdn=neither ch=neither bo=neither sib=0 anyex=0 nex=0 anc=0.0 gp=1.1 sf=0 aff=0 lf=0 core=0 mix=0 bf=public_charity
+  T: - [-] rank=- sc=- z=- c=- st=- str=- num=- arm=- fdn=- anyex=- anc=- gp=- sf=-
+PFI-563ef36c15f41358 NO_ORG_UNFINDABLE rec=FALSE rt=MAYBE n=46 rtype=other_unknown ind=0 gov=0 close=1 marg=0.10
+  X: ST MICHAELS LUTHERAN CHURCH
+  P: ST MICHAELS EVANGELICAL LUTHERAN CHURCH [231401526] sc=0.78 z=1 c=1 st=1 str=0 num=conflict arm=neither fdn=neither ch=neither bo=neither sib=0 anyex=0 nex=11 anc=0.0 gp=0.0 sf=0 aff=0 lf=0 core=0 mix=0 bf=public_charity
+  T: - [-] rank=- sc=- z=- c=- st=- str=- num=- arm=- fdn=- anyex=- anc=- gp=- sf=-
+PFI-5663a751c1456e8f NO_ORG_NOT_EXEMPT rec=FALSE rt=MAYBE n=30 rtype=individual ind=1 gov=0 close=1 marg=0.42
+  X: SUNY BROOME COMMUNITY COLLEGE
+  P: ASSOCIATED CATHOLIC CHARITIES FOR COMMUNITY DEVELOPMENT AT BROOME [237013819] sc=0.78 z=1 c=1 st=1 str=0 num=conflict arm=neither fdn=neither ch=neither bo=neither sib=0 anyex=0 nex=0 anc=0.0 gp=0.0 sf=0 aff=0 lf=0 core=0 mix=0 bf=public_charity
+  T: - [-] rank=- sc=- z=- c=- st=- str=- num=- arm=- fdn=- anyex=- anc=- gp=- sf=-
+PFI-5aa1ec0bf550fe68 ORG_FOUND rec=TRUE rt=MAYBE n=30 rtype=public_charity ind=0 gov=0 close=3 marg=0.02
+  X: UNIVERSITY OF DELAWARE MEN'S BASKETBALL
+  P: UNIVERSITY OF DELAWARE [911955015] sc=0.91 z=1 c=1 st=1 str=0 num=y_missing arm=neither fdn=neither ch=neither bo=neither sib=0 anyex=0 nex=0 anc=0.7 gp=1.4 sf=0 aff=0 lf=0 core=0 mix=1 bf=public_charity
+  T: UNIVERSITY OF DELAWARE [516000297] rank=4 sc=0.735789473684211 z=0 c=1 st=1 str=0 num=conflict arm=neither fdn=neither anyex=0 anc=0 gp=0.7 sf=0
+PFI-5ba45cca3437665c ORG_FOUND rec=FALSE rt=NO n=30 rtype=public_charity ind=0 gov=0 close=2 marg=0.00
+  X: THOMAS JEFFERSON MIDDLE SCHOOL PT
+  P: THOMAS JEFFERSON ACADEMY [560954683] sc=0.36 z=1 c=0 st=1 str=0 num=y_missing arm=neither fdn=neither ch=neither bo=neither sib=0 anyex=0 nex=0 anc=0.0 gp=0.0 sf=0 aff=0 lf=0 core=0 mix=0 bf=missing
+  T: - [-] rank=- sc=- z=- c=- st=- str=- num=- arm=- fdn=- anyex=- anc=- gp=- sf=-
+PFI-5bb9eebeffe7d63a ORG_FOUND rec=TRUE rt=MAYBE n=30 rtype=public_charity ind=0 gov=0 close=3 marg=0.00
+  X: VANDERBILT UNIVERSITY - VANDERBILT CHILDREN'S HOSPITAL
+  P: MEHARRY MEDICAL COLLEGE VANDERBILT UNIVERSITY SUPPORT FOUNDATION [311703876] sc=0.78 z=1 c=1 st=1 str=0 num=conflict arm=y_only fdn=y_only ch=neither bo=neither sib=0 anyex=0 nex=0 anc=0.0 gp=0.0 sf=0 aff=0 lf=0 core=0 mix=0 bf=public_charity
+  T: VANDERBILT UNIVERSITY MEDICAL CENTER [352528741] rank=14 sc=0.22 z=0 c=1 st=1 str=0 num=conflict arm=neither fdn=neither anyex=0 anc=0 gp=3.6 sf=0
+PFI-5d0138f3afb017d7 ORG_FOUND rec=TRUE rt=MAYBE n=47 rtype=public_charity ind=0 gov=0 close=3 marg=0.01
+  X: SOUTHWEST FLORIDA RED CROSS
+  P: SOUTHWEST FLORIDA FOSSIL SOCIETY [611724686] sc=0.75 z=0 c=0 st=1 str=0 num=conflict arm=neither fdn=neither ch=neither bo=neither sib=0 anyex=0 nex=0 anc=0.0 gp=0.0 sf=0 aff=0 lf=0 core=0 mix=0 bf=public_charity
+  T: - [-] rank=- sc=- z=- c=- st=- str=- num=- arm=- fdn=- anyex=- anc=- gp=- sf=-
+PFI-5d1191bfc3d26082 ORG_FOUND rec=TRUE rt=MAYBE n=86 rtype=other_unknown ind=0 gov=0 close=85 marg=0.02
+  X: CITY OF HOPE - ORANGE COUNTY
+  P: CITY OF HOPE BECKMAN RESEARCH INSTITUTE [941156365] sc=0.74 z=0 c=1 st=1 str=1 num=equal arm=neither fdn=neither ch=neither bo=neither sib=0 anyex=0 nex=0 anc=0.0 gp=2.8 sf=0 aff=0 lf=0 core=0 mix=0 bf=public_charity
+  T: CITY OF HOPE [953435919] rank=46 sc=0.72 z=1 c=1 st=1 str=0 num=equal arm=neither fdn=neither anyex=0 anc=0 gp=0 sf=0
+PFI-5f163b894da7b6fa NO_ORG_UNFINDABLE rec=FALSE rt=MAYBE n=1780 rtype=public_charity ind=0 gov=0 close=11 marg=0.02
+  X: PTA OHIO CONGRESS
+  P: PTA OHIO CONGRESS [237254693] sc=0.98 z=1 c=1 st=1 str=1 num=equal arm=neither fdn=neither ch=neither bo=both sib=0 anyex=1 nex=1324 anc=0.0 gp=0.0 sf=0 aff=0 lf=0 core=1 mix=0 bf=public_charity
+  T: - [-] rank=- sc=- z=- c=- st=- str=- num=- arm=- fdn=- anyex=- anc=- gp=- sf=-
+PFI-5fd5b7bb5f851877 ORG_FOUND rec=TRUE rt=MAYBE n=29 rtype=public_charity ind=0 gov=0 close=2 marg=0.00
+  X: NEBRASKA METHODIST HOSPITAL FOUNDATION
+  P: NEBRASKA METHODIST HOSPITAL [470376604] sc=0.90 z=0 c=1 st=1 str=0 num=conflict arm=x_only fdn=x_only ch=neither bo=neither sib=0 anyex=1 nex=2 anc=0.0 gp=0.0 sf=0 aff=0 lf=0 core=1 mix=1 bf=public_charity
+  T: NEBRASKA METHODIST HOSPITAL FOUNDATION [470595345] rank=2 sc=0.9 z=0 c=1 st=1 str=0 num=conflict arm=both fdn=both anyex=1 anc=0 gp=0 sf=0
+PFI-60a0a29a03690824 NO_ORG_NOT_EXEMPT rec=FALSE rt=MAYBE n=30 rtype=other_unknown ind=0 gov=0 close=2 marg=0.00
+  X: VCA OF NORTHERN COLORADO
+  P: DB BASEBALL OF NORTHERN COLORADO [813585052] sc=0.72 z=1 c=1 st=1 str=0 num=conflict arm=neither fdn=neither ch=neither bo=neither sib=0 anyex=0 nex=0 anc=0.0 gp=0.0 sf=0 aff=0 lf=0 core=0 mix=0 bf=missing
+  T: - [-] rank=- sc=- z=- c=- st=- str=- num=- arm=- fdn=- anyex=- anc=- gp=- sf=-
+PFI-621201554dc0accf NO_ORG_UNFINDABLE rec=FALSE rt=MAYBE n=17 rtype=nonprofit_other ind=0 gov=0 close=1 marg=0.06
+  X: CONGREGATION ADATH ISRAEL
+  P: CHOFETZ CHAIM ADATH BNEI ISRAEL CONGREGATION [521277620] sc=0.78 z=1 c=1 st=1 str=0 num=conflict arm=neither fdn=neither ch=neither bo=neither sib=0 anyex=0 nex=2 anc=0.0 gp=0.0 sf=0 aff=0 lf=0 core=0 mix=0 bf=public_charity
+  T: - [-] rank=- sc=- z=- c=- st=- str=- num=- arm=- fdn=- anyex=- anc=- gp=- sf=-
+PFI-66e0bea047f2c6a2 NO_ORG_NOT_EXEMPT rec=FALSE rt=MAYBE n=85 rtype=public_charity ind=0 gov=0 close=1 marg=0.09
+  X: LA CROSSE SCHOOL DISTRICT
+  P: LA CROSSE COUNTY HISTORICAL SOCIETY [391228755] sc=0.87 z=1 c=1 st=1 str=0 num=conflict arm=neither fdn=neither ch=x_only bo=neither sib=0 anyex=0 nex=0 anc=0.0 gp=0.0 sf=0 aff=0 lf=0 core=0 mix=0 bf=public_charity
+  T: - [-] rank=- sc=- z=- c=- st=- str=- num=- arm=- fdn=- anyex=- anc=- gp=- sf=-
+PFI-68a2f659a3c76ddc ORG_FOUND rec=TRUE rt=MAYBE n=30 rtype=public_charity ind=0 gov=0 close=3 marg=0.02
+  X: WINCHESTER HEALTHCARE MANAGEMENT) WINCHESTER HOSPITAL
+  P: WINCHESTER HEALTHCARE MANAGEMENT [222701819] sc=0.92 z=1 c=1 st=1 str=1 num=equal arm=neither fdn=neither ch=neither bo=neither sib=0 anyex=0 nex=0 anc=0.0 gp=0.0 sf=0 aff=0 lf=0 core=0 mix=0 bf=public_charity
+  T: WINCHESTER HOSPITAL [042104434] rank=4 sc=0.779999 z=1 c=1 st=1 str=1 num=equal arm=neither fdn=neither anyex=0 anc=0 gp=0 sf=0
+PFI-6a75ef0776f19d31 ORG_FOUND rec=TRUE rt=MAYBE n=30 rtype=other_unknown ind=0 gov=0 close=2 marg=0.00
+  X: Hatzolah of Central Jersey
+  P: MESIVTA OF CENTRAL JERSEY [834181392] sc=0.78 z=1 c=1 st=1 str=0 num=conflict arm=neither fdn=neither ch=neither bo=neither sib=0 anyex=0 nex=0 anc=0.0 gp=0.0 sf=0 aff=0 lf=0 core=0 mix=0 bf=public_charity
+  T: HATZOLAH EMERGENCY MEDICAL SERVICES INC [223219824] rank=11 sc=0.36 z=1 c=1 st=1 str=1 num=equal arm=neither fdn=neither anyex=0 anc=0 gp=0 sf=0
+PFI-6ae474b0b92720df ORG_FOUND rec=TRUE rt=MAYBE n=30 rtype=public_charity ind=0 gov=0 close=3 marg=0.00
+  X: DUKE UNIVERSITY - NICHOLAS SCHOOL OF THE ENVIRONMENT
+  P: CONGREGATION AT DUKE UNIVERSITY CHAPEL [561472890] sc=0.78 z=1 c=1 st=1 str=0 num=conflict arm=neither fdn=neither ch=neither bo=neither sib=0 anyex=0 nex=0 anc=0.0 gp=0.0 sf=0 aff=0 lf=0 core=0 mix=0 bf=public_charity
+  T: DUKE UNIVERSITY [560532129] rank=21 sc=0.22 z=0 c=1 st=1 str=0 num=conflict arm=neither fdn=neither anyex=0 anc=0 gp=3.2 sf=0
+PFI-6be6e019ad4e2917 NO_ORG_INDIVIDUAL rec=FALSE rt=MAYBE n=30 rtype=individual ind=1 gov=0 close=7 marg=0.00
+  X: ALEX NGENDAKURIYO CO WEBER STATE UN
+  P: SOCIETY OF ELECTRONICS ENGINEERING TECHNOLOGY OF WEBER STATE COLLEGE [237110549] sc=0.78 z=1 c=1 st=1 str=0 num=y_missing arm=neither fdn=neither ch=neither bo=neither sib=0 anyex=0 nex=0 anc=0.0 gp=0.0 sf=0 aff=0 lf=1 core=0 mix=0 bf=public_charity
+  T: - [-] rank=- sc=- z=- c=- st=- str=- num=- arm=- fdn=- anyex=- anc=- gp=- sf=-
+PFI-6dbc2a0a4a3cf274 ORG_FOUND rec=TRUE rt=MAYBE n=30 rtype=public_charity ind=0 gov=0 close=1 marg=0.14
+  X: AMERICAN NATIONAL RED CROSS
+  P: AMERICAN NATIONAL STANDARDS INSTITUTE [131635253] sc=0.74 z=0 c=1 st=1 str=0 num=conflict arm=neither fdn=neither ch=neither bo=neither sib=0 anyex=0 nex=5 anc=0.0 gp=0.0 sf=0 aff=0 lf=0 core=0 mix=0 bf=public_charity
+  T: - [-] rank=- sc=- z=- c=- st=- str=- num=- arm=- fdn=- anyex=- anc=- gp=- sf=-
+PFI-707ffefc96e81084 ORG_FOUND rec=FALSE rt=MAYBE n=7 rtype=public_charity ind=0 gov=0 close=1 marg=0.50
+  X: METRO MEALS ON WHEELS
+  P: METRO MEALS ON WHEELS [311501057] sc=0.72 z=0 c=0 st=0 str=0 num=conflict arm=neither fdn=neither ch=neither bo=neither sib=0 anyex=1 nex=1 anc=0.0 gp=2.7 sf=0 aff=0 lf=0 core=1 mix=0 bf=public_charity
+  T: - [-] rank=- sc=- z=- c=- st=- str=- num=- arm=- fdn=- anyex=- anc=- gp=- sf=-
+PFI-7310809c137cafb8 NO_ORG_NOT_EXEMPT rec=FALSE rt=MAYBE n=30 rtype=nonprofit_other ind=0 gov=0 close=3 marg=0.01
+  X: MOUNT VERNON CITY LIBRARY
+  P: MOUNT VERNON WRESTLING ASSOCIATION [271385275] sc=0.89 z=1 c=1 st=1 str=0 num=conflict arm=neither fdn=neither ch=neither bo=neither sib=0 anyex=0 nex=0 anc=0.0 gp=0.0 sf=0 aff=0 lf=0 core=0 mix=0 bf=public_charity
+  T: - [-] rank=- sc=- z=- c=- st=- str=- num=- arm=- fdn=- anyex=- anc=- gp=- sf=-
+PFI-756f2d7e554e35d2 ORG_FOUND rec=FALSE rt=MAYBE n=45 rtype=public_charity ind=0 gov=0 close=1 marg=0.08
+  X: COMMUNITY DEVELOPMENT
+  P: COMMUNITY DEVELOPMENT [204282725] sc=0.68 z=0 c=0 st=1 str=0 num=conflict arm=neither fdn=neither ch=neither bo=neither sib=0 anyex=1 nex=37 anc=0.0 gp=0.0 sf=0 aff=0 lf=0 core=1 mix=1 bf=public_charity
+  T: - [-] rank=- sc=- z=- c=- st=- str=- num=- arm=- fdn=- anyex=- anc=- gp=- sf=-
+PFI-75947464aebcc7fc NO_ORG_UNFINDABLE rec=FALSE rt=MAYBE n=30 rtype=public_charity ind=0 gov=0 close=1 marg=0.09
+  X: SOLOMON SCHECTER DAY SCHOOL
+  P: SOLOMON SCHECTER DAY SCHOOL [412063123] sc=0.72 z=0 c=0 st=0 str=0 num=conflict arm=neither fdn=neither ch=neither bo=neither sib=0 anyex=1 nex=1 anc=0.0 gp=0.7 sf=0 aff=0 lf=0 core=1 mix=0 bf=public_charity
+  T: - [-] rank=- sc=- z=- c=- st=- str=- num=- arm=- fdn=- anyex=- anc=- gp=- sf=-
+PFI-76105ece93364c79 NO_ORG_NOT_EXEMPT rec=FALSE rt=MAYBE n=30 rtype=other_unknown ind=0 gov=1 close=17 marg=0.00
+  X: BELLE PLAINE PUBLIC SCHOOLS
+  P: BELLE PLAINE ELEMENTARY PTO [205774076] sc=0.78 z=1 c=1 st=1 str=0 num=conflict arm=neither fdn=neither ch=neither bo=y_only sib=1 anyex=0 nex=0 anc=0.0 gp=0.0 sf=0 aff=0 lf=0 core=0 mix=0 bf=public_charity
+  T: - [-] rank=- sc=- z=- c=- st=- str=- num=- arm=- fdn=- anyex=- anc=- gp=- sf=-
+PFI-767e1853393f2590 NO_ORG_NOT_EXEMPT rec=FALSE rt=MAYBE n=30 rtype=other_unknown ind=0 gov=0 close=15 marg=0.00
+  X: JENSEN BEACH ELEMENTARY SCHOOL
+  P: JENSEN BEACH SOCCER CLUB [202817017] sc=0.78 z=1 c=1 st=1 str=0 num=conflict arm=neither fdn=neither ch=neither bo=neither sib=0 anyex=0 nex=0 anc=0.0 gp=0.0 sf=0 aff=0 lf=0 core=0 mix=0 bf=public_charity
+  T: - [-] rank=- sc=- z=- c=- st=- str=- num=- arm=- fdn=- anyex=- anc=- gp=- sf=-
+PFI-779362638e1786a7 ORG_FOUND rec=TRUE rt=MAYBE n=18 rtype=public_charity ind=0 gov=0 close=1 marg=0.40
+  X: Ability Food Charity
+  P: AMPPIAH DAVIS FAMILY FOUNDATION ABILITY CHARITIES [414874706] sc=0.76 z=0 c=0 st=1 str=0 num=conflict arm=neither fdn=y_only ch=neither bo=neither sib=0 anyex=0 nex=0 anc=0.0 gp=0.0 sf=0 aff=0 lf=0 core=0 mix=0 bf=public_charity
+  T: ABILITY FOUNDATION [870504354] rank=2 sc=0.36 z=1 c=0 st=1 str=0 num=equal arm=y_only fdn=y_only anyex=0 anc=0 gp=1.4 sf=0
+PFI-792c91f2144f37de ORG_FOUND rec=TRUE rt=MAYBE n=5 rtype=public_charity ind=0 gov=0 close=1 marg=0.64
+  X: RENSSELAER INSTITUTE
+  P: RENSSELAER [351329527] sc=0.72 z=0 c=0 st=0 str=0 num=x_missing arm=neither fdn=neither ch=neither bo=neither sib=0 anyex=1 nex=1 anc=0.0 gp=0.0 sf=0 aff=0 lf=0 core=0 mix=0 bf=public_charity
+  T: THE CAMPAIGN FOR RENSSELAER POLYTECHNIC INSTITUTE [141340095] rank=2 sc=0.08 z=0 c=0 st=1 str=0 num=x_missing arm=neither fdn=neither anyex=0 anc=0 gp=0.7 sf=0
+PFI-7b4c069afa4f88fd ORG_FOUND rec=TRUE rt=MAYBE n=30 rtype=other_unknown ind=0 gov=0 close=6 marg=0.02
+  X: MT AIRY PCA
+  P: IWLA MT AIRY CHAPTER [522106675] sc=0.92 z=1 c=1 st=1 str=0 num=conflict arm=neither fdn=neither ch=y_only bo=neither sib=0 anyex=0 nex=0 anc=0.0 gp=0.0 sf=0 aff=0 lf=0 core=0 mix=0 bf=public_charity
+  T: MT AIRY PRESBYTERIAN CHURCH [521941612] rank=22 sc=0.779999 z=1 c=0 st=1 str=1 num=equal arm=neither fdn=neither anyex=0 anc=0 gp=0 sf=0
+PFI-7e6390ab6c634339 NO_ORG_UNFINDABLE rec=FALSE rt=MAYBE n=30 rtype=public_charity ind=0 gov=0 close=8 marg=0.00
+  X: AMERICAN JEWISH CENTER
+  P: AMERICAN JEWISH THEATRE [132905420] sc=0.76 z=0 c=1 st=1 str=0 num=conflict arm=neither fdn=neither ch=neither bo=neither sib=0 anyex=0 nex=0 anc=0.0 gp=0.0 sf=0 aff=0 lf=0 core=0 mix=0 bf=public_charity
+  T: - [-] rank=- sc=- z=- c=- st=- str=- num=- arm=- fdn=- anyex=- anc=- gp=- sf=-
+PFI-804d6634d7abcfee NO_ORG_UNFINDABLE rec=FALSE rt=MAYBE n=7586 rtype=public_charity ind=0 gov=0 close=10 marg=0.02
+  X: PTA CALIFORNIA CONGRESS OF PARENTS TEACHERS & STUDENTS INC
+  P: PTA CALIFORNIA CONGRESS OF PARENTS TEACHERS & STUDENTS [956204419] sc=0.98 z=1 c=1 st=1 str=1 num=equal arm=neither fdn=neither ch=neither bo=both sib=0 anyex=1 nex=7385 anc=0.0 gp=0.0 sf=0 aff=0 lf=0 core=1 mix=0 bf=public_charity
+  T: - [-] rank=- sc=- z=- c=- st=- str=- num=- arm=- fdn=- anyex=- anc=- gp=- sf=-
+PFI-80b18f37770c3743 NO_ORG_UNFINDABLE rec=FALSE rt=MAYBE n=30 rtype=public_charity ind=0 gov=0 close=1 marg=0.13
+  X: NORTH SHORE YOUTH SOCCER ASSOCIATION
+  P: NORTH SHORE YOUTH SOCCER [431985989] sc=0.72 z=0 c=0 st=0 str=0 num=conflict arm=neither fdn=neither ch=neither bo=neither sib=0 anyex=1 nex=1 anc=0.0 gp=0.0 sf=0 aff=0 lf=0 core=0 mix=0 bf=public_charity
+  T: - [-] rank=- sc=- z=- c=- st=- str=- num=- arm=- fdn=- anyex=- anc=- gp=- sf=-
+PFI-80d52e230b0a7adb NO_ORG_INDIVIDUAL rec=FALSE rt=MAYBE n=30 rtype=other_unknown ind=0 gov=0 close=3 marg=0.00
+  X: NICOLE GREENBERG SEQUOIA HIGH SCHOOL
+  P: SEQUOIA BAND & ORCHESTRA BOOSTERS CLUB SEQUOIA UNION HIGH SC [237249352] sc=0.78 z=1 c=1 st=1 str=0 num=y_missing arm=neither fdn=neither ch=neither bo=y_only sib=1 anyex=0 nex=0 anc=0.0 gp=0.0 sf=0 aff=0 lf=0 core=0 mix=0 bf=public_charity
+  T: - [-] rank=- sc=- z=- c=- st=- str=- num=- arm=- fdn=- anyex=- anc=- gp=- sf=-
+PFI-811c876830276e81 ORG_FOUND rec=FALSE rt=MAYBE n=9 rtype=public_charity ind=0 gov=0 close=2 marg=0.01
+  X: World Research Institute
+  P: WORLD RESEARCH ASSOCIATES [521406791] sc=0.73 z=0 c=1 st=1 str=0 num=y_missing arm=y_only fdn=neither ch=neither bo=neither sib=0 anyex=0 nex=1 anc=0.0 gp=0.0 sf=0 aff=0 lf=0 core=0 mix=0 bf=missing
+  T: - [-] rank=- sc=- z=- c=- st=- str=- num=- arm=- fdn=- anyex=- anc=- gp=- sf=-
+PFI-8165bbdae8e72eb7 NO_ORG_INDIVIDUAL rec=FALSE rt=MAYBE n=30 rtype=individual ind=1 gov=0 close=7 marg=0.00
+  X: ALEX VANDI CO WEBER STATE UNIVERSIT
+  P: SOCIETY OF ELECTRONICS ENGINEERING TECHNOLOGY OF WEBER STATE COLLEGE [237110549] sc=0.78 z=1 c=1 st=1 str=0 num=y_missing arm=neither fdn=neither ch=neither bo=neither sib=0 anyex=0 nex=0 anc=0.0 gp=0.0 sf=0 aff=0 lf=1 core=0 mix=0 bf=public_charity
+  T: - [-] rank=- sc=- z=- c=- st=- str=- num=- arm=- fdn=- anyex=- anc=- gp=- sf=-
+PFI-81a4aeb91918463e NO_ORG_NOT_EXEMPT rec=FALSE rt=MAYBE n=30 rtype=other_unknown ind=0 gov=1 close=1 marg=0.13
+  X: STONE COUNTY EMERGENCY
+  P: STONE COUNTY LIBRARY FOUNDATION [300408463] sc=0.76 z=1 c=1 st=1 str=0 num=conflict arm=y_only fdn=y_only ch=neither bo=neither sib=0 anyex=0 nex=0 anc=0.0 gp=0.0 sf=0 aff=0 lf=0 core=0 mix=0 bf=public_charity
+  T: - [-] rank=- sc=- z=- c=- st=- str=- num=- arm=- fdn=- anyex=- anc=- gp=- sf=-
+PFI-834232c07ead1247 ORG_FOUND rec=TRUE rt=MAYBE n=5 rtype=public_charity ind=0 gov=0 close=3 marg=0.00
+  X: BIRDSONG
+  P: BIRDSONG [260665155] sc=0.72 z=0 c=0 st=0 str=0 num=conflict arm=neither fdn=neither ch=neither bo=neither sib=0 anyex=1 nex=3 anc=0.0 gp=0.0 sf=0 aff=0 lf=0 core=1 mix=0 bf=public_charity
+  T: BIRDSONG NATURE CENTER [581677047] rank=4 sc=0.38 z=1 c=1 st=1 str=1 num=equal arm=neither fdn=neither anyex=0 anc=0.7 gp=2.1 sf=0
+PFI-837bc26574b6040b ORG_FOUND rec=TRUE rt=MAYBE n=30 rtype=other_unknown ind=0 gov=0 close=1 marg=0.37
+  X: EMORY GSP
+  P: EMORY [900790361] sc=0.73 z=0 c=1 st=1 str=0 num=conflict arm=neither fdn=neither ch=neither bo=neither sib=0 anyex=0 nex=0 anc=0.0 gp=0.0 sf=0 aff=0 lf=0 core=0 mix=0 bf=public_charity
+  T: EMORY UNIVERSITY [580566256] rank=5 sc=0.36 z=1 c=1 st=1 str=0 num=conflict arm=neither fdn=neither anyex=0 anc=0 gp=0.7 sf=0
+PFI-853186b14b059039 NO_ORG_NOT_EXEMPT rec=FALSE rt=MAYBE n=30 rtype=public_charity ind=0 gov=0 close=2 marg=0.01
+  X: MARIN HEALTH RACOONS
+  P: MARIN HEALTH FUND [942860344] sc=0.74 z=0 c=0 st=1 str=0 num=conflict arm=y_only fdn=y_only ch=neither bo=neither sib=0 anyex=0 nex=0 anc=0.0 gp=0.0 sf=0 aff=0 lf=0 core=0 mix=0 bf=public_charity
+  T: - [-] rank=- sc=- z=- c=- st=- str=- num=- arm=- fdn=- anyex=- anc=- gp=- sf=-
+PFI-85f647c6596e0b47 ORG_FOUND rec=TRUE rt=MAYBE n=22 rtype=public_charity ind=0 gov=0 close=1 marg=0.17
+  X: US FRIENDS OF SHALVA
+  P: AMERICAN FRIENDS OF SHALVA ISRAEL [133590026] sc=0.78 z=1 c=1 st=1 str=1 num=equal arm=neither fdn=neither ch=neither bo=neither sib=0 anyex=0 nex=0 anc=0.7 gp=0.7 sf=0 aff=0 lf=0 core=0 mix=0 bf=public_charity
+  T: AMERICAN FRIENDS OF SHALVA ISRAEL [562676533] rank=7 sc=0.22 z=0 c=1 st=1 str=0 num=conflict arm=neither fdn=neither anyex=0 anc=0 gp=0 sf=0
+PFI-8658f749bed154e2 ORG_FOUND rec=TRUE rt=MAYBE n=20 rtype=public_charity ind=0 gov=0 close=3 marg=0.00
+  X: DENTAL LIFELINE NETWORK
+  P: DENTAL LIFELINE NETWORK NORTH CAROLINA [271755412] sc=0.97 z=1 c=1 st=1 str=1 num=equal arm=neither fdn=neither ch=neither bo=neither sib=0 anyex=0 nex=0 anc=0.0 gp=0.0 sf=0 aff=0 lf=0 core=0 mix=0 bf=public_charity
+  T: NATIONAL FOUNDATION OF DENTISTRY FOR THE HANDICAPPED [846129064] rank=2 sc=0.98 z=1 c=1 st=1 str=1 num=equal arm=neither fdn=y_only anyex=0 anc=0 gp=0 sf=0
+PFI-8672fd1b929b7da4 ORG_FOUND rec=TRUE rt=MAYBE n=62 rtype=other_unknown ind=0 gov=0 close=2 marg=0.00
+  X: ECHO
+  P: EMERGENCY CHILDRENS HELP ORGANIZATION [113828185] sc=0.68 z=0 c=0 st=1 str=0 num=conflict arm=neither fdn=neither ch=neither bo=neither sib=0 anyex=0 nex=27 anc=0.0 gp=1.8 sf=0 aff=0 lf=0 core=0 mix=0 bf=public_charity
+  T: - [-] rank=- sc=- z=- c=- st=- str=- num=- arm=- fdn=- anyex=- anc=- gp=- sf=-
+PFI-87f2ec28435a5b6d ORG_FOUND rec=FALSE rt=MAYBE n=30 rtype=other_unknown ind=0 gov=0 close=2 marg=0.05
+  X: BOYS & GIRLS CLUB OF AMERICA
+  P: BOYS AND GIRLS CLUB OF AMERICA [352129067] sc=0.72 z=0 c=0 st=0 str=0 num=conflict arm=neither fdn=neither ch=neither bo=neither sib=0 anyex=1 nex=1 anc=0.0 gp=0.0 sf=0 aff=0 lf=0 core=0 mix=0 bf=not_c3
+  T: - [-] rank=- sc=- z=- c=- st=- str=- num=- arm=- fdn=- anyex=- anc=- gp=- sf=-
+PFI-8800de985a33b029 ORG_FOUND rec=FALSE rt=MAYBE n=6 rtype=other_unknown ind=0 gov=0 close=1 marg=0.64
+  X: ASSOC FOR THE RETARDED
+  P: ASSOCIATION FOR THE RETARDED [741592549] sc=0.72 z=0 c=0 st=0 str=0 num=conflict arm=neither fdn=neither ch=neither bo=neither sib=0 anyex=1 nex=1 anc=0.0 gp=0.0 sf=0 aff=0 lf=0 core=0 mix=0 bf=public_charity
+  T: - [-] rank=- sc=- z=- c=- st=- str=- num=- arm=- fdn=- anyex=- anc=- gp=- sf=-
+PFI-899ac2a71624aaec ORG_FOUND rec=TRUE rt=MAYBE n=21 rtype=public_charity ind=0 gov=0 close=3 marg=0.00
+  X: RWU WOMAN IN CONSTRUCTION ROGER WILLIAMS UNIVERSITY
+  P: ROGER WILLIAMS UNIVERSITY PROFESSIONAL SUPPORT STAFF ASSOC [050381360] sc=0.78 z=1 c=0 st=1 str=0 num=equal arm=neither fdn=neither ch=neither bo=neither sib=0 anyex=0 nex=0 anc=0.0 gp=0.0 sf=0 aff=0 lf=0 core=0 mix=0 bf=not_c3
+  T: LATINO POLICY INSTITUTE AT RWU [050277222] rank=8 sc=0.08 z=0 c=0 st=1 str=0 num=y_missing arm=neither fdn=neither anyex=0 anc=0 gp=0 sf=0
+PFI-8a547d88c0778fd6 ORG_FOUND rec=TRUE rt=MAYBE n=30 rtype=public_charity ind=0 gov=0 close=2 marg=0.00
+  X: CATHOLIC INNER CITY SCHOOLS EDUCATION FUND
+  P: CATHOLIC INNER CITY SCHOOLS [310538501] sc=0.93 z=1 c=1 st=1 str=0 num=equal arm=x_only fdn=x_only ch=neither bo=neither sib=0 anyex=0 nex=0 anc=0.0 gp=0.0 sf=0 aff=0 lf=0 core=0 mix=0 bf=public_charity
+  T: CATHOLIC INNERCITY SCHOOLS EDUCATION FUND [820977523] rank=2 sc=0.921261261261261 z=1 c=1 st=1 str=0 num=equal arm=both fdn=both anyex=0 anc=0 gp=0 sf=0
+PFI-8a5bb94a8a0194d8 ORG_FOUND rec=TRUE rt=MAYBE n=30 rtype=public_charity ind=0 gov=0 close=3 marg=0.03
+  X: FRIENDS OF YOUTH SERVICES
+  P: FRIENDS OF YOUTH FOUNDATION [812784909] sc=0.75 z=0 c=0 st=1 str=0 num=conflict arm=both fdn=y_only ch=neither bo=neither sib=0 anyex=0 nex=1 anc=0.0 gp=0.0 sf=0 aff=0 lf=0 core=0 mix=0 bf=public_charity
+  T: YOUTH SERVICES OF GLENVIEW- NORTHBROOK [363182275] rank=3 sc=0.72 z=1 c=1 st=1 str=0 num=equal arm=x_only fdn=neither anyex=0 anc=0.7 gp=2.9 sf=0
+PFI-8a95f07488ee1e5b ORG_FOUND rec=TRUE rt=MAYBE n=30 rtype=public_charity ind=0 gov=0 close=2 marg=0.04
+  X: MICHIGAN LEAGUE OF CONSERVATION VOTERS EDUCATION FUND
+  P: MICHIGAN LEAGUE OF CONSERVATION VOTERS INC [383481677] sc=0.94 z=1 c=1 st=1 str=1 num=equal arm=x_only fdn=x_only ch=neither bo=neither sib=0 anyex=0 nex=1 anc=0.7 gp=1.1 sf=0 aff=0 lf=1 core=0 mix=0 bf=not_c3
+  T: MICHIGAN LEAGUE OF CONSERVATION VOTERS EDUCATION FUND [371430158] rank=2 sc=0.9 z=0 c=1 st=1 str=0 num=conflict arm=both fdn=both anyex=1 anc=0 gp=0 sf=0
+PFI-8ae3e0f10af6e044 NO_ORG_INDIVIDUAL rec=FALSE rt=MAYBE n=30 rtype=individual ind=1 gov=0 close=7 marg=0.00
+  X: Angeline Tuyisabe CO Weber State Un
+  P: SOCIETY OF ELECTRONICS ENGINEERING TECHNOLOGY OF WEBER STATE COLLEGE [237110549] sc=0.78 z=1 c=1 st=1 str=0 num=y_missing arm=neither fdn=neither ch=neither bo=neither sib=0 anyex=0 nex=0 anc=0.0 gp=0.0 sf=0 aff=0 lf=1 core=0 mix=0 bf=public_charity
+  T: - [-] rank=- sc=- z=- c=- st=- str=- num=- arm=- fdn=- anyex=- anc=- gp=- sf=-
+PFI-8ba03b7e4d43cebc ORG_FOUND rec=FALSE rt=MAYBE n=30 rtype=public_charity ind=0 gov=0 close=1 marg=0.18
+  X: FRIENDS OF CHILDREN AT IHC
+  P: FRIENDS OF CHILDREN SOCIETY [751989525] sc=0.77 z=0 c=1 st=1 str=0 num=y_missing arm=both fdn=neither ch=neither bo=neither sib=0 anyex=0 nex=0 anc=0.0 gp=0.0 sf=0 aff=0 lf=0 core=0 mix=0 bf=missing
+  T: - [-] rank=- sc=- z=- c=- st=- str=- num=- arm=- fdn=- anyex=- anc=- gp=- sf=-
+PFI-8e0034f94b26564e ORG_FOUND rec=FALSE rt=MAYBE n=63 rtype=public_charity ind=0 gov=0 close=1 marg=0.08
+  X: Saint Mary's Church
+  P: ST MARYS CHURCH [840564814] sc=0.68 z=0 c=0 st=1 str=0 num=conflict arm=neither fdn=neither ch=neither bo=neither sib=0 anyex=1 nex=58 anc=0.0 gp=0.0 sf=0 aff=0 lf=0 core=0 mix=1 bf=public_charity
+  T: - [-] rank=- sc=- z=- c=- st=- str=- num=- arm=- fdn=- anyex=- anc=- gp=- sf=-
+PFI-8ef53aa87021d6f6 ORG_FOUND rec=TRUE rt=MAYBE n=10 rtype=public_charity ind=0 gov=0 close=3 marg=0.00
+  X: CADRE
+  P: CADRE FOUNDATION [223341312] sc=0.72 z=0 c=0 st=0 str=0 num=conflict arm=y_only fdn=y_only ch=neither bo=neither sib=0 anyex=1 nex=3 anc=0.0 gp=0.0 sf=0 aff=1 lf=0 core=1 mix=1 bf=private_fdn
+  T: COMMUNITY ASSET DEVELOPMENT REDEFINING CADRE [264753821] rank=4 sc=0.38 z=1 c=1 st=1 str=1 num=equal arm=neither fdn=neither anyex=0 anc=0.7 gp=2.1 sf=1
+PFI-8f04c9df4409c73b ORG_FOUND rec=TRUE rt=MAYBE n=3 rtype=public_charity ind=0 gov=0 close=1 marg=0.12
+  X: MULTIPLIER
+  P: MULTIPLIER [721520727] sc=0.72 z=0 c=0 st=0 str=0 num=conflict arm=neither fdn=neither ch=neither bo=neither sib=0 anyex=1 nex=1 anc=0.0 gp=0.0 sf=0 aff=0 lf=0 core=1 mix=0 bf=private_fdn
+  T: MULTIPLIER FBO KITCHEN TABLE ADVISORS [912166435] rank=3 sc=0.08 z=0 c=0 st=1 str=0 num=conflict arm=neither fdn=neither anyex=1 anc=0 gp=0 sf=0
+PFI-8f05fb3ba24de5bf ORG_FOUND rec=TRUE rt=MAYBE n=25 rtype=other_unknown ind=0 gov=0 close=1 marg=0.40
+  X: Bravo Music Festival
+  P: BRAVO COLORADO MUSIC FESTIVAL ENDOWMENT FOUNDATION [841389134] sc=0.78 z=1 c=1 st=1 str=0 num=equal arm=y_only fdn=y_only ch=neither bo=neither sib=0 anyex=0 nex=0 anc=0.0 gp=1.9 sf=0 aff=1 lf=0 core=0 mix=0 bf=public_charity
+  T: BRAVO COLORADO AT VAIL-BEAVER CREEK [841074065] rank=2 sc=0.38 z=1 c=1 st=1 str=0 num=equal arm=neither fdn=neither anyex=0 anc=0 gp=2.5 sf=0
+PFI-8f223cda7e367ae0 ORG_FOUND rec=FALSE rt=MAYBE n=8 rtype=public_charity ind=0 gov=0 close=2 marg=0.04
+  X: ECC FOUNDATION
+  P: ECC FOUNDATION [933711321] sc=0.72 z=0 c=0 st=0 str=0 num=conflict arm=both fdn=both ch=neither bo=neither sib=0 anyex=1 nex=1 anc=0.0 gp=0.0 sf=0 aff=0 lf=0 core=1 mix=0 bf=public_charity
+  T: - [-] rank=- sc=- z=- c=- st=- str=- num=- arm=- fdn=- anyex=- anc=- gp=- sf=-
+PFI-8f772396578f413a NO_ORG_INDIVIDUAL rec=FALSE rt=MAYBE n=30 rtype=public_charity ind=0 gov=0 close=6 marg=0.01
+  X: ORANGE COUNTY BECKMAN LEGACY AWARD
+  P: THE ORANGE COUNTY ASSOCIATION FOR THE EDUCATION OF YOUNG CHILDREN [571187617] sc=0.75 z=0 c=1 st=1 str=0 num=conflict arm=neither fdn=neither ch=neither bo=neither sib=0 anyex=0 nex=0 anc=0.0 gp=0.0 sf=0 aff=0 lf=0 core=0 mix=0 bf=public_charity
+  T: - [-] rank=- sc=- z=- c=- st=- str=- num=- arm=- fdn=- anyex=- anc=- gp=- sf=-
+PFI-9007c7418be6e70f NO_ORG_NOT_EXEMPT rec=FALSE rt=MAYBE n=30 rtype=nonprofit_other ind=0 gov=0 close=4 marg=0.00
+  X: MASON COUNTY LIBRARY
+  P: HABITAT FOR HUMANITY MASON COUNTY [911686044] sc=0.77 z=0 c=0 st=1 str=0 num=conflict arm=neither fdn=neither ch=neither bo=neither sib=0 anyex=0 nex=0 anc=0.0 gp=0.0 sf=0 aff=0 lf=0 core=0 mix=0 bf=public_charity
+  T: - [-] rank=- sc=- z=- c=- st=- str=- num=- arm=- fdn=- anyex=- anc=- gp=- sf=-
+PFI-941537d127233942 ORG_FOUND rec=TRUE rt=MAYBE n=30 rtype=other_unknown ind=0 gov=0 close=2 marg=0.04
+  X: CATHOLIC CHARITIES
+  P: CATHOLIC CHARITIES [371415829] sc=0.68 z=0 c=0 st=1 str=0 num=conflict arm=neither fdn=neither ch=neither bo=neither sib=0 anyex=1 nex=19 anc=0.0 gp=0.0 sf=0 aff=0 lf=0 core=1 mix=1 bf=public_charity
+  T: CATHOLIC CHARITIES OF THE DIOCESE OF SPRINGFIELD [370661499] rank=24 sc=0.36 z=1 c=1 st=1 str=0 num=conflict arm=neither fdn=neither anyex=0 anc=0 gp=0 sf=0
+PFI-944e83f7f8c0b884 ORG_FOUND rec=FALSE rt=MAYBE n=438 rtype=public_charity ind=0 gov=0 close=10 marg=0.00
+  X: PTA MINNESOTA CONGRESS
+  P: PTA MINNESOTA CONGRESS [237023619] sc=0.82 z=0 c=0 st=1 str=0 num=y_missing arm=neither fdn=neither ch=neither bo=both sib=0 anyex=1 nex=146 anc=0.0 gp=0.0 sf=0 aff=0 lf=0 core=1 mix=0 bf=missing
+  T: - [-] rank=- sc=- z=- c=- st=- str=- num=- arm=- fdn=- anyex=- anc=- gp=- sf=-
+PFI-959fcac0fb413458 ORG_FOUND rec=TRUE rt=NO n=30 rtype=public_charity ind=1 gov=0 close=2 marg=0.01
+  X: UNIVERSITY OF PITTSBURGH GREENSBURG
+  P: UNIVERSITY OF PITTSBURGH [251465279] sc=0.62 z=0 c=0 st=1 str=0 num=x_missing arm=neither fdn=neither ch=neither bo=neither sib=0 anyex=0 nex=0 anc=0.0 gp=1.8 sf=1 aff=0 lf=0 core=0 mix=0 bf=public_charity
+  T: UNIVERSITY OF PITTSBURGH PITTSBURGH [250965591] rank=2 sc=0.606190476190476 z=0 c=0 st=1 str=0 num=x_missing arm=neither fdn=neither anyex=0 anc=0 gp=0.7 sf=0
+PFI-996c64c9c7a66f05 ORG_FOUND rec=TRUE rt=MAYBE n=30 rtype=other_unknown ind=0 gov=0 close=2 marg=0.01
+  X: POOR CLARES OF PERPETUAL ADORATION
+  P: POOR CLARES OF PERPETUAL ADORATION CANTON OHIO FOUNDATION [830849842] sc=0.91 z=1 c=1 st=1 str=0 num=equal arm=y_only fdn=y_only ch=neither bo=neither sib=0 anyex=0 nex=0 anc=0.0 gp=0.0 sf=0 aff=0 lf=0 core=0 mix=0 bf=public_charity
+  T: POOR CLARE NUNS OF PERPETUAL ADORATION [341008230] rank=2 sc=0.894829721362229 z=1 c=1 st=1 str=0 num=equal arm=neither fdn=neither anyex=0 anc=0 gp=0 sf=0
+PFI-9c66ca08cb613bd7 NO_ORG_UNFINDABLE rec=FALSE rt=MAYBE n=30 rtype=public_charity ind=0 gov=0 close=6 marg=0.01
+  X: ST MARK PARISH
+  P: ST MATTHEWS PARISH [042131418] sc=0.76 z=1 c=0 st=1 str=0 num=conflict arm=neither fdn=neither ch=neither bo=neither sib=0 anyex=0 nex=3 anc=0.0 gp=0.0 sf=0 aff=0 lf=0 core=0 mix=0 bf=public_charity
+  T: - [-] rank=- sc=- z=- c=- st=- str=- num=- arm=- fdn=- anyex=- anc=- gp=- sf=-
+PFI-9d40420611a0b994 NO_ORG_NOT_EXEMPT rec=FALSE rt=MAYBE n=30 rtype=other_unknown ind=0 gov=0 close=29 marg=0.00
+  X: LAKE ZURICH CSD 95
+  P: ROTARY CLUB OF LAKE ZURICH CHARITABLE FUND [202396588] sc=0.78 z=1 c=1 st=1 str=0 num=conflict arm=y_only fdn=y_only ch=neither bo=neither sib=0 anyex=0 nex=0 anc=0.0 gp=0.0 sf=0 aff=0 lf=0 core=0 mix=0 bf=public_charity
+  T: - [-] rank=- sc=- z=- c=- st=- str=- num=- arm=- fdn=- anyex=- anc=- gp=- sf=-
+PFI-a08e5241709fd869 NO_ORG_NOT_EXEMPT rec=FALSE rt=MAYBE n=15 rtype=public_charity ind=0 gov=0 close=1 marg=0.11
+  X: URBAN YOUTH COLLABORATIVE
+  P: URBAN YOUTH COLLABORATIVE [900355477] sc=0.72 z=0 c=0 st=0 str=0 num=conflict arm=neither fdn=neither ch=neither bo=neither sib=0 anyex=1 nex=1 anc=0.0 gp=0.0 sf=0 aff=0 lf=0 core=1 mix=0 bf=public_charity
+  T: - [-] rank=- sc=- z=- c=- st=- str=- num=- arm=- fdn=- anyex=- anc=- gp=- sf=-
+PFI-a143d6cabb4bca8f NO_ORG_NOT_EXEMPT rec=FALSE rt=MAYBE n=30 rtype=public_charity ind=0 gov=0 close=4 marg=0.02
+  X: THE SCHOOL DISTRICT OF UNIVERSITY CITY
+  P: UNIVERSITY CITY CHAMBER OF COMMERCE [452973622] sc=0.74 z=1 c=0 st=1 str=1 num=equal arm=neither fdn=neither ch=x_only bo=neither sib=0 anyex=0 nex=0 anc=0.0 gp=0.0 sf=0 aff=0 lf=0 core=0 mix=0 bf=not_c3
+  T: - [-] rank=- sc=- z=- c=- st=- str=- num=- arm=- fdn=- anyex=- anc=- gp=- sf=-
+PFI-a27df9c6b8b1a5bc NO_ORG_NOT_EXEMPT rec=FALSE rt=MAYBE n=30 rtype=other_unknown ind=0 gov=0 close=4 marg=0.00
+  X: FREELANCE LEAGUE OF NORTH CAROLINA
+  P: OSLER SOCIETY OF NORTH CAROLINA [202363052] sc=0.72 z=1 c=1 st=1 str=0 num=conflict arm=neither fdn=neither ch=neither bo=neither sib=0 anyex=0 nex=0 anc=0.0 gp=0.0 sf=0 aff=0 lf=0 core=0 mix=0 bf=public_charity
+  T: - [-] rank=- sc=- z=- c=- st=- str=- num=- arm=- fdn=- anyex=- anc=- gp=- sf=-
+PFI-a64d9c9de42c907e ORG_FOUND rec=FALSE rt=MAYBE n=1338 rtype=public_charity ind=0 gov=0 close=1 marg=0.07
+  X: FIRST BAPTIST CHURCH
+  P: FIRST BAPTIST CHURCH OF SHOSHONI [830291049] sc=0.75 z=0 c=0 st=1 str=0 num=conflict arm=neither fdn=neither ch=neither bo=neither sib=0 anyex=0 nex=1320 anc=0.0 gp=0.0 sf=0 aff=0 lf=0 core=0 mix=0 bf=public_charity
+  T: - [-] rank=- sc=- z=- c=- st=- str=- num=- arm=- fdn=- anyex=- anc=- gp=- sf=-
+PFI-a6ffa12c8684ec14 NO_ORG_NOT_EXEMPT rec=FALSE rt=NO n=30 rtype=public_charity ind=0 gov=0 close=43 marg=0.00
+  X: SCHOOL DISTRICT OF UNIV
+  P: WEBSTER GROVES SCHOOL DISTRICT PARENT-TEACHERS ORGANIZATION [010612490] sc=0.22 z=0 c=0 st=1 str=0 num=conflict arm=neither fdn=neither ch=both bo=y_only sib=0 anyex=0 nex=0 anc=0.0 gp=0.0 sf=0 aff=0 lf=0 core=0 mix=0 bf=public_charity
+  T: - [-] rank=- sc=- z=- c=- st=- str=- num=- arm=- fdn=- anyex=- anc=- gp=- sf=-
+PFI-a7e412cc97791fd4 ORG_FOUND rec=TRUE rt=MAYBE n=30 rtype=public_charity ind=0 gov=0 close=2 marg=0.00
+  X: ALSA - ORANGE COUNTY
+  P: ORANGE COUNTY GASTROENTEROLOGY SOCIETY [462863016] sc=0.76 z=1 c=1 st=1 str=0 num=conflict arm=neither fdn=neither ch=neither bo=neither sib=0 anyex=0 nex=0 anc=0.0 gp=0.0 sf=0 aff=0 lf=0 core=0 mix=0 bf=public_charity
+  T: - [-] rank=- sc=- z=- c=- st=- str=- num=- arm=- fdn=- anyex=- anc=- gp=- sf=-
+PFI-a9659560f7172a3c NO_ORG_NOT_EXEMPT rec=FALSE rt=MAYBE n=30 rtype=other_unknown ind=0 gov=1 close=1 marg=0.58
+  X: AMERICAN VETERANS AFFAIRS
+  P: VETERANS AFFAIRS HISPANIC ASSOCIATION [521999580] sc=0.78 z=1 c=1 st=1 str=1 num=equal arm=neither fdn=neither ch=neither bo=neither sib=0 anyex=0 nex=0 anc=0.0 gp=0.0 sf=0 aff=0 lf=0 core=0 mix=0 bf=public_charity
+  T: - [-] rank=- sc=- z=- c=- st=- str=- num=- arm=- fdn=- anyex=- anc=- gp=- sf=-
+PFI-a9f5ecb64172d076 ORG_FOUND rec=TRUE rt=MAYBE n=30 rtype=other_unknown ind=0 gov=0 close=2 marg=0.00
+  X: AUXILLARY OF LENOX HILL HOSPITAL
+  P: LENOX HILL BIKUR CHOLIM [133843420] sc=0.78 z=1 c=1 st=1 str=0 num=conflict arm=neither fdn=neither ch=neither bo=neither sib=0 anyex=0 nex=0 anc=0.0 gp=0.0 sf=0 aff=0 lf=0 core=0 mix=0 bf=public_charity
+  T: LENOX HILL HOSPITAL [131624070] rank=28 sc=0.08 z=0 c=0 st=1 str=0 num=conflict arm=neither fdn=neither anyex=0 anc=0.7 gp=0.7 sf=0
+PFI-aa38ed7358d36c1c ORG_FOUND rec=TRUE rt=MAYBE n=30 rtype=other_unknown ind=0 gov=0 close=2 marg=0.01
+  X: MOUNT CARMEL FOUNDATION
+  P: MOUNT CARMEL HEALTH [314379602] sc=0.91 z=1 c=1 st=1 str=1 num=equal arm=x_only fdn=x_only ch=neither bo=neither sib=0 anyex=0 nex=10 anc=0.0 gp=0.0 sf=0 aff=0 lf=0 core=0 mix=0 bf=public_charity
+  T: MT CARMEL FOUNDATION [311113966] rank=3 sc=0.68 z=0 c=0 st=1 str=0 num=conflict arm=both fdn=both anyex=1 anc=0 gp=0 sf=0
+PFI-aa907ab1ab15ccdc ORG_FOUND rec=TRUE rt=MAYBE n=30 rtype=public_charity ind=0 gov=0 close=1 marg=0.37
+  X: NEW YORK UNIVERSITY STERN SCHOOL OF BUSINESS
+  P: NATIONAL MULTIPLE SCLEROSIS SOCIETY NEW YORK CITYSOUTHERN NEW YORK CHAPTE [132835721] sc=0.73 z=0 c=1 st=1 str=0 num=conflict arm=neither fdn=neither ch=neither bo=neither sib=0 anyex=0 nex=0 anc=0.0 gp=0.0 sf=0 aff=0 lf=0 core=0 mix=0 bf=public_charity
+  T: - [-] rank=- sc=- z=- c=- st=- str=- num=- arm=- fdn=- anyex=- anc=- gp=- sf=-
+PFI-ab42d87c16c24ed0 ORG_FOUND rec=TRUE rt=MAYBE n=157 rtype=public_charity ind=0 gov=0 close=4 marg=0.00
+  X: SAN ANTONIO AREA FOUNDATION
+  P: SAN ANTONIO AREA FOUNDATION [460772730] sc=0.98 z=1 c=1 st=1 str=1 num=equal arm=both fdn=both ch=neither bo=neither sib=0 anyex=1 nex=28 anc=0.0 gp=0.0 sf=0 aff=0 lf=0 core=1 mix=0 bf=public_charity
+  T: SAN ANTONIO AREA FOUNDATION [746065414] rank=25 sc=0.82 z=0 c=1 st=1 str=0 num=conflict arm=both fdn=both anyex=1 anc=0 gp=0 sf=0
+PFI-ac48fe79f48bad4d NO_ORG_NOT_EXEMPT rec=FALSE rt=MAYBE n=10 rtype=other_unknown ind=0 gov=1 close=1 marg=0.56
+  X: CHARLES HAY WORLD SCHOOL
+  P: CHARLES HAY ELEMENTARY PTAA [846047802] sc=0.78 z=1 c=1 st=1 str=0 num=conflict arm=neither fdn=neither ch=neither bo=neither sib=0 anyex=0 nex=0 anc=0.0 gp=0.0 sf=0 aff=0 lf=0 core=0 mix=0 bf=public_charity
+  T: - [-] rank=- sc=- z=- c=- st=- str=- num=- arm=- fdn=- anyex=- anc=- gp=- sf=-
+PFI-ac9b34e373759f7d ORG_FOUND rec=FALSE rt=NO n=5 rtype=public_charity ind=0 gov=0 close=2 marg=0.00
+  X: NEW LIFE BAPTIST CHURCH OF OWENSBO
+  P: NEW LIFE BAPTIST CHURCH [331114817] sc=0.62 z=0 c=0 st=1 str=0 num=conflict arm=neither fdn=neither ch=neither bo=neither sib=0 anyex=0 nex=0 anc=0.0 gp=0.0 sf=0 aff=0 lf=0 core=0 mix=0 bf=public_charity
+  T: - [-] rank=- sc=- z=- c=- st=- str=- num=- arm=- fdn=- anyex=- anc=- gp=- sf=-
+PFI-ae6db482bbf4c7b0 NO_ORG_NOT_EXEMPT rec=FALSE rt=MAYBE n=30 rtype=other_unknown ind=0 gov=1 close=1 marg=0.42
+  X: PERKINS TWP POLICE DEPARTMENT
+  P: PERKINS TOWNSHIP POLICE ORDER [341372052] sc=0.78 z=1 c=1 st=1 str=1 num=equal arm=neither fdn=neither ch=x_only bo=neither sib=0 anyex=0 nex=0 anc=1.1 gp=0.0 sf=1 aff=0 lf=0 core=0 mix=0 bf=public_charity
+  T: - [-] rank=- sc=- z=- c=- st=- str=- num=- arm=- fdn=- anyex=- anc=- gp=- sf=-
+PFI-b064693c781c4489 ORG_FOUND rec=FALSE rt=MAYBE n=51 rtype=other_unknown ind=0 gov=0 close=1 marg=0.08
+  X: HOME
+  P: HOME [460874260] sc=0.68 z=0 c=0 st=1 str=0 num=x_missing arm=neither fdn=neither ch=neither bo=neither sib=0 anyex=1 nex=27 anc=0.0 gp=0.0 sf=0 aff=0 lf=0 core=1 mix=1 bf=public_charity
+  T: - [-] rank=- sc=- z=- c=- st=- str=- num=- arm=- fdn=- anyex=- anc=- gp=- sf=-
+PFI-b0935d55299ba65e NO_ORG_INDIVIDUAL rec=FALSE rt=MAYBE n=30 rtype=individual ind=1 gov=0 close=7 marg=0.00
+  X: Halima Hassan - CO Weber State Univ
+  P: SOCIETY OF ELECTRONICS ENGINEERING TECHNOLOGY OF WEBER STATE COLLEGE [237110549] sc=0.78 z=1 c=1 st=1 str=0 num=y_missing arm=neither fdn=neither ch=neither bo=neither sib=0 anyex=0 nex=0 anc=0.0 gp=0.0 sf=0 aff=0 lf=1 core=0 mix=0 bf=public_charity
+  T: - [-] rank=- sc=- z=- c=- st=- str=- num=- arm=- fdn=- anyex=- anc=- gp=- sf=-
+PFI-b199fc519fb65c81 ORG_FOUND rec=TRUE rt=MAYBE n=30 rtype=public_charity ind=0 gov=0 close=1 marg=0.18
+  X: BETTER HEALTH EAST BAY AKA ALTA BATES
+  P: MEDICAL STAFF OF ALTA BATES MEDICAL CENTER [273319849] sc=0.78 z=1 c=1 st=1 str=0 num=equal arm=neither fdn=neither ch=neither bo=neither sib=0 anyex=0 nex=0 anc=0.0 gp=0.0 sf=0 aff=0 lf=0 core=0 mix=0 bf=not_c3
+  T: BETTER HEALTH EAST BAY FOUNDATION [510160184] rank=2 sc=0.598918918918919 z=0 c=0 st=1 str=0 num=y_missing arm=y_only fdn=y_only anyex=0 anc=0.7 gp=1.4 sf=0
+PFI-b28d4f2d4a1df43b ORG_FOUND rec=TRUE rt=MAYBE n=30 rtype=other_unknown ind=0 gov=0 close=3 marg=0.01
+  X: PREBLE ARTS
+  P: PREBLE PROMISE [261777073] sc=0.90 z=1 c=1 st=1 str=0 num=conflict arm=neither fdn=neither ch=neither bo=neither sib=0 anyex=0 nex=0 anc=0.0 gp=0.0 sf=0 aff=0 lf=0 core=0 mix=0 bf=public_charity
+  T: PREBLE COUNTY ART ASSOCIATION INC [311220927] rank=21 sc=0.36 z=1 c=1 st=1 str=0 num=conflict arm=neither fdn=neither anyex=0 anc=0 gp=0 sf=0
+PFI-b37e1f42a7489a15 NO_ORG_NOT_EXEMPT rec=FALSE rt=MAYBE n=30 rtype=other_unknown ind=0 gov=0 close=3 marg=0.00
+  X: ST MARY SCHOOL LAKE LEELANAU
+  P: LAKE LEELANAU ROWING CLUB [273114958] sc=0.78 z=1 c=1 st=1 str=0 num=conflict arm=neither fdn=neither ch=neither bo=neither sib=0 anyex=0 nex=0 anc=0.0 gp=0.0 sf=0 aff=0 lf=0 core=0 mix=0 bf=public_charity
+  T: - [-] rank=- sc=- z=- c=- st=- str=- num=- arm=- fdn=- anyex=- anc=- gp=- sf=-
+PFI-b38477926659778c ORG_FOUND rec=TRUE rt=MAYBE n=6 rtype=public_charity ind=0 gov=0 close=2 marg=0.00
+  X: BENEDICTINE HEALTH FOUNDATION
+  P: BENEDICTINE HEALTH FOUNDATION [222243537] sc=0.72 z=0 c=0 st=0 str=0 num=conflict arm=both fdn=both ch=neither bo=neither sib=0 anyex=1 nex=2 anc=0.0 gp=0.0 sf=0 aff=0 lf=0 core=1 mix=0 bf=public_charity
+  T: BENEDICTINE SCHOOL FOR EXCEPTIONAL CHILDREN FOUNDATION [521479494] rank=5 sc=0.38 z=1 c=1 st=1 str=1 num=equal arm=both fdn=both anyex=0 anc=0 gp=0 sf=0
+PFI-b5ea299eb9e473f9 ORG_FOUND rec=TRUE rt=MAYBE n=20 rtype=public_charity ind=0 gov=0 close=1 marg=0.37
+  X: Miami University Hamilton
+  P: MIAMI UNIVERSITY FOUNDATION INC [316026014] sc=0.75 z=0 c=0 st=1 str=0 num=y_missing arm=neither fdn=y_only ch=neither bo=neither sib=0 anyex=0 nex=0 anc=0.0 gp=0.0 sf=0 aff=0 lf=0 core=0 mix=0 bf=public_charity
+  T: MIAMI UNIVERSITY CAMPUS KIDS [316402089] rank=2 sc=0.38 z=1 c=1 st=1 str=1 num=equal arm=neither fdn=neither anyex=0 anc=0 gp=0 sf=0
+PFI-b5f9d58cbda7e016 NO_ORG_NOT_EXEMPT rec=FALSE rt=MAYBE n=30 rtype=public_charity ind=0 gov=0 close=4 marg=0.01
+  X: WEST TENNESSEE STEM HUB
+  P: WEST TENNESSEE BLUES SOCIETY [465036476] sc=0.75 z=0 c=0 st=1 str=0 num=conflict arm=neither fdn=neither ch=neither bo=neither sib=0 anyex=0 nex=0 anc=0.0 gp=0.0 sf=0 aff=0 lf=0 core=0 mix=0 bf=public_charity
+  T: - [-] rank=- sc=- z=- c=- st=- str=- num=- arm=- fdn=- anyex=- anc=- gp=- sf=-
+PFI-b72db521d64d179c ORG_FOUND rec=TRUE rt=MAYBE n=30 rtype=public_charity ind=0 gov=0 close=1 marg=0.12
+  X: UCP HEARTLAND CHILD DEVELOPMENT CENTER
+  P: ROCKBRIDGE CHILD DEVELOPMENT CENTER [431064927] sc=0.72 z=1 c=1 st=1 str=0 num=y_missing arm=neither fdn=neither ch=neither bo=neither sib=0 anyex=0 nex=0 anc=0.0 gp=0.0 sf=0 aff=0 lf=0 core=0 mix=0 bf=missing
+  T: UNITED CEREBRAL PALSY HEARTLAND [440579903] rank=2 sc=0.601052631578947 z=0 c=0 st=1 str=0 num=conflict arm=neither fdn=neither anyex=0 anc=0 gp=0 sf=0
+PFI-b7b5f8714137cc88 ORG_FOUND rec=TRUE rt=MAYBE n=30 rtype=public_charity ind=0 gov=0 close=2 marg=0.01
+  X: THE LEUKEMIA & LYMPHOMA SOCIETY RESEARCH FOUNDATION
+  P: LEUKEMIA & LYMPHOMA SOCIETY [132515428] sc=0.73 z=0 c=1 st=1 str=0 num=y_missing arm=x_only fdn=x_only ch=neither bo=neither sib=0 anyex=0 nex=1 anc=0.7 gp=2.5 sf=0 aff=0 lf=1 core=0 mix=0 bf=public_charity
+  T: THE LEUKEMIA & LYMPHOMA SOCIETY RESEARCH FOUNDATION [133709252] rank=2 sc=0.72 z=0 c=0 st=0 str=0 num=conflict arm=both fdn=both anyex=1 anc=0 gp=0.7 sf=0
+PFI-b8e7fba25030a57e NO_ORG_INDIVIDUAL rec=FALSE rt=MAYBE n=12 rtype=individual ind=1 gov=0 close=3 marg=0.00
+  X: DESTINY VALEZ CO RIDER UNIVERSITY
+  P: RIDER UNIVERSITY [210650678] sc=0.78 z=1 c=0 st=1 str=0 num=equal arm=neither fdn=neither ch=neither bo=neither sib=0 anyex=0 nex=0 anc=0.7 gp=4.1 sf=1 aff=0 lf=0 core=0 mix=0 bf=public_charity
+  T: - [-] rank=- sc=- z=- c=- st=- str=- num=- arm=- fdn=- anyex=- anc=- gp=- sf=-
+PFI-b954bca6519d288d ORG_FOUND rec=TRUE rt=MAYBE n=30 rtype=nonprofit_other ind=0 gov=0 close=2 marg=0.00
+  X: QUAKER RIDGE CHARITY FUND
+  P: QUAKER RIDGE GOLF CLUB [131726234] sc=0.78 z=1 c=1 st=1 str=1 num=equal arm=x_only fdn=x_only ch=neither bo=neither sib=0 anyex=0 nex=0 anc=0.7 gp=1.1 sf=0 aff=0 lf=0 core=0 mix=0 bf=not_c3
+  T: QUAKER RIDGE EMPLOYEE CHARITY FUND [474039293] rank=1 sc=0.779999 z=1 c=1 st=1 str=1 num=equal arm=both fdn=both anyex=0 anc=1.1 gp=2.2 sf=0
+PFI-baddae64129984aa NO_ORG_NOT_EXEMPT rec=FALSE rt=MAYBE n=16 rtype=other_unknown ind=0 gov=0 close=1 marg=0.42
+  X: HAZLEHURST POLICE DEPARTMENT
+  P: HAZLEHURST VOLUNTEER FIRE DEPT [640627100] sc=0.78 z=1 c=1 st=1 str=0 num=conflict arm=neither fdn=neither ch=both bo=neither sib=0 anyex=0 nex=0 anc=0.0 gp=0.0 sf=0 aff=0 lf=0 core=0 mix=0 bf=public_charity
+  T: - [-] rank=- sc=- z=- c=- st=- str=- num=- arm=- fdn=- anyex=- anc=- gp=- sf=-
+PFI-bb1434fece4c7000 ORG_FOUND rec=FALSE rt=MAYBE n=30 rtype=public_charity ind=0 gov=0 close=5 marg=0.00
+  X: HARING CENTER - UNIVERSITY OF WASHINGTON
+  P: UNIVERSITY OF WASHINGTON RETIREMENT ASSOCIATION [911021870] sc=0.72 z=1 c=1 st=1 str=0 num=y_missing arm=neither fdn=neither ch=neither bo=neither sib=0 anyex=0 nex=0 anc=0.0 gp=0.0 sf=0 aff=0 lf=0 core=0 mix=0 bf=public_charity
+  T: - [-] rank=- sc=- z=- c=- st=- str=- num=- arm=- fdn=- anyex=- anc=- gp=- sf=-
+PFI-bb5635afb85ddbc3 ORG_FOUND rec=TRUE rt=MAYBE n=30 rtype=public_charity ind=0 gov=0 close=2 marg=0.04
+  X: CONTEMPORARY ARTS MUSEUM
+  P: CONTEMPORARY ARTS FOUNDATION [650632809] sc=0.76 z=0 c=0 st=1 str=0 num=conflict arm=y_only fdn=y_only ch=neither bo=neither sib=0 anyex=0 nex=1 anc=0.0 gp=0.0 sf=0 aff=0 lf=0 core=0 mix=0 bf=private_fdn
+  T: MUSEUM OF CONTEMPORARY ART [592085261] rank=6 sc=0.38 z=1 c=1 st=1 str=1 num=equal arm=neither fdn=neither anyex=0 anc=1.1 gp=3.6 sf=0
+PFI-bbc58e5ec1546329 NO_ORG_UNFINDABLE rec=FALSE rt=MAYBE n=13 rtype=public_charity ind=0 gov=0 close=1 marg=0.40
+  X: KIRK DAY SCHOOL HIGHLANDER FUND
+  P: KIRK HIGHLANDER FOUNDATION [813733858] sc=0.78 z=1 c=0 st=1 str=1 num=equal arm=both fdn=both ch=neither bo=neither sib=0 anyex=0 nex=0 anc=0.0 gp=0.0 sf=0 aff=1 lf=1 core=0 mix=0 bf=public_charity
+  T: - [-] rank=- sc=- z=- c=- st=- str=- num=- arm=- fdn=- anyex=- anc=- gp=- sf=-
+PFI-bbf9f1fe1de96ab3 ORG_FOUND rec=TRUE rt=MAYBE n=18 rtype=public_charity ind=0 gov=0 close=2 marg=0.00
+  X: HOWARD UNIVERSITY ENGINEERING FOUNDATION
+  P: HOWARD UNIVERSITY INTERNATIONAL [472591463] sc=0.88 z=1 c=1 st=1 str=0 num=equal arm=x_only fdn=x_only ch=neither bo=neither sib=0 anyex=0 nex=0 anc=0.0 gp=0.0 sf=0 aff=0 lf=0 core=0 mix=0 bf=public_charity
+  T: HOWARD UNIVERSITY [530204707] rank=2 sc=0.877241379310345 z=1 c=1 st=1 str=0 num=conflict arm=x_only fdn=x_only anyex=0 anc=0 gp=0 sf=0
+PFI-bf91d886e39e7698 ORG_FOUND rec=TRUE rt=MAYBE n=30 rtype=other_unknown ind=0 gov=0 close=2 marg=0.01
+  X: Cong Kahal Yeshaye Kerestur
+  P: BE ER YESHAYE OF KERESTUR [112731435] sc=0.78 z=1 c=1 st=1 str=1 num=equal arm=neither fdn=neither ch=neither bo=neither sib=0 anyex=0 nex=0 anc=0.0 gp=0.0 sf=0 aff=0 lf=0 core=0 mix=0 bf=public_charity
+  T: CONG KAHAL JESHAJE OF KERESTUR [237442596] rank=2 sc=0.771851851851852 z=0 c=1 st=1 str=0 num=conflict arm=neither fdn=neither anyex=0 anc=0 gp=0 sf=0
+PFI-c01571d2d0c4b54e ORG_FOUND rec=TRUE rt=MAYBE n=22 rtype=public_charity ind=0 gov=0 close=2 marg=0.00
+  X: BETH EL
+  P: BETH EL SYNAGOGUE FOUNDATION [203608821] sc=0.78 z=1 c=1 st=1 str=1 num=equal arm=y_only fdn=y_only ch=neither bo=neither sib=0 anyex=0 nex=1 anc=0.0 gp=0.0 sf=0 aff=0 lf=0 core=0 mix=0 bf=public_charity
+  T: TEMPLE BETH EL [210732792] rank=2 sc=0.779999 z=1 c=0 st=1 str=1 num=equal arm=neither fdn=neither anyex=0 anc=0 gp=0 sf=0
+PFI-c0c75c8169b6447b ORG_FOUND rec=TRUE rt=MAYBE n=30 rtype=public_charity ind=0 gov=0 close=14 marg=0.00
+  X: SANTA YNEZ HUMANE SOCIETY
+  P: SANTA YNEZ VALLEY BOTANIC GARDEN FOUNDATION [261197733] sc=0.78 z=1 c=1 st=1 str=0 num=conflict arm=y_only fdn=y_only ch=neither bo=neither sib=0 anyex=0 nex=0 anc=0.0 gp=0.0 sf=0 aff=0 lf=1 core=0 mix=0 bf=public_charity
+  T: SANTA YNEZ VALLEY HUMANE SOCIETY [953389449] rank=1 sc=0.779999 z=1 c=1 st=1 str=0 num=conflict arm=neither fdn=neither anyex=0 anc=0.7 gp=1.1 sf=1
+PFI-c0e7a28c394948af ORG_FOUND rec=TRUE rt=MAYBE n=3 rtype=public_charity ind=0 gov=0 close=1 marg=0.34
+  X: MAALOT
+  P: MAALOT [472059755] sc=0.72 z=0 c=0 st=0 str=0 num=conflict arm=neither fdn=neither ch=neither bo=neither sib=0 anyex=1 nex=1 anc=0.0 gp=0.0 sf=0 aff=0 lf=0 core=1 mix=0 bf=public_charity
+  T: CONGREGATION SHIR HA MAALOT [952559118] rank=2 sc=0.38 z=1 c=1 st=1 str=1 num=equal arm=neither fdn=neither anyex=0 anc=0.7 gp=2.3 sf=0
+PFI-c10277ea07bd9cb7 ORG_FOUND rec=TRUE rt=MAYBE n=30 rtype=public_charity ind=0 gov=0 close=2 marg=0.04
+  X: UNION SETTLEMENT
+  P: UNION SETTLEMENT FCU [136139657] sc=0.92 z=1 c=0 st=1 str=0 num=conflict arm=neither fdn=neither ch=neither bo=neither sib=0 anyex=0 nex=1 anc=0.0 gp=0.0 sf=0 aff=0 lf=0 core=0 mix=0 bf=not_c3
+  T: UNION SETTLEMENT ASSOC [131632530] rank=1 sc=0.96 z=1 c=0 st=1 str=0 num=conflict arm=neither fdn=neither anyex=1 anc=0 gp=0 sf=0
+PFI-c1970ae8d52df8c6 NO_ORG_NOT_EXEMPT rec=FALSE rt=MAYBE n=30 rtype=public_charity ind=0 gov=0 close=1 marg=0.38
+  X: BLUE VALLEY NORTH HIGH
+  P: BLUE VALLEY NORTH BOOSTER CLUB [481072374] sc=0.74 z=1 c=1 st=1 str=1 num=equal arm=y_only fdn=neither ch=neither bo=y_only sib=1 anyex=0 nex=0 anc=0.7 gp=1.1 sf=0 aff=0 lf=0 core=0 mix=0 bf=public_charity
+  T: - [-] rank=- sc=- z=- c=- st=- str=- num=- arm=- fdn=- anyex=- anc=- gp=- sf=-
+PFI-c307c0ec294c02ce NO_ORG_UNFINDABLE rec=FALSE rt=MAYBE n=7586 rtype=public_charity ind=0 gov=0 close=2 marg=0.02
+  X: PTA CALIFORNIA CONGRESS OF PARENTS TEACHERS & STUDENTS INC
+  P: PTA CALIFORNIA CONGRESS OF PARENTS TEACHERS & STUDENTS [900532390] sc=0.98 z=1 c=1 st=1 str=1 num=equal arm=neither fdn=neither ch=neither bo=both sib=0 anyex=1 nex=7385 anc=0.0 gp=0.0 sf=0 aff=0 lf=0 core=1 mix=0 bf=public_charity
+  T: - [-] rank=- sc=- z=- c=- st=- str=- num=- arm=- fdn=- anyex=- anc=- gp=- sf=-
+PFI-c4d9450988fdb5e3 ORG_FOUND rec=TRUE rt=MAYBE n=19 rtype=public_charity ind=0 gov=0 close=3 marg=0.00
+  X: FOOD BANK
+  P: THE FOOD BANK [581857406] sc=0.72 z=0 c=0 st=0 str=0 num=conflict arm=neither fdn=neither ch=neither bo=neither sib=0 anyex=1 nex=3 anc=0.0 gp=0.0 sf=0 aff=0 lf=0 core=1 mix=0 bf=public_charity
+  T: REGIONAL FOOD BANK OF OKLAHOMA [731100380] rank=9 sc=0.38 z=1 c=1 st=1 str=1 num=equal arm=neither fdn=neither anyex=0 anc=0.7 gp=4 sf=1
+PFI-c5f4ab1a88ceea6c ORG_FOUND rec=TRUE rt=MAYBE n=30 rtype=public_charity ind=0 gov=0 close=1 marg=0.06
+  X: CITA RESCUE MISSION
+  P: CITY RESCUE MISSION [591009115] sc=0.66 z=0 c=0 st=1 str=0 num=conflict arm=neither fdn=neither ch=neither bo=neither sib=0 anyex=0 nex=0 anc=0.0 gp=3.6 sf=1 aff=0 lf=0 core=0 mix=0 bf=public_charity
+  T: CITA [591273570] rank=4 sc=0.38 z=1 c=1 st=1 str=1 num=equal arm=neither fdn=neither anyex=0 anc=0.7 gp=0.7 sf=0
+PFI-c5f8254f1f6bcba8 ORG_FOUND rec=FALSE rt=MAYBE n=1 rtype=public_charity ind=0 gov=0 close=1 marg=0.72
+  X: FULMER LIBRARY FOUNDATION
+  P: FULMER LIBRARY FUND [836015259] sc=0.72 z=0 c=0 st=0 str=0 num=conflict arm=both fdn=both ch=neither bo=neither sib=0 anyex=1 nex=1 anc=0.0 gp=0.0 sf=0 aff=0 lf=1 core=1 mix=0 bf=private_fdn
+  T: - [-] rank=- sc=- z=- c=- st=- str=- num=- arm=- fdn=- anyex=- anc=- gp=- sf=-
+PFI-c65d4786348333ed ORG_FOUND rec=TRUE rt=MAYBE n=36 rtype=other_unknown ind=0 gov=0 close=36 marg=0.00
+  X: Kollel Vyoel Moshe of Boro Park
+  P: YM-YWHA OF BORO PARK [111630917] sc=0.78 z=1 c=1 st=1 str=0 num=conflict arm=neither fdn=neither ch=neither bo=neither sib=0 anyex=0 nex=0 anc=0.0 gp=0.0 sf=0 aff=0 lf=0 core=0 mix=0 bf=public_charity
+  T: KHAL VYOEL MOSHE OF BORO PARK [204143842] rank=1 sc=0.779999 z=1 c=1 st=1 str=1 num=equal arm=neither fdn=neither anyex=0 anc=0.7 gp=2.4 sf=0
+PFI-c6e32d2eda4b9375 ORG_FOUND rec=FALSE rt=MAYBE n=30 rtype=public_charity ind=0 gov=0 close=3 marg=0.02
+  X: MAS NYC
+  P: SLAM NYC [300690238] sc=0.77 z=0 c=1 st=1 str=0 num=conflict arm=neither fdn=neither ch=neither bo=neither sib=0 anyex=0 nex=0 anc=0.0 gp=0.0 sf=0 aff=0 lf=0 core=0 mix=0 bf=public_charity
+  T: - [-] rank=- sc=- z=- c=- st=- str=- num=- arm=- fdn=- anyex=- anc=- gp=- sf=-
+PFI-c80df1627ae4eefb NO_ORG_UNFINDABLE rec=FALSE rt=MAYBE n=729 rtype=public_charity ind=0 gov=0 close=9 marg=0.02
+  X: PTA COLORADO CONGRESS
+  P: PTA COLORADO CONGRESS [841354113] sc=0.98 z=1 c=1 st=1 str=1 num=equal arm=neither fdn=neither ch=neither bo=both sib=0 anyex=1 nex=667 anc=0.0 gp=0.0 sf=0 aff=0 lf=0 core=1 mix=0 bf=public_charity
+  T: - [-] rank=- sc=- z=- c=- st=- str=- num=- arm=- fdn=- anyex=- anc=- gp=- sf=-
+PFI-c8b68d493f6b7930 ORG_FOUND rec=TRUE rt=MAYBE n=30 rtype=other_unknown ind=0 gov=0 close=1 marg=0.08
+  X: GOODWILL
+  P: GOODWILL FOUNDATION [650901170] sc=0.68 z=0 c=0 st=1 str=0 num=conflict arm=y_only fdn=y_only ch=neither bo=neither sib=0 anyex=1 nex=4 anc=0.0 gp=0.0 sf=0 aff=1 lf=0 core=1 mix=1 bf=public_charity
+  T: GOODWILL INDUSTRIES-SUNCOAST [590718492] rank=22 sc=0.08 z=0 c=0 st=1 str=0 num=conflict arm=neither fdn=neither anyex=0 anc=0 gp=1.9 sf=0
+PFI-c95d083697ba5da9 NO_ORG_NOT_EXEMPT rec=FALSE rt=MAYBE n=1 rtype=foundation_pf ind=0 gov=0 close=1 marg=0.90
+  X: DIAMOND 8
+  P: DIAMOND 8 FOUNDATION [934379136] sc=0.90 z=0 c=0 st=1 str=0 num=conflict arm=y_only fdn=y_only ch=neither bo=neither sib=0 anyex=1 nex=1 anc=0.7 gp=0.0 sf=1 aff=1 lf=0 core=1 mix=0 bf=public_charity
+  T: - [-] rank=- sc=- z=- c=- st=- str=- num=- arm=- fdn=- anyex=- anc=- gp=- sf=-
+PFI-cafad4eef137e0c3 NO_ORG_UNFINDABLE rec=FALSE rt=MAYBE n=30 rtype=public_charity ind=0 gov=0 close=1 marg=0.12
+  X: St Johns Catholic Church Building Fund
+  P: ST JOSEPH CATHOLIC CHURCH [300455224] sc=0.74 z=0 c=1 st=1 str=0 num=conflict arm=x_only fdn=x_only ch=neither bo=neither sib=0 anyex=0 nex=0 anc=0.0 gp=0.0 sf=0 aff=0 lf=0 core=0 mix=0 bf=public_charity
+  T: - [-] rank=- sc=- z=- c=- st=- str=- num=- arm=- fdn=- anyex=- anc=- gp=- sf=-
+PFI-cc6b34a67309d443 ORG_FOUND rec=FALSE rt=NO n=NA rtype=NA ind=NA gov=NA close=- marg=NA
+  X: NA
+  P: - [-] sc=NA z=- c=- st=- str=- num=- arm=- fdn=- ch=- bo=- sib=- anyex=- nex=- anc=NA gp=NA sf=- aff=- lf=- core=- mix=- bf=-
+  T: - [-] rank=- sc=- z=- c=- st=- str=- num=- arm=- fdn=- anyex=- anc=- gp=- sf=-
+PFI-cf54dc6b1b17ecb2 NO_ORG_INDIVIDUAL rec=FALSE rt=MAYBE n=3 rtype=other_unknown ind=0 gov=0 close=2 marg=0.00
+  X: WIELAND FAMILY
+  P: WIELAND FAMILY FOUNDATION [363851047] sc=0.72 z=0 c=0 st=0 str=0 num=conflict arm=y_only fdn=y_only ch=neither bo=neither sib=0 anyex=1 nex=2 anc=0.0 gp=0.0 sf=0 aff=1 lf=0 core=1 mix=0 bf=private_fdn
+  T: - [-] rank=- sc=- z=- c=- st=- str=- num=- arm=- fdn=- anyex=- anc=- gp=- sf=-
+PFI-cfa3fe9f0d66d824 ORG_FOUND rec=FALSE rt=MAYBE n=27 rtype=public_charity ind=0 gov=0 close=2 marg=0.00
+  X: GOLDEN VALLEY HUMANE SOCIETY
+  P: GOLDEN VALLEY HOCKEY ASSOCIATION [411283970] sc=0.74 z=0 c=1 st=1 str=0 num=conflict arm=neither fdn=neither ch=neither bo=neither sib=0 anyex=0 nex=0 anc=0.0 gp=0.0 sf=0 aff=0 lf=1 core=0 mix=0 bf=public_charity
+  T: - [-] rank=- sc=- z=- c=- st=- str=- num=- arm=- fdn=- anyex=- anc=- gp=- sf=-
+PFI-cfb07878802b914f NO_ORG_NOT_EXEMPT rec=FALSE rt=MAYBE n=30 rtype=other_unknown ind=0 gov=1 close=1 marg=0.35
+  X: Sullivan County Division of Planning & Community Development
+  P: SULLIVAN COUNTY SOCIETY FOR THE PREVENTION OF CRUELTY TO ANIMALS [146027998] sc=0.73 z=0 c=0 st=1 str=0 num=conflict arm=neither fdn=neither ch=neither bo=neither sib=0 anyex=0 nex=0 anc=0.0 gp=0.0 sf=0 aff=0 lf=0 core=0 mix=0 bf=public_charity
+  T: - [-] rank=- sc=- z=- c=- st=- str=- num=- arm=- fdn=- anyex=- anc=- gp=- sf=-
+PFI-d23c465855551231 NO_ORG_INDIVIDUAL rec=FALSE rt=MAYBE n=30 rtype=other_unknown ind=0 gov=0 close=9 marg=0.00
+  X: ADAM CROUCH - MICHIGAN STATE UNIVERSITY
+  P: MICHIGAN STATE UNIVERSITY ALUMNI ASSOCIATION [002147682] sc=0.72 z=1 c=0 st=1 str=0 num=y_missing arm=y_only fdn=neither ch=neither bo=y_only sib=1 anyex=0 nex=0 anc=0.0 gp=0.0 sf=0 aff=0 lf=0 core=0 mix=1 bf=missing
+  T: - [-] rank=- sc=- z=- c=- st=- str=- num=- arm=- fdn=- anyex=- anc=- gp=- sf=-
+PFI-d264d1175f569e46 ORG_FOUND rec=TRUE rt=MAYBE n=30 rtype=public_charity ind=0 gov=0 close=2 marg=0.00
+  X: AIR FORCE AID SOCIETY INC
+  P: AIR FORCE AID SOCIETY [530196565] sc=0.96 z=1 c=1 st=1 str=0 num=y_missing arm=neither fdn=neither ch=neither bo=neither sib=0 anyex=1 nex=2 anc=0.0 gp=0.0 sf=0 aff=0 lf=1 core=1 mix=0 bf=public_charity
+  T: AIR FORCE AID SOCIETY [541797281] rank=2 sc=0.96 z=1 c=1 st=1 str=0 num=conflict arm=neither fdn=neither anyex=1 anc=0 gp=0 sf=0
+PFI-d414a640c7551889 NO_ORG_UNFINDABLE rec=FALSE rt=MAYBE n=30 rtype=public_charity ind=0 gov=0 close=5 marg=0.00
+  X: COLORADO CONGRESS OF PARENTS TEACHERS AND STUDENTS
+  P: PTA COLORADO CONGRESS GARFIELD ELEMENTARY COUNCIL [846047952] sc=0.78 z=1 c=1 st=1 str=0 num=y_missing arm=neither fdn=neither ch=y_only bo=y_only sib=1 anyex=0 nex=12 anc=0.0 gp=0.0 sf=0 aff=0 lf=0 core=0 mix=0 bf=missing
+  T: - [-] rank=- sc=- z=- c=- st=- str=- num=- arm=- fdn=- anyex=- anc=- gp=- sf=-
+PFI-d4594b642aef425d ORG_FOUND rec=TRUE rt=MAYBE n=30 rtype=other_unknown ind=0 gov=0 close=1 marg=0.33
+  X: DALLAS SPCA
+  P: DALLAS MISSION FOR LIFE DBA DALLAS LIFE FOUNDATION [752336522] sc=0.71 z=0 c=1 st=1 str=0 num=conflict arm=y_only fdn=y_only ch=neither bo=neither sib=0 anyex=0 nex=0 anc=0.0 gp=0.0 sf=0 aff=0 lf=0 core=0 mix=0 bf=public_charity
+  T: SPCA OF TEXAS [751216660] rank=2 sc=0.38 z=1 c=1 st=1 str=1 num=equal arm=neither fdn=neither anyex=0 anc=0.7 gp=1.1 sf=0
+PFI-d4ba9c5e350b7e7c ORG_FOUND rec=TRUE rt=YES n=30 rtype=public_charity ind=0 gov=0 close=1 marg=0.14
+  X: CONG KEHILATH YAKOV
+  P: CAMP KEHILATH YAKOV [237332842] sc=0.92 z=1 c=1 st=1 str=1 num=equal arm=neither fdn=neither ch=neither bo=neither sib=0 anyex=0 nex=0 anc=0.7 gp=1.1 sf=0 aff=0 lf=0 core=0 mix=0 bf=public_charity
+  T: - [-] rank=- sc=- z=- c=- st=- str=- num=- arm=- fdn=- anyex=- anc=- gp=- sf=-
+PFI-d4d55b1efdf6ccad ORG_FOUND rec=FALSE rt=MAYBE n=6 rtype=public_charity ind=0 gov=0 close=2 marg=0.00
+  X: ST JOSEPH VILLA FOUNDATION
+  P: ST JOSEPH VILLA FOUNDATION [222853394] sc=0.72 z=0 c=0 st=0 str=0 num=y_missing arm=both fdn=both ch=neither bo=neither sib=0 anyex=1 nex=2 anc=0.0 gp=0.0 sf=0 aff=0 lf=0 core=1 mix=0 bf=missing
+  T: - [-] rank=- sc=- z=- c=- st=- str=- num=- arm=- fdn=- anyex=- anc=- gp=- sf=-
+PFI-d55068e803756e2a ORG_FOUND rec=TRUE rt=MAYBE n=45 rtype=public_charity ind=0 gov=0 close=1 marg=0.22
+  X: HEAL INC
+  P: HORSEPOWER EQUINE ASSISTED LEARNING FOUNDATION [471482337] sc=0.82 z=0 c=0 st=1 str=0 num=conflict arm=y_only fdn=y_only ch=neither bo=neither sib=0 anyex=0 nex=25 anc=0.0 gp=0.0 sf=0 aff=1 lf=1 core=0 mix=0 bf=public_charity
+  T: HEAL [262946288] rank=6 sc=0.6 z=0 c=0 st=0 str=0 num=conflict arm=neither fdn=neither anyex=1 anc=0 gp=0 sf=0
+PFI-d5e9a4ddc0dd8116 NO_ORG_NOT_EXEMPT rec=FALSE rt=MAYBE n=30 rtype=other_unknown ind=0 gov=0 close=2 marg=0.00
+  X: WAKULLA COUNTY SCHOOL BOARD
+  P: WAKULLA SPRINGS CHRISTIAN SCHOOL [452849148] sc=0.87 z=1 c=1 st=1 str=0 num=conflict arm=neither fdn=neither ch=neither bo=neither sib=0 anyex=0 nex=0 anc=0.0 gp=0.0 sf=0 aff=0 lf=0 core=0 mix=0 bf=public_charity
+  T: - [-] rank=- sc=- z=- c=- st=- str=- num=- arm=- fdn=- anyex=- anc=- gp=- sf=-
+PFI-d6d2ca47b182fb3d ORG_FOUND rec=FALSE rt=MAYBE n=4 rtype=other_unknown ind=0 gov=0 close=2 marg=0.00
+  X: Campus Church
+  P: CAMPUS CHURCH [272783071] sc=0.72 z=0 c=0 st=0 str=0 num=conflict arm=neither fdn=neither ch=neither bo=neither sib=0 anyex=1 nex=2 anc=0.0 gp=0.0 sf=0 aff=0 lf=0 core=1 mix=0 bf=public_charity
+  T: - [-] rank=- sc=- z=- c=- st=- str=- num=- arm=- fdn=- anyex=- anc=- gp=- sf=-
+PFI-d7112df69ebdfbaa ORG_FOUND rec=TRUE rt=MAYBE n=30 rtype=other_unknown ind=0 gov=0 close=5 marg=0.01
+  X: SPACE COAST SYMPHONY
+  P: SPACE COAST RECOVERY [237061960] sc=0.76 z=1 c=1 st=1 str=0 num=conflict arm=neither fdn=neither ch=neither bo=neither sib=0 anyex=0 nex=0 anc=0.0 gp=0.0 sf=0 aff=0 lf=0 core=0 mix=0 bf=public_charity
+  T: SPACE COAST SYMPHONY ORCHESTRA [270197064] rank=2 sc=0.753333333333333 z=0 c=1 st=1 str=0 num=conflict arm=neither fdn=neither anyex=0 anc=0 gp=0 sf=0
+PFI-d9860a6d74f899fb ORG_FOUND rec=FALSE rt=MAYBE n=2 rtype=public_charity ind=0 gov=0 close=1 marg=0.12
+  X: ADDF
+  P: ADDF [873255841] sc=0.72 z=0 c=0 st=0 str=0 num=conflict arm=neither fdn=neither ch=neither bo=neither sib=0 anyex=1 nex=1 anc=0.0 gp=0.0 sf=0 aff=0 lf=0 core=1 mix=0 bf=public_charity
+  T: - [-] rank=- sc=- z=- c=- st=- str=- num=- arm=- fdn=- anyex=- anc=- gp=- sf=-
+PFI-debb00c15ecd7300 ORG_FOUND rec=TRUE rt=MAYBE n=6 rtype=public_charity ind=0 gov=0 close=1 marg=0.06
+  X: ACLU FOUNDATION
+  P: AMERICAN CIVIL LIBERTIES UNION [540345509] sc=0.78 z=1 c=1 st=1 str=0 num=conflict arm=x_only fdn=x_only ch=neither bo=neither sib=0 anyex=0 nex=2 anc=0.0 gp=0.0 sf=0 aff=0 lf=0 core=0 mix=0 bf=not_c3
+  T: ACLU FOUNDATION OF VIRGINIA [521283242] rank=4 sc=0.36 z=1 c=1 st=1 str=0 num=conflict arm=x_only fdn=both anyex=0 anc=1.1 gp=0.7 sf=1
+PFI-dede118cc7695bac NO_ORG_NOT_EXEMPT rec=FALSE rt=MAYBE n=30 rtype=public_charity ind=0 gov=0 close=6 marg=0.02
+  X: THE UNIVERSITY OF ARIZONA
+  P: UNIVERSITY OF ARIZONA ALUMNI ASSOCIATION [866052716] sc=0.93 z=1 c=1 st=1 str=0 num=conflict arm=y_only fdn=x_only ch=neither bo=y_only sib=1 anyex=0 nex=1 anc=0.0 gp=0.0 sf=0 aff=0 lf=0 core=1 mix=0 bf=public_charity
+  T: - [-] rank=- sc=- z=- c=- st=- str=- num=- arm=- fdn=- anyex=- anc=- gp=- sf=-
+PFI-dedeecf19a59d56c NO_ORG_NOT_EXEMPT rec=FALSE rt=MAYBE n=9 rtype=other_unknown ind=0 gov=0 close=1 marg=0.21
+  X: OMAHA NORTH HIGH SCHOOL
+  P: OMAHA NORTH HIGH SCHOOL FOUNDATION [470762209] sc=0.98 z=1 c=1 st=1 str=1 num=equal arm=y_only fdn=y_only ch=neither bo=neither sib=0 anyex=1 nex=1 anc=1.1 gp=1.4 sf=0 aff=1 lf=0 core=1 mix=0 bf=public_charity
+  T: - [-] rank=- sc=- z=- c=- st=- str=- num=- arm=- fdn=- anyex=- anc=- gp=- sf=-
+PFI-e13012a1cb811123 ORG_FOUND rec=FALSE rt=MAYBE n=30 rtype=public_charity ind=0 gov=0 close=1 marg=0.14
+  X: SEPHARDIC PRESS
+  P: SEPHARDIC INSTITUTE [112170961] sc=0.74 z=0 c=1 st=1 str=0 num=conflict arm=neither fdn=neither ch=neither bo=neither sib=0 anyex=0 nex=0 anc=0.0 gp=0.7 sf=0 aff=0 lf=0 core=0 mix=0 bf=public_charity
+  T: - [-] rank=- sc=- z=- c=- st=- str=- num=- arm=- fdn=- anyex=- anc=- gp=- sf=-
+PFI-e247eb8a25dd1f48 ORG_FOUND rec=FALSE rt=MAYBE n=30 rtype=public_charity ind=0 gov=0 close=1 marg=0.42
+  X: NJ ASSOC OF DEAF BLIND
+  P: NEW JERSEY ASSOCIATION OF THE DEAF BLIND HOUSING [222529498] sc=0.78 z=1 c=1 st=1 str=0 num=conflict arm=neither fdn=neither ch=neither bo=neither sib=0 anyex=0 nex=0 anc=0.0 gp=0.0 sf=0 aff=0 lf=0 core=0 mix=0 bf=public_charity
+  T: - [-] rank=- sc=- z=- c=- st=- str=- num=- arm=- fdn=- anyex=- anc=- gp=- sf=-
+PFI-e30c54c4a8370f18 ORG_FOUND rec=TRUE rt=MAYBE n=30 rtype=other_unknown ind=0 gov=0 close=1 marg=0.34
+  X: BRISTOL BOYS & GIRLS CLUB BRISTOL BOYS & GIRLS CLUB
+  P: BOYS & GIRLS CLUB AND FAMILY CENTER OF BRISTOL [462815504] sc=0.72 z=1 c=1 st=1 str=0 num=conflict arm=neither fdn=neither ch=neither bo=neither sib=0 anyex=0 nex=0 anc=0.7 gp=0.7 sf=0 aff=0 lf=0 core=0 mix=0 bf=public_charity
+  T: BRISTOL BGC ASSOCIATION [060646556] rank=2 sc=0.38 z=1 c=1 st=1 str=1 num=equal arm=neither fdn=neither anyex=0 anc=0.7 gp=1.1 sf=0
+PFI-e8533c86d2b25e83 ORG_FOUND rec=TRUE rt=MAYBE n=30 rtype=public_charity ind=0 gov=0 close=2 marg=0.00
+  X: THE UNITED WAY OF CENTRAL MARYLAND INC
+  P: THE UNITED WAY OF CENTRAL MARYLAND [237036178] sc=0.90 z=0 c=1 st=1 str=0 num=y_missing arm=neither fdn=neither ch=neither bo=neither sib=0 anyex=1 nex=2 anc=0.0 gp=0.0 sf=0 aff=0 lf=0 core=1 mix=0 bf=missing
+  T: THE UNITED WAY OF CENTRAL MARYLAND [520591543] rank=2 sc=0.9 z=0 c=1 st=1 str=0 num=conflict arm=neither fdn=neither anyex=1 anc=0.7 gp=1.1 sf=0
+PFI-e936f4e0f2f2ac53 ORG_FOUND rec=TRUE rt=MAYBE n=30 rtype=public_charity ind=0 gov=0 close=2 marg=0.03
+  X: UNIVERSITY CITY EDUCATION FOUNDATION
+  P: UNIVERSITY CITY EAST [431883877] sc=0.90 z=1 c=0 st=1 str=0 num=conflict arm=x_only fdn=x_only ch=neither bo=neither sib=0 anyex=0 nex=0 anc=0.0 gp=0.0 sf=0 aff=0 lf=0 core=0 mix=0 bf=public_charity
+  T: UNIVERSITY CITY PUBLIC SCHOOLS EDUCATION FOUNDATION [431748519] rank=4 sc=0.74 z=1 c=0 st=1 str=1 num=equal arm=both fdn=both anyex=0 anc=0.7 gp=0.7 sf=0
+PFI-e9a03c5de5d349cf ORG_FOUND rec=TRUE rt=MAYBE n=30 rtype=other_unknown ind=0 gov=0 close=2 marg=0.00
+  X: MAKE A WISH FOUNDATION
+  P: MAKE-A-WISH [222484191] sc=0.72 z=0 c=0 st=0 str=0 num=y_missing arm=x_only fdn=x_only ch=neither bo=neither sib=0 anyex=1 nex=2 anc=0.0 gp=0.0 sf=0 aff=0 lf=0 core=1 mix=0 bf=missing
+  T: MAKE A WISH FOUNDATION OF EASTERN NORTH CAROLINA [581792140] rank=25 sc=0.08 z=0 c=0 st=1 str=0 num=conflict arm=x_only fdn=both anyex=0 anc=0.7 gp=0.7 sf=0
+PFI-ea44cb3a53cb4908 ORG_FOUND rec=TRUE rt=MAYBE n=30 rtype=other_unknown ind=0 gov=0 close=23 marg=0.01
+  X: Wisconsin Evangelical Lutheran Synod - Wisconsin L
+  P: WISCONSIN EVANGELICAL LUTHERAN SYNOD [260066049] sc=0.77 z=0 c=1 st=1 str=0 num=conflict arm=neither fdn=neither ch=neither bo=neither sib=0 anyex=0 nex=0 anc=0.0 gp=0.0 sf=0 aff=0 lf=0 core=0 mix=0 bf=public_charity
+  T: - [-] rank=- sc=- z=- c=- st=- str=- num=- arm=- fdn=- anyex=- anc=- gp=- sf=-
+PFI-ea62be1d952d40a9 NO_ORG_INDIVIDUAL rec=FALSE rt=MAYBE n=30 rtype=individual ind=1 gov=0 close=5 marg=0.00
+  X: Sarah Fine - University of Missouri
+  P: UNIVERSITY OF MISSOURI ALUMNI ASSN [430621788] sc=0.72 z=1 c=1 st=1 str=0 num=conflict arm=neither fdn=neither ch=neither bo=y_only sib=1 anyex=0 nex=0 anc=0.0 gp=0.0 sf=0 aff=0 lf=0 core=0 mix=0 bf=public_charity
+  T: - [-] rank=- sc=- z=- c=- st=- str=- num=- arm=- fdn=- anyex=- anc=- gp=- sf=-
+PFI-eb1e8e4cff5ecd38 NO_ORG_NOT_EXEMPT rec=FALSE rt=MAYBE n=30 rtype=other_unknown ind=0 gov=1 close=2 marg=0.01
+  X: DARTMOUTH HIGH SCHOOL
+  P: DARTMOUTH HIGH SCHOOL ALUMNI ASSOCIATION [821958273] sc=0.91 z=1 c=0 st=1 str=0 num=conflict arm=y_only fdn=neither ch=neither bo=y_only sib=1 anyex=0 nex=0 anc=0.0 gp=0.0 sf=0 aff=0 lf=0 core=1 mix=0 bf=public_charity
+  T: - [-] rank=- sc=- z=- c=- st=- str=- num=- arm=- fdn=- anyex=- anc=- gp=- sf=-
+PFI-ec1886103653ce50 NO_ORG_NOT_EXEMPT rec=FALSE rt=MAYBE n=30 rtype=public_charity ind=0 gov=0 close=7 marg=0.00
+  X: Public Arts Commission Westfield NJ
+  P: UNITED FUND OF WESTFIELD NJ [221616758] sc=0.78 z=1 c=1 st=1 str=0 num=conflict arm=neither fdn=y_only ch=neither bo=neither sib=0 anyex=0 nex=0 anc=0.0 gp=1.4 sf=0 aff=0 lf=0 core=0 mix=0 bf=public_charity
+  T: - [-] rank=- sc=- z=- c=- st=- str=- num=- arm=- fdn=- anyex=- anc=- gp=- sf=-
+PFI-ec5f5e8face82990 ORG_FOUND rec=TRUE rt=MAYBE n=48 rtype=public_charity ind=0 gov=0 close=5 marg=0.01
+  X: ST VINCENT DE PAUL SOCIETY
+  P: DISTRICT OF EVANSVILLE OF THE SOCIETY OF ST VINCENT DE PAUL [264393071] sc=0.68 z=0 c=0 st=1 str=0 num=conflict arm=neither fdn=neither ch=y_only bo=neither sib=0 anyex=0 nex=28 anc=0.0 gp=0.0 sf=0 aff=0 lf=0 core=0 mix=0 bf=public_charity
+  T: - [-] rank=- sc=- z=- c=- st=- str=- num=- arm=- fdn=- anyex=- anc=- gp=- sf=-
+PFI-ec82c64c62ec538c ORG_FOUND rec=TRUE rt=MAYBE n=30 rtype=public_charity ind=0 gov=0 close=4 marg=0.01
+  X: Ohio Health Foundation
+  P: OHIOHEALTH [311763100] sc=0.96 z=1 c=1 st=1 str=1 num=equal arm=x_only fdn=x_only ch=neither bo=neither sib=0 anyex=0 nex=0 anc=0.0 gp=0.0 sf=0 aff=0 lf=0 core=0 mix=0 bf=public_charity
+  T: OHIOHEALTH FOUNDATION INC [237446919] rank=1 sc=0.969090909090909 z=1 c=1 st=1 str=1 num=equal arm=x_only fdn=both anyex=0 anc=0 gp=0 sf=0
+PFI-ed86c9cbe8319790 ORG_FOUND rec=FALSE rt=MAYBE n=30 rtype=public_charity ind=0 gov=0 close=3 marg=0.00
+  X: YOUTH ACTIVITY CENTER
+  P: YOUTH ACTIVITY CENTER [237252859] sc=0.72 z=0 c=0 st=0 str=0 num=y_missing arm=neither fdn=neither ch=neither bo=neither sib=0 anyex=1 nex=3 anc=0.0 gp=0.0 sf=0 aff=0 lf=0 core=1 mix=0 bf=missing
+  T: - [-] rank=- sc=- z=- c=- st=- str=- num=- arm=- fdn=- anyex=- anc=- gp=- sf=-
+PFI-eeaeb026bfa1bbcb ORG_FOUND rec=TRUE rt=MAYBE n=30 rtype=nonprofit_other ind=0 gov=0 close=2 marg=0.00
+  X: COLUMBIA UNIVERSITY ATHLETIC DEPARTMENT
+  P: TRUSTEES OF COLUMBIA UNIVERSITY IN THE CITY OF NEW YORK [542147165] sc=0.74 z=0 c=1 st=1 str=0 num=conflict arm=neither fdn=neither ch=x_only bo=neither sib=0 anyex=0 nex=0 anc=0.0 gp=0.0 sf=0 aff=0 lf=0 core=0 mix=0 bf=public_charity
+  T: COLUMBIA UNIVERSITY COLUMBIA BUSINESS SCHOOL [135598093] rank=14 sc=0.22 z=0 c=1 st=1 str=0 num=conflict arm=neither fdn=neither anyex=0 anc=0 gp=3.5 sf=0
+PFI-ef461d109b851d56 ORG_FOUND rec=TRUE rt=MAYBE n=30 rtype=other_unknown ind=0 gov=0 close=4 marg=0.00
+  X: GREATER WINDHAM REGION TEN-YEAR PLAN TO END HOMELESSNESS
+  P: WINDHAM REGION CHAMBER OF COMMERCE FOUNDATION [060591400] sc=0.78 z=1 c=1 st=1 str=0 num=conflict arm=y_only fdn=y_only ch=neither bo=neither sib=0 anyex=0 nex=0 anc=0.0 gp=0.0 sf=0 aff=0 lf=0 core=0 mix=0 bf=not_c3
+  T: WINDHAM REGIONAL COMMUNITY COUNCIL [060990205] rank=5 sc=0.38 z=1 c=1 st=1 str=1 num=equal arm=neither fdn=neither anyex=0 anc=0 gp=0 sf=0
+PFI-f07428a9f1d82c68 ORG_FOUND rec=TRUE rt=MAYBE n=3 rtype=public_charity ind=0 gov=0 close=3 marg=0.00
+  X: THE MORRIS MUSEUM INC
+  P: THE MORRIS MUSEUM FOUNDATION [223087290] sc=0.98 z=1 c=1 st=1 str=0 num=equal arm=y_only fdn=y_only ch=neither bo=neither sib=0 anyex=1 nex=2 anc=0.0 gp=0.0 sf=0 aff=1 lf=1 core=1 mix=1 bf=public_charity
+  T: MORRIS MUSEUM [221514241] rank=1 sc=0.98 z=1 c=1 st=1 str=0 num=equal arm=neither fdn=neither anyex=1 anc=0 gp=0 sf=0
+PFI-f274d333b70289f9 ORG_FOUND rec=TRUE rt=MAYBE n=30 rtype=public_charity ind=0 gov=0 close=2 marg=0.00
+  X: Neighborhood Center of South Lake
+  P: FRIENDS OF SOUTH LAKE ATHLETICS [852844320] sc=0.72 z=1 c=1 st=1 str=0 num=conflict arm=y_only fdn=neither ch=neither bo=neither sib=0 anyex=0 nex=0 anc=0.0 gp=0.0 sf=0 aff=0 lf=0 core=0 mix=0 bf=public_charity
+  T: FEED AND INSTRUCT THE HUNGRY NEIGHBORHOOD CENTER [593112851] rank=4 sc=0.38 z=1 c=1 st=1 str=0 num=equal arm=neither fdn=neither anyex=0 anc=1.1 gp=2.1 sf=0
+PFI-f479a60ffbf6ec38 ORG_FOUND rec=FALSE rt=MAYBE n=4 rtype=other_unknown ind=0 gov=0 close=2 marg=0.00
+  X: CHABAD HOUSE
+  P: CHABAD HOUSE [200541723] sc=0.72 z=0 c=0 st=0 str=0 num=conflict arm=neither fdn=neither ch=neither bo=neither sib=0 anyex=1 nex=2 anc=0.0 gp=0.0 sf=0 aff=0 lf=0 core=1 mix=0 bf=public_charity
+  T: - [-] rank=- sc=- z=- c=- st=- str=- num=- arm=- fdn=- anyex=- anc=- gp=- sf=-
+PFI-f533184c29014805 ORG_FOUND rec=TRUE rt=MAYBE n=30 rtype=nonprofit_other ind=0 gov=0 close=1 marg=0.49
+  X: AMERICAN FRIENDS ISRAEL PHILHARMONIC ORCHESTRA
+  P: AMERICAN FRIENDS OF THE ROYAL PHILHARMONIC ORCHESTRA [980059382] sc=0.71 z=0 c=1 st=1 str=0 num=conflict arm=neither fdn=neither ch=neither bo=neither sib=0 anyex=0 nex=0 anc=0.0 gp=0.0 sf=0 aff=0 lf=0 core=0 mix=0 bf=public_charity
+  T: AMERICAN FRIENDS OF THE ISRAEL PHILHARMONIC [237183563] rank=10 sc=0.22 z=0 c=1 st=1 str=0 num=conflict arm=neither fdn=neither anyex=0 anc=0 gp=1.4 sf=0
+PFI-f7d87ffacce097de NO_ORG_UNFINDABLE rec=FALSE rt=MAYBE n=7586 rtype=public_charity ind=0 gov=0 close=7 marg=0.02
+  X: PTA CALIFORNIA CONGRESS OF PARENTS TEACHERS & STUDENTS INC
+  P: PTA CALIFORNIA CONGRESS OF PARENTS TEACHERS & STUDENTS [330419598] sc=0.98 z=1 c=1 st=1 str=1 num=equal arm=neither fdn=neither ch=neither bo=both sib=0 anyex=1 nex=7385 anc=0.0 gp=0.0 sf=0 aff=0 lf=0 core=1 mix=0 bf=public_charity
+  T: - [-] rank=- sc=- z=- c=- st=- str=- num=- arm=- fdn=- anyex=- anc=- gp=- sf=-
+PFI-f7fe74c30dcd492a ORG_FOUND rec=FALSE rt=MAYBE n=30 rtype=public_charity ind=0 gov=0 close=3 marg=0.00
+  X: FIRST PRESBYTERIAN CHURCH OF ARLINGTON HEIGHTS
+  P: CHRISTIAN CHURCH OF ARLINGTON HEIGHTS [362495295] sc=0.76 z=1 c=0 st=1 str=0 num=conflict arm=neither fdn=neither ch=neither bo=neither sib=0 anyex=0 nex=0 anc=0.0 gp=0.0 sf=0 aff=0 lf=0 core=0 mix=0 bf=public_charity
+  T: - [-] rank=- sc=- z=- c=- st=- str=- num=- arm=- fdn=- anyex=- anc=- gp=- sf=-
+PFI-f9701aceb1a188bc NO_ORG_UNFINDABLE rec=FALSE rt=MAYBE n=30 rtype=other_unknown ind=0 gov=0 close=2 marg=0.00
+  X: FIRST BAPTIST CHURCH CLAYTON
+  P: FIRST BAPTIST CHURCH CREEDMOOR [561322780] sc=0.74 z=0 c=0 st=1 str=0 num=conflict arm=neither fdn=neither ch=neither bo=neither sib=0 anyex=0 nex=0 anc=0.0 gp=0.0 sf=0 aff=0 lf=0 core=0 mix=0 bf=public_charity
+  T: - [-] rank=- sc=- z=- c=- st=- str=- num=- arm=- fdn=- anyex=- anc=- gp=- sf=-
+PFI-fb034479e216fcee ORG_FOUND rec=TRUE rt=MAYBE n=30 rtype=public_charity ind=0 gov=0 close=28 marg=0.00
+  X: Kershaw County Free Clinic
+  P: HOSPITAL AUXILIARY OF KERSHAW COUNTY [002210353] sc=0.78 z=1 c=1 st=1 str=0 num=y_missing arm=neither fdn=neither ch=neither bo=neither sib=1 anyex=0 nex=0 anc=0.0 gp=0.0 sf=0 aff=0 lf=0 core=0 mix=0 bf=missing
+  T: - [-] rank=- sc=- z=- c=- st=- str=- num=- arm=- fdn=- anyex=- anc=- gp=- sf=-
+PFI-fb24d9ab89c9c45e ORG_FOUND rec=FALSE rt=MAYBE n=12019 rtype=foundation_pf ind=0 gov=0 close=31 marg=0.00
+  X: AMERICAN LEGION
+  P: AMERICAN LEGION [160434045] sc=0.82 z=0 c=0 st=1 str=0 num=x_missing arm=neither fdn=neither ch=neither bo=neither sib=0 anyex=1 nex=12009 anc=0.0 gp=0.0 sf=0 aff=0 lf=0 core=1 mix=1 bf=not_c3
+  T: - [-] rank=- sc=- z=- c=- st=- str=- num=- arm=- fdn=- anyex=- anc=- gp=- sf=-
+PFI-fb3471eb8336aff0 NO_ORG_UNFINDABLE rec=FALSE rt=MAYBE n=1821 rtype=public_charity ind=0 gov=0 close=11 marg=0.02
+  X: PTA GEORGIA CONGRESS
+  P: PTA GEORGIA CONGRESS [582137067] sc=0.98 z=1 c=1 st=1 str=1 num=equal arm=neither fdn=neither ch=neither bo=both sib=0 anyex=1 nex=1488 anc=0.0 gp=0.0 sf=0 aff=0 lf=0 core=1 mix=0 bf=public_charity
+  T: - [-] rank=- sc=- z=- c=- st=- str=- num=- arm=- fdn=- anyex=- anc=- gp=- sf=-
+PFI-fb4e7e8ede85e77b NO_ORG_NOT_EXEMPT rec=FALSE rt=MAYBE n=30 rtype=public_charity ind=0 gov=1 close=1 marg=0.09
+  X: CONESTOGA VALLEY SCHOOL DISTRICT
+  P: CONESTOGA VALLEY COALITION [263033602] sc=0.87 z=1 c=1 st=1 str=0 num=conflict arm=neither fdn=neither ch=x_only bo=neither sib=0 anyex=0 nex=0 anc=0.0 gp=0.0 sf=0 aff=0 lf=0 core=0 mix=0 bf=public_charity
+  T: - [-] rank=- sc=- z=- c=- st=- str=- num=- arm=- fdn=- anyex=- anc=- gp=- sf=-
+PFI-fc694b9ca909cbce ORG_FOUND rec=TRUE rt=MAYBE n=4 rtype=public_charity ind=0 gov=0 close=1 marg=0.42
+  X: UNICEF USA
+  P: UNICEF USA IMPACT FUND FOR CHILDREN [203287404] sc=0.78 z=1 c=0 st=1 str=0 num=conflict arm=neither fdn=y_only ch=neither bo=neither sib=0 anyex=0 nex=0 anc=0.0 gp=0.0 sf=0 aff=0 lf=0 core=0 mix=0 bf=public_charity
+  T: UNITED STATES FUND FOR UNICEF [131760110] rank=2 sc=0.36 z=1 c=0 st=1 str=0 num=conflict arm=neither fdn=y_only anyex=0 anc=0 gp=0 sf=0
+PFI-fc6b80f3b7119fd0 NO_ORG_NOT_EXEMPT rec=FALSE rt=MAYBE n=6 rtype=nonprofit_other ind=0 gov=0 close=1 marg=0.64
+  X: JEWISH STUDENT UNION
+  P: JEWISH STUDENT UNION [205347204] sc=0.72 z=0 c=0 st=0 str=0 num=conflict arm=neither fdn=neither ch=neither bo=neither sib=0 anyex=1 nex=1 anc=0.0 gp=0.0 sf=0 aff=0 lf=0 core=1 mix=0 bf=public_charity
+  T: - [-] rank=- sc=- z=- c=- st=- str=- num=- arm=- fdn=- anyex=- anc=- gp=- sf=-
+PFI-fc9f23e02de11981 ORG_FOUND rec=FALSE rt=MAYBE n=3 rtype=other_unknown ind=0 gov=0 close=3 marg=0.00
+  X: NATIONAL DIABETES ASSOCIATION
+  P: NATIONAL DIABETES ASSOCIATION [300028263] sc=0.72 z=0 c=0 st=0 str=0 num=conflict arm=neither fdn=neither ch=neither bo=neither sib=0 anyex=1 nex=3 anc=0.0 gp=0.0 sf=0 aff=0 lf=0 core=1 mix=0 bf=public_charity
+  T: - [-] rank=- sc=- z=- c=- st=- str=- num=- arm=- fdn=- anyex=- anc=- gp=- sf=-
+PFI-fd0643d343122612 NO_ORG_NOT_EXEMPT rec=FALSE rt=MAYBE n=30 rtype=public_charity ind=0 gov=0 close=6 marg=0.00
+  X: SIEGEL ELEMENTARY SCHOOL
+  P: SIEGEL HIGH SCHOOL SOFTBALL [061707108] sc=0.78 z=1 c=1 st=1 str=0 num=conflict arm=neither fdn=neither ch=neither bo=neither sib=0 anyex=0 nex=0 anc=0.0 gp=0.0 sf=0 aff=0 lf=0 core=0 mix=0 bf=public_charity
+  T: - [-] rank=- sc=- z=- c=- st=- str=- num=- arm=- fdn=- anyex=- anc=- gp=- sf=-
+PFI-fd53290514d8fd69 ORG_FOUND rec=FALSE rt=MAYBE n=30 rtype=public_charity ind=0 gov=0 close=3 marg=0.00
+  X: KHAL CHASIDEI CHERNOBYL
+  P: KHAL CHASIDEI BELZ MACHNOVKE OF BORO PARK [272821136] sc=0.78 z=1 c=1 st=1 str=0 num=conflict arm=neither fdn=neither ch=neither bo=neither sib=0 anyex=0 nex=0 anc=0.0 gp=0.0 sf=0 aff=0 lf=0 core=0 mix=0 bf=public_charity
+  T: - [-] rank=- sc=- z=- c=- st=- str=- num=- arm=- fdn=- anyex=- anc=- gp=- sf=-
+PFI-fddea9482ad43993 ORG_FOUND rec=FALSE rt=MAYBE n=30 rtype=public_charity ind=0 gov=0 close=1 marg=0.36
+  X: Catholic Center at Northeastern University
+  P: CHABAD AT NORTHEASTERN UNIVERSITY [465679994] sc=0.72 z=1 c=1 st=1 str=0 num=conflict arm=neither fdn=neither ch=neither bo=neither sib=0 anyex=0 nex=0 anc=0.0 gp=0.0 sf=0 aff=0 lf=0 core=0 mix=0 bf=public_charity
+  T: - [-] rank=- sc=- z=- c=- st=- str=- num=- arm=- fdn=- anyex=- anc=- gp=- sf=-
+PFI-ff1d00c89db19ab4 ORG_FOUND rec=FALSE rt=MAYBE n=42 rtype=public_charity ind=0 gov=0 close=2 marg=0.04
+  X: TARRANT COUNTY COMM FOUNDATION
+  P: TARRANT COUNTY MASTER GARDENER ASSOCIATION [752642731] sc=0.91 z=1 c=1 st=1 str=0 num=conflict arm=x_only fdn=x_only ch=neither bo=neither sib=0 anyex=0 nex=0 anc=0.0 gp=0.0 sf=0 aff=0 lf=1 core=0 mix=0 bf=public_charity
+  T: - [-] rank=- sc=- z=- c=- st=- str=- num=- arm=- fdn=- anyex=- anc=- gp=- sf=-

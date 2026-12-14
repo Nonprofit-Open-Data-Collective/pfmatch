@@ -149,3 +149,13 @@ data-dev/round-b2-topup-key/*
 data-dev/round-b2-topup-labelled/*
 !data-dev/round-b2-topup-labelled/*.csv
 data-dev/round-b2-topup-labelled/*-limit[0-9]*.csv
+
+# ... and the model lab (dev/REFINEMENT-LAB-FRAMEWORK.md): its code, plans,
+# reports and small result tables are the record of an experiment, so they are
+# tracked; the candidate tables, caches and model objects regenerate from
+# 00-foundation/01-match.R + build.R and are not.
+!data-dev/model-lab
+data-dev/model-lab/**/*.rds
+data-dev/model-lab/**/cache/
+data-dev/model-lab/**/*.model
+data-dev/model-lab/**/oof_*.csv

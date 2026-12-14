@@ -21,6 +21,8 @@ tab <- function(d, ...) knitr::kable(d, format = "html", ...)
 #   dev/ADJ-EXP-RESULTS.log  clearance, from a 68-case simple random draw
 #   dev/ADJ-CAL-RESULTS.log  quality, from 200 hand-adjudicated cases
 #   dev/ADJ-EXP-ABLATION.log the search ablation
+#   data-dev/model-lab/      the promote head: 06-holdout/HOLDOUT-RESULTS.csv,
+#                            07-holdout2/HOLDOUT2-RESULTS.csv, 08-round3/TRAIN3-OOF.csv
 # Embedded as literals so this vignette builds without the reference, a
 # cascade run, or an API key. Regenerate with dev/adjudicate-0*.R.
 
@@ -68,6 +70,19 @@ abl_tbl <- data.frame(
   p = c("< 0.0001", "0.039", "0.0019"),
   reading = c("deep is better", "search is WORSE", "deep + search is better"),
   stringsAsFactors = FALSE)
+
+promote_tbl <- data.frame(
+  system   = c("the cascade's own YES",
+               "round-2 model, re-pick allowed", "round-2 model, keep the pick",
+               "round-3 model without truncation features",
+               "round-3 model, re-pick allowed", "round-3 model, keep the pick"),
+  trained  = c("--", "435", "435", "621", "621", "621"),
+  holdout  = c("2", "1", "1", "2", "2", "2"),
+  accepted = c("8", "75", "57", "57", "52", "49"),
+  wrong    = c("2", "9", "5", "3", "1", "1"),
+  precision = c("75.0%", "88.0%", "91.2%", "94.7%", "98.1%", "98.0%"),
+  err_upper = c("60.0%", "20.0%", "17.6%", "13.0%", "8.8%", "9.3%"),
+  stringsAsFactors = FALSE)
 ```
 
 ## The tier this is about
@@ -85,8 +100,11 @@ could not choose, and `dev/ADJUDICATION-PLAN.md` records two separate attempts
 to accept the tier automatically, both of which failed. The second measured
 **72% precision** on 200 cases after the first had measured 100% on 18.
 
-So the 22 points between 62.74% and 84.73% are recoverable only by review, and
-the question is what kind of reviewer is worth paying for.
+So the 22 points between 62.74% and 84.73% were thought to be recoverable only
+by review, and most of this vignette asks what kind of reviewer is worth paying
+for. A third attempt at automatic acceptance, a trained model with a fixed
+threshold, held its precision on a locked holdout; it is described in
+[A model that accepts part of the tier](#a-model-that-accepts-part-of-the-tier).
 
 ## What a reviewer is given
 
@@ -190,6 +208,172 @@ strictly worse and strictly dearer. Whether the last 1.5 points are worth
 going from cost 7 to cost 44 depends on what an uncleared MAYBE costs
 downstream, which is a judgement this vignette cannot make for you.
 
+## A model that accepts part of the tier
+
+The model lab (`data-dev/model-lab/`, design in npmatch's
+`dev/REFINEMENT-LAB-FRAMEWORK.md`) trained a gradient-boosted model on every
+candidate pair of labelled MAYBE identities, 182 features each: name,
+address, place, the funder's other grants, the candidate's own filed text and
+size. For each identity the model scores every candidate; an identity is
+accepted when the top score clears a threshold, set once on the training
+labels so that 95% of what it accepts is right. Two guards come with it:
+
+* **Truncation.** Filed names are often cut at 30 to 40 characters
+  (`... HEALTH SERVICES FOUN`, `... ALUMNI ASSOCIA`). Seven features mark a
+  candidate whose name completes the cut word; without them the model
+  preferred the candidate that simply lacks the word (the hospital, not its
+  foundation).
+* **A person in care of a school.** `JANE DOE C/O LORAS COLLEGE` is a
+  scholarship to a person, so it is never accepted, whatever the score.
+
+Each version was tested once on a fresh draw that no part of it had seen, with
+its threshold frozen beforehand. The draws are stratified by tier, pass and
+purpose, and labelled by Opus 5.5 with web search under
+`dev/TRUTH-LABELING-PROTOCOL.md`; cases the labeller left `UNRESOLVED` are
+dropped (12 and 15 of 200).
+
+```{r}
+tab(promote_tbl, col.names = c("system", "training identities", "holdout",
+                               "accepted", "wrong", "precision",
+                               "error, 95% upper bound"))
+```
+
+The round-2 model failed: at 88% on holdout 1 it was not packaged. Its errors
+were mostly truncated names and a person in care of a college. Both guards
+were added for round 3, and the model was retrained on 621 identities. On
+holdout 2 it accepted **52 of 185 identities with one error, 98.1%**.
+
+* **The one error is not an error under the project's convention.** The
+  grant was to `SOUTHERN REGIONAL TECHNICAL COLLEGE`, a public college, and
+  the model accepted the college's foundation. The labeller called that
+  not-exempt with no match. The project has since settled that a gift to a
+  public body links to its support organisation (see below), so the
+  foundation is the right answer and holdout 2 has **no wrong
+  acceptances (0 of 52; error up to 5.6%)**.
+* **By label confidence:** 37 accepted cases labelled high confidence, none
+  wrong; 13 medium, one wrong; 2 low.
+* **Keeping the cascade's pick** (accept only when the model's top candidate
+  is the cascade's pick) gave the same precision on holdout 2 and accepts
+  three fewer. It is the safer mode: it never changes an EIN, it only
+  promotes one.
+* **The truncation features matter.** The same round-3 model without them
+  accepted 57 with 3 wrong (94.7%).
+* **The package only touches MAYBE.** The 52 count every holdout identity;
+  under the current cascade 6 of them are already YES or NO, so
+  `pf_promote_maybe()` promotes 46 (re-pick allowed) or 43 (keep the pick).
+  On holdout 2 it reproduces the lab's probabilities exactly.
+
+### How much of the tier it clears
+
+A simple random draw of 400 from the 22,490 MAYBE identities of the
+production run (`data-dev/model-lab/09-random/`), scored with the frozen
+model and thresholds:
+
+* the current cascade already clears 27 of the 400 to YES (the run predates
+  later cascade fixes);
+* the model promotes **120 of the remaining MAYBEs: 30.0% of the draw
+  (95% CI 25.5 to 34.8)**, about 6,700 identities at tier scale;
+* keeping the cascade's pick it promotes 113.
+
+All 162 identities accepted in either mode were then labelled blind (the
+labellers saw the cascade's pick, not the model's); 7 came back
+`UNRESOLVED` and are dropped. Precision on MAYBE identities is lower here
+than on holdout 2:
+
+```{r}
+tab(data.frame(
+  mode = c("keep the cascade's pick (default)", "re-pick allowed"),
+  promoted = c("108", "116"), wrong = c("5", "9"),
+  precision = c("95.4%", "92.2%"), err_upper = c("9.5%", "13.1%"),
+  arm = c("98.1%", "95.7%"), arm_upper = c("5.7%", "8.8%"),
+  stringsAsFactors = FALSE),
+  col.names = c("mode", "promoted", "wrong (as labelled)",
+                "precision (as labelled)", "error, 95% upper bound",
+                "precision, support arm counts", "error, 95% upper bound"))
+```
+
+* **Keep the pick.** The re-picks are where the extra errors are: 4 of the
+  24 identities whose pick the model changed are wrong (83%).
+* **Most errors are the convention question again.** Four of the nine are a
+  public body credited to its support organisation: an elementary school to
+  its PTO, a county school system to its foundation, a fire department to
+  its "friends of" group. The labellers called these not-exempt with no EIN.
+  **The project's convention (settled 2026-12-14, in
+  `dev/TRUTH-LABELING-PROTOCOL.md`) is that such a grant links to the
+  support organisation**, so these four are right, and keep-pick precision
+  is **98.1% (106 of 108)**. The remaining errors are siblings and chapters:
+  a camp credited to a different camp of the same movement, a
+  Communities In Schools chapter, a temple's preschool, two organisations
+  sharing a name.
+* **Blocking public bodies outright does not fix it.** On this draw, a guard
+  built on `pf_recipient_kind()` stops 6 promotions, only 2 of them wrong
+  (public libraries are often their own exempt organisations), and misses
+  the two `ELEM SCHOOL` cases.
+
+### Round 4: retrained under the support-organisation rule
+
+Once the convention was settled, the 81 training groups labelled
+not-exempt (mostly public bodies) were relabelled under it: 42 now point to
+a support organisation (31 of them among the candidates the matcher
+retrieves), 28 stay not-exempt, and 9 could not be resolved and were dropped.
+The model was retrained on 797 groups (the 435 gold, both holdouts), with the
+same features and settings, and both heads were frozen and scored on a
+second simple random draw of 400 MAYBE identities
+(`data-dev/model-lab/11-random2/`). Every case either head accepted (190)
+was labelled blind under the new rule:
+
+```{r}
+tab(data.frame(
+  head = c("round 3 (old labels)", "round 3 (old labels)",
+           "round 4 (support-arm labels)", "round 4 (support-arm labels)"),
+  mode = c("keep the pick", "re-pick allowed", "keep the pick", "re-pick allowed"),
+  promoted = c("120 (30.0%)", "122 (30.5%)", "146 (36.5%)", "135 (33.8%)"),
+  wrong = c("3 of 115", "4 of 116", "4 of 138", "4 of 128"),
+  precision = c("97.4%", "96.6%", "97.1%", "96.9%"),
+  err_upper = c("6.6%", "7.7%", "6.5%", "7.0%"), stringsAsFactors = FALSE),
+  col.names = c("head", "mode", "MAYBE promoted (share of draw)", "wrong",
+                "precision", "error, 95% upper bound"))
+```
+
+* **Round 4 clears more at the same precision**: 146 of 400 in the default
+  mode against 120, about 8,200 identities at tier scale against 6,700.
+  It is the packaged head now.
+* **The errors left are not public bodies.** Two are churches or
+  foundations the labeller could not find in the BMF at all; the rest are
+  a sibling camp, a chapter, a zoo's society versus its foundation, a
+  university's foundation versus another campus body.
+* **This draw contained no public-body errors for either head**, so it does
+  not show the relabelling fixing that class; it shows the relabelled model
+  promoting more without losing precision. On the training data (out of
+  fold) the round-4 head accepts 5 of the relabelled public-body groups in
+  free mode, all right; round 3 accepted none.
+
+`pf_promote_maybe()` applies the model: it moves a MAYBE to YES and records
+`promote_p` and `promote_reason`. It is opt-in and needs the suggested
+package `xgboost`. Its features need the run's reference and BMF data, which
+`pf_promote_context()` collects.
+
+What this does not establish:
+
+* **One holdout of 185.** With 1 error in 52 the error rate could be as high
+  as 8.8% (one-sided 95%). A larger labelled draw would narrow that.
+* **The labels predate the convention.** Training and holdout labels were
+  made when a public body counted as having no EIN; the figures above re-read
+  only the accepted cases. The model was therefore trained to *avoid*
+  support organisations and finds some of them anyway; relabelling the
+  training set should raise how many public-body grants it accepts, and
+  needs a fresh holdout to measure.
+* **The not-exempt guard now works against the convention.**
+  `pf_link(not_exempt_guard = TRUE)` sends a public-school MAYBE to NO even
+  when its PTO is a candidate. Leave it off, or limit it to
+  `"person_care_of_edu"`, until it learns to spare support organisations.
+* **The labels are a model's.** The same labeller produced the training and
+  the holdout labels, so a convention it applies consistently is invisible
+  here.
+* **The companion reject head is not ready.** A second model that sends
+  MAYBEs to NO reached 85% on holdout 2 (20 sent, 3 recoverable lost), below
+  its 95% target, and is not packaged.
+
 ## Why confidence is the thing to route on
 
 Each tier reports its own confidence. On the 200 labelled cases that
@@ -241,11 +425,16 @@ standard of entity identity* than the human labellers did:
 * `BUNKER HILL COMMUNITY COLLEGE` — search noted the candidate is the college's
   separate foundation, not the college, and declined.
 
-In each, search is arguably *more* right than the label. The labels encode
+In each, search is arguably *more* right than the label, except that under
+the convention later settled for public bodies (below) the label is right
+about Bunker Hill: a gift to a public college links to its foundation. The labels encode
 "the best available BMF row"; search applies "the exact legal entity". Those
-are different conventions, and this project has never written down which one it
-means — `dev/ADJUDICATION-PLAN.md` flags the entity-versus-fundraising-arm
-question as unsettled policy and that is precisely what is biting here.
+are different conventions, and at the time of this comparison the project had
+not written down which one it means — `dev/ADJUDICATION-PLAN.md` flagged the
+entity-versus-fundraising-arm question as unsettled policy, and that is
+precisely what is biting here. It has since been settled for public bodies
+(a gift links to the support organisation); for an exempt operating entity
+and its own foundation the grant purpose still decides.
 
 So the defensible conclusion is narrower than the p-value: **against the
 convention these labels encode, search costs accuracy and money.** Settle the

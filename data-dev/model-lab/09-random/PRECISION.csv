@@ -1,0 +1,6 @@
+set,accepted,wrong,precision,err_upper95
+"free, all tiers",137,11,92,12.9
+"free, MAYBE only",116,9,92.2,13.1
+"keep pick, all tiers",131,7,94.7,9.8
+"keep pick, MAYBE only",108,5,95.4,9.5
+"free, re-picked only",24,4,83.3,34.2

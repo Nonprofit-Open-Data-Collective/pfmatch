@@ -1,0 +1,47 @@
+fixed on training: YES p95 t=0.7818 | utility t=0.8067 m=0.05 | keep_pick p95 t=0.7706 | reject head P<=0.1179 
+holdout: 188 groups (NO_ORG_UNFINDABLE=16 ORG_FOUND=151 NO_ORG_NOT_EXEMPT=17 NO_ORG_INDIVIDUAL=4); linkable 151, recoverable 135, NONE 37; shortlist rows 14238 
+== HOLDOUT RESULTS (188 groups; thresholds fixed on training) ==
+                                         system  top1   yes wrong_yes yes_prec
+                                         <char> <num> <int>     <int>    <num>
+1:                     cascade (current replay)  56.3     6         2     66.7
+2:                      cascade + re-rank R1-R3  64.2     6         1     83.3
+3:                 cascade + R1-R3 + P4 promote  64.2    33         4     87.9
+4: cascade + routes (public school, person c/o)  56.3     6         2     66.7
+5:                       xgb promote p95 (free)  77.5    75         9     88.0
+6:                   xgb promote utility (free)  77.5    68         9     86.8
+7:                  xgb promote p95 (keep pick)  56.3    57         5     91.2
+8:             two heads: xgb p95 + reject head  77.5    75         9     88.0
+9:           two heads: keep pick + reject head  56.3    57         5     91.2
+   yes_prec_upper_err recall    no no_loss no_prec  auto
+                <num>  <num> <int>   <int>   <num> <int>
+1:               72.9    2.6     2       1    50.0     8
+2:               58.2    3.3     2       1    50.0     8
+3:               25.6   19.2     2       1    50.0    35
+4:               72.9    2.6    11       2    81.8    17
+5:               20.0   43.7     0       0      NA    75
+6:               22.0   39.1     0       0      NA    68
+7:               17.6   34.4     0       0      NA    57
+8:               20.0   43.7    18       2    88.9    93
+9:               17.6   34.4    19       2    89.5    76 
+re-rank switches: R1=30 R2=19 R3=1; switched right 0, switched away from a right pick 0 
+detector routes on the holdout: Key: <grant_id>
+               grant_id           verdict recoverable rule_tier
+                 <char>            <char>      <lgcl>    <char>
+1: PFI-0dbc7efeec8728ad         ORG_FOUND        TRUE     MAYBE
+2: PFI-4175f627041a2a37 NO_ORG_INDIVIDUAL       FALSE     MAYBE
+3: PFI-53be09a739c6c30e NO_ORG_NOT_EXEMPT       FALSE     MAYBE
+4: PFI-abe97d455f796684 NO_ORG_NOT_EXEMPT       FALSE     MAYBE
+5: PFI-ad5ee1fbd04daa63 NO_ORG_INDIVIDUAL       FALSE     MAYBE
+6: PFI-e00d40d20e22f6fc NO_ORG_NOT_EXEMPT       FALSE     MAYBE
+7: PFI-e6a2731da4d17a36 NO_ORG_NOT_EXEMPT       FALSE     MAYBE
+8: PFI-ee423175026a5291 NO_ORG_UNFINDABLE       FALSE     MAYBE
+9: PFI-f9d30175d5700740 NO_ORG_NOT_EXEMPT       FALSE     MAYBE 
+detector precision on the holdout:
+              flag fires  none
+            <char> <int> <int>
+1: d_public_school     7     6
+2:   d_public_body    11     9
+3: d_person_co_edu     2     2
+4:     d_pta_state     3     3
+5:        d_person     6     6
+6:        d_church    12     7 

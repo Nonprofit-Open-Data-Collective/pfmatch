@@ -1,0 +1,13 @@
+Variant: noN_trunc (10-round4, no truncation rule)
+model: final-noN_trunc.ubj
+columns: final-noN_trunc-cols.txt
+xgboost: 3.2.1.1 (UBJSON); binary:logistic, depth 4, eta 0.05, 350 rounds, subsample 0.8, colsample 0.5, min_child_weight 5
+t95: 0.85001325607299805
+tk: 0.6787186861038208
+Trained: 2026-12-14, data-dev/model-lab/10-round4/train4.R
+Training: 797 labelled MAYBE groups (gold 430 + holdout-1 186 + holdout-2 183), public bodies labelled to their support organisation; 5-fold out of fold by group
+OOF.free: top-1 74.9%; 295 YES, 14 wrong (95.3%) at t95 = 0.8500
+OOF.keep_pick: 303 YES, 15 wrong at tk = 0.6787
+Random2.keep_pick: simple random draw of 400 MAYBE (11-random2): promotes 146 MAYBE (36.5%), 4 wrong of 138 labelled (97.1%, 95% upper error bound 6.5%)
+Random2.free: promotes 135 MAYBE (33.8%), 4 wrong of 128 labelled (96.9%, 95% upper error bound 7.0%)
+Guard: no YES when pf_recipient_kind() person_care_of_edu fires

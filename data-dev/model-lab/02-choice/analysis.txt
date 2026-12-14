@@ -1,0 +1,919 @@
+==== headline table (sample = all) ====
+                  variant      mode       op     t     m       tr n_yes  n_no
+                   <char>    <char>   <char> <num> <num>    <num> <int> <int>
+ 1:           clogit_core      free      p95 0.978   0.0     -Inf    84     0
+ 2:           clogit_core      free      p90 0.850   0.0     -Inf   140     0
+ 3:           clogit_core      free  utility 0.984   0.0     -Inf    76     0
+ 4:           clogit_core      free reject95   Inf   0.0 6.42e-04     0    10
+ 5:           clogit_core keep_pick      p95 0.917   0.0     -Inf   105     0
+ 6:           clogit_core keep_pick      p90 0.599   0.0     -Inf   174     0
+ 7:           clogit_core keep_pick  utility 0.978   0.0     -Inf    74     0
+ 8:           clogit_core keep_pick reject95   Inf   0.0 7.87e-06     0    10
+ 9:           clogit_rule      free      p95 0.975   0.0     -Inf    84     0
+10:           clogit_rule      free      p90 0.846   0.0     -Inf   149     0
+11:           clogit_rule      free  utility 0.992   0.0     -Inf    54     0
+12:           clogit_rule      free reject95   Inf   0.0 5.70e-04     0     9
+13:           clogit_rule keep_pick      p95 0.924   0.0     -Inf   104     0
+14:           clogit_rule keep_pick      p90 0.581   0.0     -Inf   177     0
+15:           clogit_rule keep_pick  utility 0.975   0.0     -Inf    74     0
+16:           clogit_rule keep_pick reject95   Inf   0.0 1.47e-05     0    10
+17:       rank_pw_abstain      free      p95 0.901   0.0     -Inf   141     0
+18:       rank_pw_abstain      free      p90 0.730   0.0     -Inf   221     0
+19:       rank_pw_abstain      free  utility 0.927   0.0     -Inf   124     0
+20:       rank_pw_abstain      free reject95   Inf   0.0 2.91e-02     0    27
+21:       rank_pw_abstain keep_pick      p95 0.854   0.0     -Inf   145     0
+22:       rank_pw_abstain keep_pick      p90 0.674   0.0     -Inf   197     0
+23:       rank_pw_abstain keep_pick  utility 0.860   0.0     -Inf   142     0
+24:       rank_pw_abstain keep_pick reject95   Inf   0.0 5.37e-04     0     7
+25: rank_pw_abstain_nogap      free      p95 0.898   0.0     -Inf   132     0
+26: rank_pw_abstain_nogap      free      p90 0.727   0.0     -Inf   218     0
+27: rank_pw_abstain_nogap      free  utility 0.909   0.0     -Inf   124     0
+28: rank_pw_abstain_nogap      free reject95   Inf   0.0 1.67e-02     0    23
+29: rank_pw_abstain_nogap keep_pick      p95 0.838   0.0     -Inf   148     0
+30: rank_pw_abstain_nogap keep_pick      p90 0.678   0.0     -Inf   193     0
+31: rank_pw_abstain_nogap keep_pick  utility 0.845   0.0     -Inf   144     0
+32: rank_pw_abstain_nogap keep_pick reject95   Inf   0.0 5.67e-04     0     6
+33:     rank_ndcg_abstain      free      p95 0.898   0.0     -Inf   142     0
+34:     rank_ndcg_abstain      free      p90 0.741   0.2     -Inf   214     0
+35:     rank_ndcg_abstain      free  utility 0.931   0.0     -Inf   120     0
+36:     rank_ndcg_abstain      free reject95   Inf   0.0 9.21e-03     0    17
+37:     rank_ndcg_abstain keep_pick      p95 0.822   0.0     -Inf   157     0
+38:     rank_ndcg_abstain keep_pick      p90 0.645   0.0     -Inf   203     0
+39:     rank_ndcg_abstain keep_pick  utility 0.850   0.0     -Inf   148     0
+40:     rank_ndcg_abstain keep_pick reject95   Inf   0.0 6.08e-04     0     9
+41:      clogit_core_pany      free      p95 0.999   0.0     -Inf    31     0
+42:      clogit_core_pany      free      p90 0.951   0.0     -Inf   153     0
+43:      clogit_core_pany      free  utility 0.999   0.0     -Inf    29     0
+44:      clogit_core_pany      free reject95   Inf   0.0 3.71e-03     0     9
+45:      clogit_core_pany keep_pick      p95 0.966   0.0     -Inf   111     0
+46:      clogit_core_pany keep_pick      p90 0.858   0.0     -Inf   162     0
+47:      clogit_core_pany keep_pick  utility 0.966   0.0     -Inf   111     0
+48:      clogit_core_pany keep_pick reject95   Inf   0.0 7.87e-06     0    10
+49:      clogit_rule_pany      free      p95 0.999   0.0     -Inf    32     0
+50:      clogit_rule_pany      free      p90 0.960   0.0     -Inf   144     0
+51:      clogit_rule_pany      free  utility 0.999   0.0     -Inf    29     0
+52:      clogit_rule_pany      free reject95   Inf   0.0 4.42e-03     0     9
+53:      clogit_rule_pany keep_pick      p95 0.969   0.0     -Inf   113     0
+54:      clogit_rule_pany keep_pick      p90 0.862   0.0     -Inf   163     0
+55:      clogit_rule_pany keep_pick  utility 0.969   0.0     -Inf   113     0
+56:      clogit_rule_pany keep_pick reject95   Inf   0.0 1.47e-05     0    10
+57:      rank_pw_anyright      free      p95 0.971   0.0     -Inf    92     0
+58:      rank_pw_anyright      free      p90 0.924   0.0     -Inf   170     0
+59:      rank_pw_anyright      free  utility 0.971   0.0     -Inf    92     0
+60:      rank_pw_anyright      free reject95   Inf   0.0 7.68e-02     0    32
+61:      rank_pw_anyright keep_pick      p95 0.960   0.0     -Inf   108     0
+62:      rank_pw_anyright keep_pick      p90 0.825   0.0     -Inf   187     0
+63:      rank_pw_anyright keep_pick  utility 0.960   0.0     -Inf   108     0
+64:      rank_pw_anyright keep_pick reject95   Inf   0.0 5.43e-04     0     6
+                  variant      mode       op     t     m       tr n_yes  n_no
+                   <char>    <char>   <char> <num> <num>    <num> <int> <int>
+    recall_auto precision precision_lo wrong_yes top1_acc reject_precision
+          <num>     <num>        <num>     <int>    <num>            <num>
+ 1:       22.60     95.24        90.26         4    70.34               NA
+ 2:       35.88     90.71        85.61        13    70.34               NA
+ 3:       20.62     96.05        90.64         3    70.34               NA
+ 4:        0.00        NA           NA         0    70.34           100.00
+ 5:       28.25     95.24        90.91         5    58.47               NA
+ 6:       44.35     90.23        85.67        17    58.47               NA
+ 7:       20.62     98.65        95.24         1    58.47               NA
+ 8:        0.00        NA           NA         0    58.47           100.00
+ 9:       22.60     95.24        90.24         4    70.34               NA
+10:       38.14     90.60        85.62        14    70.34               NA
+11:       14.97     98.15        93.68         1    70.34               NA
+12:        0.00        NA           NA         0    70.34           100.00
+13:       28.25     96.15        92.05         4    58.47               NA
+14:       45.20     90.40        86.09        17    58.47               NA
+15:       20.62     98.65        95.24         1    58.47               NA
+16:        0.00        NA           NA         0    58.47           100.00
+17:       37.85     95.04        91.19         7    74.58               NA
+18:       56.21     90.05        86.05        22    74.58               NA
+19:       33.90     96.77        93.07         4    74.58               NA
+20:        0.00        NA           NA         0    74.58            96.30
+21:       38.98     95.17        91.58         7    58.47               NA
+22:       50.56     90.86        86.50        18    58.47               NA
+23:       38.70     96.48        93.06         5    58.47               NA
+24:        0.00        NA           NA         0    58.47           100.00
+25:       35.59     95.45        90.99         6    74.58               NA
+26:       55.65     90.37        86.23        21    74.58               NA
+27:       33.90     96.77        92.34         4    74.58               NA
+28:        0.00        NA           NA         0    74.58            95.65
+29:       39.83     95.27        91.57         7    58.47               NA
+30:       49.72     91.19        86.66        17    58.47               NA
+31:       39.27     96.53        93.07         5    58.47               NA
+32:        0.00        NA           NA         0    58.47           100.00
+33:       38.14     95.07        91.07         7    73.73               NA
+34:       54.52     90.19        86.38        21    73.73               NA
+35:       32.77     96.67        92.80         4    73.73               NA
+36:        0.00        NA           NA         0    73.73           100.00
+37:       42.37     95.54        91.86         7    58.47               NA
+38:       51.69     90.15        85.57        20    58.47               NA
+39:       40.40     96.62        93.35         5    58.47               NA
+40:        0.00        NA           NA         0    58.47           100.00
+41:        8.47     96.77        88.89         1    70.34               NA
+42:       38.98     90.20        85.21        15    70.34               NA
+43:        8.19    100.00       100.00         0    70.34               NA
+44:        0.00        NA           NA         0    70.34           100.00
+45:       29.94     95.50        91.04         5    58.47               NA
+46:       41.24     90.12        85.71        16    58.47               NA
+47:       29.94     95.50        91.04         5    58.47               NA
+48:        0.00        NA           NA         0    58.47           100.00
+49:        8.76     96.88        89.08         1    70.34               NA
+50:       36.72     90.28        85.29        14    70.34               NA
+51:        8.19    100.00       100.00         0    70.34               NA
+52:        0.00        NA           NA         0    70.34           100.00
+53:       30.51     95.58        91.29         5    58.47               NA
+54:       41.53     90.18        85.92        16    58.47               NA
+55:       30.51     95.58        91.29         5    58.47               NA
+56:        0.00        NA           NA         0    58.47           100.00
+57:       24.86     95.65        90.22         4    74.58               NA
+58:       43.22     90.00        84.82        17    74.58               NA
+59:       24.86     95.65        90.22         4    74.58               NA
+60:        0.00        NA           NA         0    74.58            96.88
+61:       29.10     95.37        90.91         5    58.47               NA
+62:       48.02     90.91        86.68        17    58.47               NA
+63:       29.10     95.37        90.91         5    58.47               NA
+64:        0.00        NA           NA         0    58.47           100.00
+    recall_auto precision precision_lo wrong_yes top1_acc reject_precision
+          <num>     <num>        <num>     <int>    <num>            <num>
+    reject_loss specificity
+          <int>       <num>
+ 1:           0        0.00
+ 2:           0        0.00
+ 3:           0        0.00
+ 4:           0        6.17
+ 5:           0        0.00
+ 6:           0        0.00
+ 7:           0        0.00
+ 8:           0        7.41
+ 9:           0        0.00
+10:           0        0.00
+11:           0        0.00
+12:           0        4.94
+13:           0        0.00
+14:           0        0.00
+15:           0        0.00
+16:           0        7.41
+17:           0        0.00
+18:           0        0.00
+19:           0        0.00
+20:           1       20.99
+21:           0        0.00
+22:           0        0.00
+23:           0        0.00
+24:           0        3.70
+25:           0        0.00
+26:           0        0.00
+27:           0        0.00
+28:           1       18.52
+29:           0        0.00
+30:           0        0.00
+31:           0        0.00
+32:           0        3.70
+33:           0        0.00
+34:           0        0.00
+35:           0        0.00
+36:           0       13.58
+37:           0        0.00
+38:           0        0.00
+39:           0        0.00
+40:           0        6.17
+41:           0        0.00
+42:           0        0.00
+43:           0        0.00
+44:           0        4.94
+45:           0        0.00
+46:           0        0.00
+47:           0        0.00
+48:           0        7.41
+49:           0        0.00
+50:           0        0.00
+51:           0        0.00
+52:           0        4.94
+53:           0        0.00
+54:           0        0.00
+55:           0        0.00
+56:           0        7.41
+57:           0        0.00
+58:           0        0.00
+59:           0        0.00
+60:           1       28.40
+61:           0        0.00
+62:           0        0.00
+63:           0        0.00
+64:           0        1.23
+    reject_loss specificity
+          <int>       <num>
+
+margin gate grid (recall_auto at precision >= level, by m):
+Key: <variant, level>
+                  variant level         0      0.05       0.1       0.2
+                   <char> <num>     <num>     <num>     <num>     <num>
+ 1:           clogit_core    90 35.875706 35.875706 35.875706 35.875706
+ 2:           clogit_core    95 22.598870 22.598870 22.598870 22.598870
+ 3:      clogit_core_pany    90 38.983051 38.700565 38.700565 38.700565
+ 4:      clogit_core_pany    95  8.474576  8.192090  8.192090  8.192090
+ 5:           clogit_rule    90 38.135593 38.135593 38.135593 38.135593
+ 6:           clogit_rule    95 22.598870 22.598870 22.598870 22.598870
+ 7:      clogit_rule_pany    90 36.723164 36.440678 36.440678 36.440678
+ 8:      clogit_rule_pany    95  8.757062  8.474576  8.474576  8.474576
+ 9:     rank_ndcg_abstain    90 52.542373 52.542373 52.542373 54.519774
+10:     rank_ndcg_abstain    95 38.135593 38.135593 38.135593 37.853107
+11:       rank_pw_abstain    90 56.214689 56.214689 56.214689 53.107345
+12:       rank_pw_abstain    95 37.853107 37.853107 37.853107 37.853107
+13: rank_pw_abstain_nogap    90 55.649718 55.649718 55.649718 55.084746
+14: rank_pw_abstain_nogap    95 35.593220 35.593220 35.593220 35.028249
+
+==== REJECT side ( rank_pw_abstain ) ====
+reject95 t_reject = 0.0291081 
+                      cls           verdict     N
+                   <char>            <char> <int>
+1:                   NONE NO_ORG_NOT_EXEMPT    12
+2: linkable_not_retrieved         ORG_FOUND     9
+3:                   NONE NO_ORG_INDIVIDUAL     3
+4:                   NONE NO_ORG_UNFINDABLE     2
+5:            recoverable         ORG_FOUND     1
+NONE groups: 81 ; unrecoverable (NONE + never retrieved): 123 
+Groups sent to NO, with cues:
+                grant_id
+                  <char>
+ 1: PFI-ac48fe79f48bad4d
+ 2: PFI-a6ffa12c8684ec14
+ 3: PFI-5ba45cca3437665c
+ 4: PFI-cfb07878802b914f
+ 5: PFI-fb24d9ab89c9c45e
+ 6: PFI-a9659560f7172a3c
+ 7: PFI-8ae3e0f10af6e044
+ 8: PFI-81a4aeb91918463e
+ 9: PFI-4f3c71f9cb79c864
+10: PFI-081f998cc1893073
+11: PFI-5663a751c1456e8f
+12: PFI-1b1f3adb1db7c96c
+13: PFI-ae6db482bbf4c7b0
+14: PFI-1a0732f35b15fbfe
+15: PFI-129321fc60c9d769
+16: PFI-a64d9c9de42c907e
+17: PFI-b0935d55299ba65e
+18: PFI-22ee1f6947d85026
+19: PFI-944e83f7f8c0b884
+20: PFI-a27df9c6b8b1a5bc
+21: PFI-9d40420611a0b994
+22: PFI-1bf4252c6f086874
+23: PFI-00f9412d3474b3ad
+24: PFI-76105ece93364c79
+25: PFI-3b906c537570ee20
+26: PFI-4f63b980dd560af6
+27: PFI-cc6b34a67309d443
+                grant_id
+                  <char>
+                                                          name_x
+                                                          <char>
+ 1:                                     CHARLES HAY WORLD SCHOOL
+ 2:                                      SCHOOL DISTRICT OF UNIV
+ 3:                            THOMAS JEFFERSON MIDDLE SCHOOL PT
+ 4: Sullivan County Division of Planning & Community Development
+ 5:                                              AMERICAN LEGION
+ 6:                                    AMERICAN VETERANS AFFAIRS
+ 7:                          Angeline Tuyisabe CO Weber State Un
+ 8:                                       STONE COUNTY EMERGENCY
+ 9:                               JULESBURG SCHOOL DISTRICT RE-1
+10:                                        ALZHEIMER ASSOCIATION
+11:                                SUNY BROOME COMMUNITY COLLEGE
+12:                                 CRESCENTA VALLEY HIGH SCHOOL
+13:                                PERKINS TWP POLICE DEPARTMENT
+14:                             PAN AMERICAN HEALTH ORGANIZATION
+15:                          Selemani Kikyeombe CO Weber State U
+16:                                         FIRST BAPTIST CHURCH
+17:                          Halima Hassan - CO Weber State Univ
+18:                                  MIDDLE TWP VARSITY BASEBALL
+19:                                       PTA MINNESOTA CONGRESS
+20:                           FREELANCE LEAGUE OF NORTH CAROLINA
+21:                                           LAKE ZURICH CSD 95
+22:                                           PTA TEXAS CONGRESS
+23:                      IRVINGTON ON HUDSON PRESBYTERIAN CHURCH
+24:                                  BELLE PLAINE PUBLIC SCHOOLS
+25:                   MONTCLAIR ST MARKS UNITED METHODIST CHURCH
+26:                                                         <NA>
+27:                                                         <NA>
+                                                          name_x
+                                                          <char>
+              verdict                    cls        g_rtype   gov   ind
+               <char>                 <char>         <char> <int> <int>
+ 1: NO_ORG_NOT_EXEMPT                   NONE  other_unknown     1     0
+ 2: NO_ORG_NOT_EXEMPT                   NONE public_charity     0     0
+ 3:         ORG_FOUND linkable_not_retrieved public_charity     0     0
+ 4: NO_ORG_NOT_EXEMPT                   NONE  other_unknown     1     0
+ 5:         ORG_FOUND linkable_not_retrieved  foundation_pf     0     0
+ 6: NO_ORG_NOT_EXEMPT                   NONE  other_unknown     1     0
+ 7: NO_ORG_INDIVIDUAL                   NONE     individual     0     1
+ 8: NO_ORG_NOT_EXEMPT                   NONE  other_unknown     1     0
+ 9: NO_ORG_NOT_EXEMPT                   NONE  other_unknown     1     0
+10:         ORG_FOUND linkable_not_retrieved  other_unknown     0     0
+11: NO_ORG_NOT_EXEMPT                   NONE     individual     0     1
+12:         ORG_FOUND linkable_not_retrieved public_charity     1     0
+13: NO_ORG_NOT_EXEMPT                   NONE  other_unknown     1     0
+14:         ORG_FOUND            recoverable  other_unknown     1     0
+15: NO_ORG_INDIVIDUAL                   NONE     individual     0     1
+16:         ORG_FOUND linkable_not_retrieved public_charity     0     0
+17: NO_ORG_INDIVIDUAL                   NONE     individual     0     1
+18: NO_ORG_NOT_EXEMPT                   NONE public_charity     0     0
+19:         ORG_FOUND linkable_not_retrieved public_charity     0     0
+20: NO_ORG_NOT_EXEMPT                   NONE  other_unknown     0     0
+21: NO_ORG_NOT_EXEMPT                   NONE  other_unknown     0     0
+22: NO_ORG_UNFINDABLE                   NONE public_charity     0     0
+23:         ORG_FOUND linkable_not_retrieved public_charity     0     0
+24: NO_ORG_NOT_EXEMPT                   NONE  other_unknown     1     0
+25: NO_ORG_UNFINDABLE                   NONE public_charity     0     0
+26:         ORG_FOUND linkable_not_retrieved           <NA>    NA    NA
+27:         ORG_FOUND linkable_not_retrieved           <NA>    NA    NA
+              verdict                    cls        g_rtype   gov   ind
+               <char>                 <char>         <char> <int> <int>
+    best_cmp_name       p1
+            <num>    <num>
+ 1:          0.75 0.000204
+ 2:          0.00 0.000302
+ 3:          0.00 0.000519
+ 4:          0.85 0.001390
+ 5:          1.00 0.001980
+ 6:          0.67 0.002790
+ 7:          0.82 0.003510
+ 8:          0.91 0.003550
+ 9:          0.75 0.003910
+10:          0.00 0.004130
+11:          0.75 0.005860
+12:          1.00 0.006270
+13:          0.75 0.007470
+14:          0.86 0.007490
+15:          0.82 0.011900
+16:          1.00 0.019000
+17:          0.95 0.019300
+18:          0.75 0.019500
+19:          1.00 0.022300
+20:          0.60 0.022500
+21:          0.82 0.023200
+22:          1.00 0.024300
+23:          0.79 0.025300
+24:          0.85 0.025500
+25:          0.82 0.026600
+26:            NA       NA
+27:            NA       NA
+    best_cmp_name       p1
+            <num>    <num>
+
+reject curve (first k groups by lowest top p):
+        k       p1  safe  lost  none  prec
+    <int>    <num> <int> <int> <int> <num>
+ 1:     5 0.000519     5     0     2 100.0
+ 2:    10 0.003550    10     0     6 100.0
+ 3:    15 0.007470    15     0     9 100.0
+ 4:    20 0.019500    19     1    12  95.0
+ 5:    25 0.025300    24     1    15  96.0
+ 6:    30 0.030300    28     2    19  93.3
+ 7:    40 0.040200    35     5    24  87.5
+ 8:    50 0.061500    43     7    29  86.0
+ 9:    60 0.082000    48    12    31  80.0
+10:    80 0.145000    60    20    40  75.0
+11:   100 0.213000    72    28    48  72.0
+
+NONE cue table (all 435 groups): rate of unrecoverable / NONE by cue, and how the model scores them
+                   cue fires  none unrecov none_rate unrecov_rate mean_pnone
+                <char> <int> <int>   <int>     <num>        <num>      <num>
+1:     flag_government    13    10      11     0.769        0.846      0.937
+2:     flag_individual    15     8       8     0.533        0.533      0.640
+3: declared_individual    11     8       8     0.727        0.727      0.749
+4:       other_unknown   100    28      36     0.280        0.360      0.504
+5:      weak_best_cand    50    15      22     0.300        0.440      0.559
+6:       no_candidates     2     0       2     0.000        1.000        NaN
+   sent_NO
+     <int>
+1:       9
+2:       4
+3:       4
+4:      11
+5:      11
+6:       2
+mean P(NONE) by class:
+                      cls     n mean_pnone
+                   <char> <int>      <num>
+1:            recoverable   312      0.259
+2: linkable_not_retrieved    42      0.717
+3:                   NONE    81      0.725
+
+==== problem map ( rank_pw_abstain , free mode) ====
+
+by cls 
+                      cls     n linkable model_top1 cascade_top1 yes90
+                   <char> <int>    <int>      <int>        <int> <int>
+1:            recoverable   312      312        264          207   208
+2:                   NONE    81        0          0            0     8
+3: linkable_not_retrieved    42       42          0            0     5
+   yes90_wrong sent_NO_rej95 NO_safe
+         <int>         <int>   <int>
+1:           9             1       0
+2:           8            17      17
+3:           5             9       9
+
+by true_rank_b 
+   true_rank_b     n linkable model_top1 cascade_top1 yes90 yes90_wrong
+        <char> <int>    <int>      <int>        <int> <int>       <int>
+1:           1   212      212        205          203   173           1
+2:      absent   135       54          0            0    14          14
+3:         2-3    48       48         34            4    21           4
+4:          4+    40       40         25            0    13           3
+   sent_NO_rej95 NO_safe
+           <int>   <int>
+1:             1       0
+2:            26      26
+3:             0       0
+4:             0       0
+
+by pass 
+              pass     n linkable model_top1 cascade_top1 yes90 yes90_wrong
+            <char> <int>    <int>      <int>        <int> <int>       <int>
+1:  B1-token-state   202      158        116           93   101          12
+2: B2-token-concat    67       50         32           20    23           2
+3:    A1-name-zip5    64       53         53           48    49           2
+4:     C1-name-any    48       41         27           17    19           3
+5:   A2-name-state    37       36         26           21    21           2
+6:     A3-name-dba     8        8          4            3     3           1
+7:      D1-acronym     7        6          6            5     5           0
+8:            <NA>     2        2          0            0     0           0
+   sent_NO_rej95 NO_safe
+           <int>   <int>
+1:            18      17
+2:             4       4
+3:             1       1
+4:             0       0
+5:             2       2
+6:             0       0
+7:             0       0
+8:             2       2
+
+by g_rtype 
+           g_rtype     n linkable model_top1 cascade_top1 yes90 yes90_wrong
+            <char> <int>    <int>      <int>        <int> <int>       <int>
+1:  public_charity   299      259        197          157   170          16
+2:   other_unknown   100       72         49           35    37           3
+3: nonprofit_other    18       14         12            9    10           1
+4:      individual    11        3          3            3     2           1
+5:   foundation_pf     5        4          3            3     2           1
+6:            <NA>     2        2          0            0     0           0
+   sent_NO_rej95 NO_safe
+           <int>   <int>
+1:             9       9
+2:            11      10
+3:             0       0
+4:             4       4
+5:             1       1
+6:             2       2
+
+by purpose_band 
+   purpose_band     n linkable model_top1 cascade_top1 yes90 yes90_wrong
+         <char> <int>    <int>      <int>        <int> <int>       <int>
+1:      purpose   249      203        161          125   134          16
+2:         bare   186      151        103           82    87           6
+   sent_NO_rej95 NO_safe
+           <int>   <int>
+1:            16      15
+2:            11      11
+
+by close_b 
+   close_b     n linkable model_top1 cascade_top1 yes90 yes90_wrong
+    <char> <int>    <int>      <int>        <int> <int>       <int>
+1:       1   225      197        160          144   140           9
+2:      2+   208      155        104           63    81          13
+3:    none     2        2          0            0     0           0
+   sent_NO_rej95 NO_safe
+           <int>   <int>
+1:             8       8
+2:            17      16
+3:             2       2
+
+by sample 
+     sample     n linkable model_top1 cascade_top1 yes90 yes90_wrong
+     <char> <int>    <int>      <int>        <int> <int>       <int>
+1:   stage1   389      318        239          187   200          20
+2: b2_topup    46       36         25           20    21           2
+   sent_NO_rej95 NO_safe
+           <int>   <int>
+1:            23      22
+2:             4       4
+
+==== top-1 pick vs the current cascade pick (linkable groups) ====
+model right, cascade wrong: 64 
+Key: <grant_id>
+                grant_id
+                  <char>
+ 1: PFI-022de7eeda8ee438
+ 2: PFI-03dfd4d6f875a68d
+ 3: PFI-09c3216fcb412688
+ 4: PFI-09c6cdeee553e086
+ 5: PFI-110fd7648cd8d2a0
+ 6: PFI-1733df20669af528
+ 7: PFI-1e6b08b409f023de
+ 8: PFI-276814013d8365c0
+ 9: PFI-2a2e0b862816e3f8
+10: PFI-2f12b15af8d5b28a
+11: PFI-2f921ace0d897217
+12: PFI-37878c7085390f21
+13: PFI-3d52d0bda30d7df5
+14: PFI-3dad16e30d29790d
+15: PFI-3ed4072af42384d4
+16: PFI-432b4901c0fccf82
+17: PFI-4580f31aabd86cc7
+18: PFI-463577b7458c3eb8
+19: PFI-4905c73cede01f3a
+20: PFI-4aedc5333f6df9c4
+21: PFI-4c242cd6e38976ea
+22: PFI-4c93f618a15ef1a6
+23: PFI-4e955a1450ade988
+24: PFI-53120cab35677c1a
+25: PFI-5d1191bfc3d26082
+26: PFI-5fd5b7bb5f851877
+27: PFI-68a2f659a3c76ddc
+28: PFI-6a75ef0776f19d31
+29: PFI-6ae474b0b92720df
+30: PFI-779362638e1786a7
+31: PFI-834232c07ead1247
+32: PFI-8a5bb94a8a0194d8
+33: PFI-8ef53aa87021d6f6
+34: PFI-8f04c9df4409c73b
+35: PFI-8f05fb3ba24de5bf
+36: PFI-959fcac0fb413458
+37: PFI-996c64c9c7a66f05
+38: PFI-a9f5ecb64172d076
+39: PFI-ab42d87c16c24ed0
+40: PFI-b199fc519fb65c81
+41: PFI-b7b5f8714137cc88
+42: PFI-b954bca6519d288d
+43: PFI-bb5635afb85ddbc3
+44: PFI-bbf9f1fe1de96ab3
+45: PFI-c01571d2d0c4b54e
+46: PFI-c0c75c8169b6447b
+47: PFI-c0e7a28c394948af
+48: PFI-c10277ea07bd9cb7
+49: PFI-c4d9450988fdb5e3
+50: PFI-c5f4ab1a88ceea6c
+51: PFI-c65d4786348333ed
+52: PFI-c8b68d493f6b7930
+53: PFI-d264d1175f569e46
+54: PFI-d4594b642aef425d
+55: PFI-d7112df69ebdfbaa
+56: PFI-debb00c15ecd7300
+57: PFI-e8533c86d2b25e83
+58: PFI-e936f4e0f2f2ac53
+59: PFI-e9a03c5de5d349cf
+60: PFI-ec82c64c62ec538c
+61: PFI-eeaeb026bfa1bbcb
+62: PFI-ef461d109b851d56
+63: PFI-f07428a9f1d82c68
+64: PFI-f274d333b70289f9
+                grant_id
+                  <char>
+                                                            name_x model_pick
+                                                            <char>     <char>
+ 1:                                          LAWYERS CLEARINGHOUSE  043501039
+ 2:                                                   VISTA CENTER  941196206
+ 3:                                          Valley Center Chamber  952624660
+ 4:                                     QUEEN CITY PREGANCY CENTER  452410812
+ 5:                                 FRANCISCAN ALLIANCE FOUNDATION  351955283
+ 6:                                        TOLEDO NW OHIO FOODBANK  341441016
+ 7:                               PHILADELPHIA SHAKESPEARE COMPANY  232649762
+ 8:             Thaddeus Stevens Foundation & College of Technolog  236406980
+ 9:                                          PARTNERS IN EDUCATION  770549803
+10:                  AMERICAN RED CROSS - CENTRAL OKLAHOMA CHAPTER  530196605
+11:                                                 Haven for Hope  208075412
+12:                                                     BOY SCOUTS  951643983
+13:                           UNIVERSITY OF ARIZONA GALILEO CIRCLE  866050388
+14:                              CENTER CITY RESIDENTS ASSOCIATION  231430638
+15:                                        CHABAD AT CHESTNUT HILL  043542984
+16:                                      NASHVILLE AQUATIC PROGRAM  620678884
+17:                                              BONE MORROW FNDTN  133674198
+18:                                         JUNIOR LEAGUE OF MIAMI  590637869
+19:                                          MESIVTA YESHIVA CHAIM  112225154
+20:                University of Chicago Urban Education Institute  362177139
+21:                                            DAYBREAK -DAYTON OH  310864474
+22: SAN RAMON VALLEY EDUCATION FOUNDATION- QUAIL RUN LEARNING FUND  134339530
+23:                                                 CHILDRENS HOME  590192430
+24:                                      UNIVERSITY OF MISSISSIPPI  646001159
+25:                                   CITY OF HOPE - ORANGE COUNTY  953435919
+26:                         NEBRASKA METHODIST HOSPITAL FOUNDATION  470595345
+27:          WINCHESTER HEALTHCARE MANAGEMENT) WINCHESTER HOSPITAL  042104434
+28:                                     Hatzolah of Central Jersey  223219824
+29:           DUKE UNIVERSITY - NICHOLAS SCHOOL OF THE ENVIRONMENT  560532129
+30:                                           Ability Food Charity  870504354
+31:                                                       BIRDSONG  581677047
+32:                                      FRIENDS OF YOUTH SERVICES  363182275
+33:                                                          CADRE  264753821
+34:                                                     MULTIPLIER  912166435
+35:                                           Bravo Music Festival  841074065
+36:                            UNIVERSITY OF PITTSBURGH GREENSBURG  250965591
+37:                             POOR CLARES OF PERPETUAL ADORATION  341008230
+38:                               AUXILLARY OF LENOX HILL HOSPITAL  131624070
+39:                                    SAN ANTONIO AREA FOUNDATION  746065414
+40:                          BETTER HEALTH EAST BAY AKA ALTA BATES  510160184
+41:            THE LEUKEMIA & LYMPHOMA SOCIETY RESEARCH FOUNDATION  133709252
+42:                                      QUAKER RIDGE CHARITY FUND  474039293
+43:                                       CONTEMPORARY ARTS MUSEUM  592085261
+44:                       HOWARD UNIVERSITY ENGINEERING FOUNDATION  530204707
+45:                                                        BETH EL  210732792
+46:                                      SANTA YNEZ HUMANE SOCIETY  953389449
+47:                                                         MAALOT  952559118
+48:                                               UNION SETTLEMENT  131632530
+49:                                                      FOOD BANK  731100380
+50:                                            CITA RESCUE MISSION  591273570
+51:                                Kollel Vyoel Moshe of Boro Park  204143842
+52:                                                       GOODWILL  590718492
+53:                                      AIR FORCE AID SOCIETY INC  541797281
+54:                                                    DALLAS SPCA  751216660
+55:                                           SPACE COAST SYMPHONY  270197064
+56:                                                ACLU FOUNDATION  521283242
+57:                         THE UNITED WAY OF CENTRAL MARYLAND INC  520591543
+58:                           UNIVERSITY CITY EDUCATION FOUNDATION  431748519
+59:                                         MAKE A WISH FOUNDATION  581792140
+60:                                         Ohio Health Foundation  237446919
+61:                        COLUMBIA UNIVERSITY ATHLETIC DEPARTMENT  135598093
+62:       GREATER WINDHAM REGION TEN-YEAR PLAN TO END HOMELESSNESS  060990205
+63:                                          THE MORRIS MUSEUM INC  221514241
+64:                              Neighborhood Center of South Lake  593112851
+                                                            name_x model_pick
+                                                            <char>     <char>
+    cascade_pick true_rank
+          <char>     <int>
+ 1:    521643839        19
+ 2:    943172234         3
+ 3:    912161583         2
+ 4:    237179944         2
+ 5:    351330472         2
+ 6:    201778861         1
+ 7:    232469176         2
+ 8:    233010406         1
+ 9:    770229920        28
+10:    640335749         2
+11:    320673274         7
+12:    720781748        10
+13:    866052716         2
+14:    237029847         3
+15:    042178868         3
+16:    205967523        12
+17:    562008265         2
+18:    201213167         2
+19:    112145827         1
+20:    363775504         5
+21:    311092287         2
+22:    020740700         2
+23:    200038024         2
+24:    640884671         9
+25:    941156365        46
+26:    470376604         2
+27:    222701819         4
+28:    834181392        11
+29:    561472890        21
+30:    414874706         2
+31:    260665155         4
+32:    812784909         3
+33:    223341312         4
+34:    721520727         3
+35:    841389134         2
+36:    251465279         2
+37:    830849842         2
+38:    133843420        28
+39:    460772730        25
+40:    273319849         2
+41:    132515428         2
+42:    131726234         1
+43:    650632809         6
+44:    472591463         2
+45:    203608821         2
+46:    261197733         1
+47:    472059755         2
+48:    136139657         1
+49:    581857406         9
+50:    591009115         4
+51:    111630917         1
+52:    650901170        22
+53:    530196565         2
+54:    752336522         2
+55:    237061960         2
+56:    540345509         4
+57:    237036178         2
+58:    431883877         4
+59:    222484191        25
+60:    311763100         1
+61:    542147165        14
+62:    060591400         5
+63:    223087290         1
+64:    852844320         4
+    cascade_pick true_rank
+          <char>     <int>
+cascade right, model wrong: 7 
+Key: <grant_id>
+               grant_id                                 name_x model_pick
+                 <char>                                 <char>     <char>
+1: PFI-1a0732f35b15fbfe       PAN AMERICAN HEALTH ORGANIZATION  237072046
+2: PFI-3354a975974e2a2c                     HOLY ROSARY CHURCH  650626990
+3: PFI-437aca8a968d6ff7                  Vanderbilt University  352528741
+4: PFI-8d67160a51f990c4                   CONG SHEARITH ISRAEL  450646997
+5: PFI-adb108a6e37cc797 LEUKEMIA AND LYMPHOMA - BAY AREA CHAPT  231907729
+6: PFI-d8bb7aeac0d1523a        OSU CHABAD- SCHOTTENSTEIN HOUSE  311427001
+7: PFI-e9c99396391a1c87                       UNIVERSITY OF MN  416042488
+   cascade_pick true_rank
+         <char>     <int>
+1:    521804954         1
+2:    590946885         1
+3:    620476822         1
+4:    131623870         1
+5:    942166503         1
+6:    812505414         1
+7:    416007513         1
+
+p90 YES that are wrong:
+Key: <grant_id>
+                grant_id                                                 name_x
+                  <char>                                                 <char>
+ 1: PFI-09e80cc8c7469c4e                           South Florida Rescue & Rehab
+ 2: PFI-151a6aca2058c2ec                                 Chabad of Agoura Hills
+ 3: PFI-437aca8a968d6ff7                                  Vanderbilt University
+ 4: PFI-5aa1ec0bf550fe68                UNIVERSITY OF DELAWARE MEN'S BASKETBALL
+ 5: PFI-5bb9eebeffe7d63a VANDERBILT UNIVERSITY - VANDERBILT CHILDREN'S HOSPITAL
+ 6: PFI-707ffefc96e81084                                  METRO MEALS ON WHEELS
+ 7: PFI-7310809c137cafb8                              MOUNT VERNON CITY LIBRARY
+ 8: PFI-85f647c6596e0b47                                   US FRIENDS OF SHALVA
+ 9: PFI-8658f749bed154e2                                DENTAL LIFELINE NETWORK
+10: PFI-8a95f07488ee1e5b  MICHIGAN LEAGUE OF CONSERVATION VOTERS EDUCATION FUND
+11: PFI-a08e5241709fd869                              URBAN YOUTH COLLABORATIVE
+12: PFI-aa38ed7358d36c1c                                MOUNT CARMEL FOUNDATION
+13: PFI-b8e7fba25030a57e                      DESTINY VALEZ CO RIDER UNIVERSITY
+14: PFI-c1970ae8d52df8c6                                 BLUE VALLEY NORTH HIGH
+15: PFI-c5f8254f1f6bcba8                              FULMER LIBRARY FOUNDATION
+16: PFI-c95d083697ba5da9                                              DIAMOND 8
+17: PFI-d4ba9c5e350b7e7c                                    CONG KEHILATH YAKOV
+18: PFI-dede118cc7695bac                              THE UNIVERSITY OF ARIZONA
+19: PFI-dedeecf19a59d56c                                OMAHA NORTH HIGH SCHOOL
+20: PFI-fc694b9ca909cbce                                             UNICEF USA
+21: PFI-fd53290514d8fd69                                KHAL CHASIDEI CHERNOBYL
+22: PFI-ff1d00c89db19ab4                         TARRANT COUNTY COMM FOUNDATION
+                grant_id                                                 name_x
+                  <char>                                                 <char>
+              verdict      pick      gt_d    p1
+               <char>    <char>    <char> <num>
+ 1: NO_ORG_UNFINDABLE 237086391           0.908
+ 2:         ORG_FOUND 421607378 770304127 0.759
+ 3:         ORG_FOUND 352528741 620476822 0.886
+ 4:         ORG_FOUND 516016065 516000297 0.798
+ 5:         ORG_FOUND 620476822 352528741 0.979
+ 6:         ORG_FOUND 311501057 820337301 0.925
+ 7: NO_ORG_NOT_EXEMPT 273319412           0.846
+ 8:         ORG_FOUND 133590026 562676533 0.777
+ 9:         ORG_FOUND 271755412 846129064 0.822
+10:         ORG_FOUND 383481677 371430158 0.784
+11: NO_ORG_NOT_EXEMPT 900355477           0.855
+12:         ORG_FOUND 311308555 311113966 0.843
+13: NO_ORG_INDIVIDUAL 210650678           0.901
+14: NO_ORG_NOT_EXEMPT 481072374           0.762
+15:         ORG_FOUND 836015259 742295714 0.857
+16: NO_ORG_NOT_EXEMPT 934379136           0.971
+17:         ORG_FOUND 237332842 113050070 0.852
+18: NO_ORG_NOT_EXEMPT 866050388           0.821
+19: NO_ORG_NOT_EXEMPT 470762209           0.980
+20:         ORG_FOUND 203287404 131760110 0.914
+21:         ORG_FOUND 510142958 112927523 0.946
+22:         ORG_FOUND 752277475 752267767 0.764
+              verdict      pick      gt_d    p1
+               <char>    <char>    <char> <num>
+p95 YES: 140  wrong: 7 
+Key: <grant_id>
+               grant_id                                                 name_x
+                 <char>                                                 <char>
+1: PFI-09e80cc8c7469c4e                           South Florida Rescue & Rehab
+2: PFI-5bb9eebeffe7d63a VANDERBILT UNIVERSITY - VANDERBILT CHILDREN'S HOSPITAL
+3: PFI-707ffefc96e81084                                  METRO MEALS ON WHEELS
+4: PFI-c95d083697ba5da9                                              DIAMOND 8
+5: PFI-dedeecf19a59d56c                                OMAHA NORTH HIGH SCHOOL
+6: PFI-fc694b9ca909cbce                                             UNICEF USA
+7: PFI-fd53290514d8fd69                                KHAL CHASIDEI CHERNOBYL
+             verdict      pick      gt_d
+              <char>    <char>    <char>
+1: NO_ORG_UNFINDABLE 237086391          
+2:         ORG_FOUND 620476822 352528741
+3:         ORG_FOUND 311501057 820337301
+4: NO_ORG_NOT_EXEMPT 934379136          
+5: NO_ORG_NOT_EXEMPT 470762209          
+6:         ORG_FOUND 203287404 131760110
+7:         ORG_FOUND 510142958 112927523
+
+==== clogit coefficients (standardized; mean over 5 folds) ====
+clogit_core lambda by fold: 3 3 3 3 3 
+                       term          mean         sd sign_stable
+                     <char>         <num>      <num>      <lgcl>
+ 1:           NONE:n_name90  1.6008543670 0.12079670        TRUE
+ 2:                state_eq  1.2235121664 0.33776262        TRUE
+ 3:      NONE:q_n_cand_eins  1.0610954817 0.05039726        TRUE
+ 4:          NONE_intercept  0.9506098642 0.18469483        TRUE
+ 5:      ein_any_name_exact  0.8857615230 0.04909287        TRUE
+ 6:      NONE:best_cmp_name -0.8806068001 0.12145045        TRUE
+ 7:          NONE:q_n_close  0.6424150742 0.11972123        TRUE
+ 8:                cmp_name  0.5631588526 0.04105438        TRUE
+ 9:  NONE:g_flag_government  0.5510257365 0.09891157        TRUE
+10:               sim_tsort  0.5130710627 0.05400606        TRUE
+11:      NONE:rt_individual  0.3982955587 0.08250540        TRUE
+12:          ein_legal_eq_x  0.3809268851 0.05814259        TRUE
+13:               sib_added -0.3327850292 0.06472602        TRUE
+14:               veto_soft -0.3161747048 0.03505558        TRUE
+15:            kw_booster_y -0.2992855159 0.06229643        TRUE
+16:                cmp_city  0.2584792843 0.08847866        TRUE
+17:      NONE:g_log_dollars -0.2338599368 0.05928737        TRUE
+18:              cmp_street  0.2166415780 0.01936932        TRUE
+19:         kw_foundation_y -0.2053230287 0.03819545        TRUE
+20:                cmp_zip5  0.1418733469 0.10466947       FALSE
+21:        fr_grantee_prior  0.1312538578 0.02627884        TRUE
+22:        NONE:g_n_funders -0.1312467666 0.18015955       FALSE
+23:           NONE:best_tok -0.1258171745 0.17083793       FALSE
+24:         tok_idf_cov_min  0.1140055370 0.19691253       FALSE
+25:          fr_addr_anchor  0.1095813571 0.02337106        TRUE
+26:                   arm_y  0.1055601653 0.03180789        TRUE
+27:      NONE:best_zip_name  0.1006340321 0.04528858        TRUE
+28:  NONE:g_flag_individual -0.0983349417 0.27404651       FALSE
+29:        NONE:q_top_score -0.0924303095 0.07660435       FALSE
+30: q_other_exact_while_not -0.0888495357 0.06190524        TRUE
+31:         NONE:best_prior -0.0634378852 0.06388364       FALSE
+32:                    veto -0.0607578341 0.01455566        TRUE
+33:         veto_legal_form -0.0483966689 0.04517923       FALSE
+34:         NONE:any_anchor  0.0454611351 0.09127872       FALSE
+35:      fr_same_funder_any  0.0374181420 0.01441786        TRUE
+36:         NONE:g_n_grants -0.0338890126 0.03521300       FALSE
+37:   NONE:rt_other_unknown  0.0085125404 0.09253719       FALSE
+38:   NONE:g_looks_personal  0.0008613091 0.05268462       FALSE
+                       term          mean         sd sign_stable
+                     <char>         <num>      <num>      <lgcl>
+clogit_rule lambda by fold: 3 3 3 3 3 
+                       term          mean         sd sign_stable
+                     <char>         <num>      <num>      <lgcl>
+ 1:           NONE:n_name90  1.5023842716 0.12645294        TRUE
+ 2:          NONE_intercept  1.4177054601 0.21243635        TRUE
+ 3:                state_eq  1.1488612888 0.31981801        TRUE
+ 4:      NONE:q_n_cand_eins  1.0499731918 0.04806659        TRUE
+ 5:      NONE:best_cmp_name -0.9289803545 0.12105443        TRUE
+ 6:      ein_any_name_exact  0.8234641220 0.04608409        TRUE
+ 7:          NONE:q_n_close  0.6668294479 0.12457140        TRUE
+ 8:  NONE:g_flag_government  0.5364876165 0.09508164        TRUE
+ 9:               sim_tsort  0.4736614811 0.04805992        TRUE
+10:      NONE:rt_individual  0.4066562801 0.08165209        TRUE
+11:          ein_legal_eq_x  0.4039341890 0.05852562        TRUE
+12:               sib_added -0.3207801838 0.05875346        TRUE
+13:               veto_soft -0.3102863815 0.03753338        TRUE
+14:            kw_booster_y -0.2924259194 0.05478179        TRUE
+15:              rule_score  0.2832925810 0.04502341        TRUE
+16:          q_rule_gap_top -0.2618174864 0.07683133        TRUE
+17:              cmp_street  0.2138455657 0.01886201        TRUE
+18:      NONE:g_log_dollars -0.2127973362 0.05463576        TRUE
+19:                cmp_city  0.2061603980 0.09262573        TRUE
+20:         kw_foundation_y -0.2031401990 0.03807502        TRUE
+21:        NONE:g_n_funders -0.1437330942 0.17424289       FALSE
+22:        fr_grantee_prior  0.1295286892 0.02663582        TRUE
+23:           NONE:best_tok -0.1112960532 0.16649590       FALSE
+24:          fr_addr_anchor  0.1055870365 0.02373935        TRUE
+25:                   arm_y  0.1023267973 0.02938414        TRUE
+26:         tok_idf_cov_min  0.0947214694 0.19850051       FALSE
+27:        NONE:q_top_score -0.0945694060 0.05961209        TRUE
+28:  NONE:g_flag_individual -0.0898055241 0.27001000       FALSE
+29: q_other_exact_while_not -0.0756465186 0.05983518        TRUE
+30:         NONE:best_prior -0.0651890652 0.05977673       FALSE
+31:                cmp_name -0.0617346010 0.13658586       FALSE
+32:                    veto -0.0584815470 0.01257409        TRUE
+33:         veto_legal_form -0.0485597986 0.04573670       FALSE
+34:         NONE:any_anchor  0.0462870986 0.09619076       FALSE
+35:         NONE:g_n_grants -0.0455484329 0.04051005       FALSE
+36:      fr_same_funder_any  0.0393597454 0.01438055        TRUE
+37:      NONE:best_zip_name -0.0218498374 0.05010823       FALSE
+38:                cmp_zip5  0.0142451423 0.10248923       FALSE
+39:   NONE:rt_other_unknown  0.0087432087 0.08998659       FALSE
+40:   NONE:g_looks_personal -0.0002434873 0.05579190       FALSE
+                       term          mean         sd sign_stable
+                     <char>         <num>      <num>      <lgcl>
+
+abstain (top-1 right) logit coefficients, rank_pw_abstain:
+                 term        mean         sd
+               <char>       <num>      <num>
+ 1:                s1  1.27355727 0.23708890
+ 2:               gap  0.68347226 0.12524849
+ 3:       (Intercept)  0.67552964 0.11413389
+ 4: g_flag_government -0.63043406 0.27176607
+ 5:     best_cmp_name  0.60919416 0.18053410
+ 6:     rt_individual -0.57460665 0.29925440
+ 7:          n_name90 -0.47993036 0.16526074
+ 8: g_flag_individual  0.38647766 0.34567779
+ 9:     q_n_cand_eins -0.31733146 0.22976985
+10:        any_anchor  0.26103659 0.12000648
+11:        g_n_grants  0.25534620 0.16615375
+12:         q_n_close -0.24654078 0.10345195
+13:       q_top_score  0.11851365 0.16091538
+14:       g_n_funders -0.10811039 0.21115682
+15:     best_zip_name  0.07834515 0.04497164
+16:     g_log_dollars -0.07007343 0.07776890
+17:  g_looks_personal  0.06510028 0.08283878
+18:  rt_other_unknown  0.05816400 0.05806847
+19:        best_prior -0.04305564 0.08836442
+20:          best_tok -0.02927664 0.14838232
+21:            share1  0.02014045 0.30624830
+                 term        mean         sd
+               <char>       <num>      <num>

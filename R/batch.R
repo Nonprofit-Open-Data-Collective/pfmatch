@@ -33,6 +33,17 @@ NULL
 #'   and the status gains `dyad_collapsed`, `dyad_id`, `dyad_class`,
 #'   `dyad_alt_ein` and `dyad_from_ein`. See *Where the collapse runs*.
 #' @param dyad_config Settings for that collapse; see [pf_dyad_config()].
+#' @param refine Optional [pf_refine_config()]: the opt-in `MAYBE`
+#'   refinements, [pf_rerank_maybe()] then [pf_promote_maybe()], applied to
+#'   each batch after the dyad collapse. The status gains `rerank`,
+#'   `rerank_from_ein`, `promote_p`, `promote_reason` and `promote_from_ein`.
+#'   `NULL` (the default) runs neither. See *Where the refinements run*.
+#' @param grant_rows Optional grant rows of the identities in `grants` (for
+#'   example [pf_prepare()]`$grants`), linked by `recipient_id` to
+#'   `grants$grant_id`. Read only by `refine`: the promote head's group
+#'   features count every grant row of an identity, and re-rank rule E1 checks
+#'   every address it filed under. `NULL`: the one row per identity in
+#'   `grants`. [pf_link()] passes its prepared grant rows.
 #' @param resume Reuse batches whose checkpoint file already exists **and whose
 #'   run stamp matches this call**. A checkpoint written under different
 #'   settings is an error, not a cache hit; see *Checkpoints are stamped*.
@@ -55,11 +66,25 @@ NULL
 #' only**, so a per-batch collapse is identical to a whole-file one; batching
 #' cannot change the answer.
 #'
+#' @section Where the refinements run:
+#' With `refine` set, each batch runs, in order: the cascade,
+#' [pf_drop_self_matches()], [pf_dyad_collapse()], [pf_rerank_maybe()],
+#' [pf_promote_maybe()], [pf_status()]. Both refinements need the scored pairs,
+#' so they run in the loop for the same reason the collapse does. The re-rank
+#' comes first so the promote head judges the re-ranked pick. Only `MAYBE`
+#' identities are touched. Everything that does not depend on the batch (the
+#' BMF, the ORG-TEXT IDF, the prior run's `YES` picks) is prepared once by
+#' [pf_refine_config()]; each batch's own identities are left out of the prior
+#' run's evidence before it is counted.
+#'
 #' @section Checkpoints are stamped:
 #' Every checkpoint carries a `pf_stamp` attribute recording what produced it:
 #' reference size and column set, the normalizer signature, the pass table, the
 #' [npmatch::np_config()], `method`, `recover`, `self_guard`, and the shape of
-#' `dyads` with its `dyad_config`. On resume the stamp must match this call or
+#' `dyads` with its `dyad_config`, and, when given, the `refine` settings
+#' (which steps, edits, mode, threshold, head, and the size of each input table,
+#' with `grant_rows`). A run without `refine` stamps exactly as before it
+#' existed, so its checkpoints stay valid. On resume the stamp must match this call or
 #' `pf_run_batches()` stops.
 #'
 #' This guards a specific silent failure, measured in
@@ -82,7 +107,10 @@ pf_run_batches <- function(grants, ref, dir = "data-dev/batches",
                            recover = TRUE, self_guard = TRUE,
                            dyads = NULL, dyad_config = pf_dyad_config(),
                            resume = TRUE, verbose = TRUE,
-                           check_reference = c("auto", "stop", "warn", "ignore")) {
+                           check_reference = c("auto", "stop", "warn", "ignore"),
+                           refine = NULL, grant_rows = NULL) {
+  if (!is.null(refine) && !inherits(refine, "pf_refine_config"))
+    stop("pf_run_batches(): `refine` must come from pf_refine_config().", call. = FALSE)
   check_reference <- match.arg(check_reference)
   # Check once here rather than once per batch: the message is identical every
   # time and a four-batch run would print it four times.
@@ -128,7 +156,19 @@ pf_run_batches <- function(grants, ref, dir = "data-dev/batches",
   # that gains them here stamp the same: the two produce identical results and a
   # stamp that separated them would refuse a legitimate resume.
   stamp <- .pf_run_stamp(ref, passes, config, method, recover, self_guard,
-                         dyads, dyad_config)
+                         dyads, dyad_config, refine, grant_rows)
+  # Every grant row of each batch's identities, found once rather than by a
+  # scan of all rows per batch.
+  gr_idx <- NULL
+  if (!is.null(refine) && !is.null(grant_rows)) {
+    rid <- if (!is.null(grant_rows$recipient_id)) as.character(grant_rows$recipient_id)
+           else as.character(grant_rows$grant_id)
+    bof <- integer(n)
+    for (b in seq_along(idx)) bof[idx[[b]]] <- b
+    gr_idx <- split(seq_along(rid), factor(bof[match(rid, as.character(grants$grant_id))],
+                                           levels = seq_along(idx)))
+    rm(rid, bof)
+  }
   timing <- numeric(0)
   out <- vector("list", length(idx))
   for (b in seq_along(idx)) {
@@ -155,8 +195,15 @@ pf_run_batches <- function(grants, ref, dir = "data-dev/batches",
       if (!is.null(dyads))
         m <- suppressMessages(pf_dyad_collapse(m, dyads, dyad_config,
                                                np_config = config))
+      # The refinements, for the same reason: they read the scored pairs. Re-rank
+      # first, so the promote head sees the re-ranked pick.
+      if (!is.null(refine)) {
+        gr <- if (is.null(gr_idx)) NULL else .pf_take_rows(grant_rows, gr_idx[[b]])
+        m <- .pf_refine_batch(m, refine, ref, grant_rows = gr, dyads = dyads)
+      }
       st <- pf_status(m)
       if (!is.null(dyads)) st <- .pf_attach_dyad_cols(st, m)
+      if (!is.null(refine)) st <- .pf_attach_refine_cols(st, m)
       st$batch <- b
       el <- proc.time()[["elapsed"]] - t0
       timing <<- c(timing, el)
@@ -168,6 +215,10 @@ pf_run_batches <- function(grants, ref, dir = "data-dev/batches",
           b, length(idx), format(nrow(st), big.mark = ","),
           tb[["YES"]], tb[["MAYBE"]], tb[["NO"]], tb[["OOS"]],
           el, el / nrow(st) * 1000)
+      if (!is.null(refine))
+        say("            refine: %d re-ranked, %d promoted to YES",
+            sum(!is.na(st$rerank)),
+            sum(st$promote_reason %in% c("keep_pick", "free", "free:repick")))
       TRUE
     }, error = function(e) { say("  [%3d/%3d] FAILED: %s", b, length(idx), conditionMessage(e)); FALSE })
     # a failed batch leaves no checkpoint, so a later resume retries just that one
@@ -229,9 +280,9 @@ pf_batch_report <- function(status) {
 # `dyads` is summarised the same way. The unified rebuild moved substitutable
 # pairs 29,238 -> 29,230, so the class counts do separate real rebuilds.
 .pf_run_stamp <- function(ref, passes, config, method, recover, self_guard,
-                          dyads, dyad_config) {
+                          dyads, dyad_config, refine = NULL, grant_rows = NULL) {
   refr <- if (is.list(ref) && !is.null(ref$reference)) ref$reference else ref
-  list(
+  s <- list(
     ref_rows    = if (is.null(refr)) NA_integer_ else nrow(refr),
     ref_cols    = if (is.null(refr)) NULL else sort(names(refr)),
     normalizer  = tryCatch(npmatch::np_normalize_signature(),
@@ -245,6 +296,17 @@ pf_batch_report <- function(status) {
                     list(n = nrow(dyads),
                          classes = table(as.character(dyads$dyad_class))),
     dyad_config = if (is.null(dyads)) NULL else dyad_config)
+  # Added only when given, so a run without refinements stamps exactly as it
+  # did before they existed and its checkpoints still resume.
+  if (!is.null(refine))
+    s$refine <- c(refine$id,
+                  list(grant_rows = if (is.null(grant_rows)) NA_integer_ else nrow(grant_rows)))
+  s
+}
+
+# Rows of a data frame or data.table by position.
+.pf_take_rows <- function(x, i) {
+  if (data.table::is.data.table(x)) x[i] else x[i, , drop = FALSE]
 }
 
 # Does a stamped setting still mean the same thing? identical() is the fast

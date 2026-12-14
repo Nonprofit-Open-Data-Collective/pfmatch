@@ -1,0 +1,9 @@
+Warning message:
+package 'xgboost' was built under R version 4.4.3 
+features: all 198  noN 176 
+[mono] fold 1: depth 3 eta 0.05 mcw 5 nrounds 294 inner logloss 0.0085 (3.8 mins)
+[mono] fold 2: depth 3 eta 0.05 mcw 5 nrounds 333 inner logloss 0.0142 (6.7 mins)
+[mono] fold 3: depth 3 eta 0.05 mcw 1 nrounds 182 inner logloss 0.0152 (8.8 mins)
+[mono] fold 4: depth 2 eta 0.05 mcw 1 nrounds 547 inner logloss 0.0050 (12.9 mins)
+[mono] fold 5: depth 2 eta 0.05 mcw 1 nrounds 379 inner logloss 0.0081 (15.8 mins)
+done mono 948 s

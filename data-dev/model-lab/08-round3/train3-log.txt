@@ -1,0 +1,16 @@
+Warning message:
+package 'xgboost' was built under R version 4.4.3 
+               variant   sample groups  top1   yes wrong  prec yes_keep wrong_keep    no no_lost  t_yes t_keep    t_no
+                <char>   <char>  <int> <num> <int> <int> <num>    <int>      <int> <int>   <int>  <num>  <num>   <num>
+1:                 noN      all    621  77.7   216    10  95.4      177          8    69       3 0.8492 0.8216 0.06286
+2:                 noN     gold    433  77.0   152     5  96.7      128          3    52       2 0.8492 0.8216 0.06286
+3:                 noN holdout1    188  79.5    64     5  92.2       49          5    17       1 0.8492 0.8216 0.06286
+4:           noN_trunc      all    621  77.3   203    10  95.1      188          9    63       3 0.8637 0.8002 0.04898
+5:           noN_trunc     gold    433  77.0   146     5  96.6      138          4    49       2 0.8637 0.8002 0.04898
+6:           noN_trunc holdout1    188  78.1    57     5  91.2       50          5    14       1 0.8637 0.8002 0.04898
+7: noN_trunc+truncrule      all    621  77.7   205    10  95.1      193          9    67       3 0.8617 0.7783 0.05619
+8: noN_trunc+truncrule     gold    433  77.3   148     5  96.6      141          5    54       2 0.8617 0.7783 0.05619
+9: noN_trunc+truncrule holdout1    188  78.8    57     5  91.2       52          4    13       1 0.8617 0.7783 0.05619
+[23:03:40] WARNING: src/c_api/c_api.cc:1573: Saving model in the UBJSON format as default.  You can use a file extension: `json` or `ubj` to choose between formats.
+[23:03:54] WARNING: src/c_api/c_api.cc:1573: Saving model in the UBJSON format as default.  You can use a file extension: `json` or `ubj` to choose between formats.
+saved final models, heads and thresholds

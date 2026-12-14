@@ -1,0 +1,32 @@
+anchors 36992, org-text EINs 544917 
+                                            run  top1   yes wrong_yes    no
+                                         <char> <num> <int>     <int> <int>
+1:                              package default  56.3     6         2     2
+2:           package + pf_rerank_maybe (E1, E2)  60.3     6         2     2
+3:       package + pf_rerank_maybe (E1, E2, E4)  60.9     6         2     2
+4: package + rerank (E1, E2) + not_exempt_guard  60.3     6         2    12
+   no_loss
+     <int>
+1:       1
+2:       1
+3:       1
+4:       2
+               rerank     N
+               <char> <int>
+1:  E2:stnum_conflict    17
+2:  E1:anchor_orgtext    27
+3: E2:foundation_word     3
+package pick == lab-simulated pick on 181 of 188 groups 
+Key: <grant_id>
+               grant_id edit_pick       pkg rule_pick edit_rule correct_ein
+                 <char>    <char>    <char>    <char>    <char>      <char>
+1: PFI-088767f41b30f405 046138357 043427247 043477793        R1            
+2: PFI-0e0b132615771682 237359018 111630917 111630917        R2   237359018
+3: PFI-3b04fb41be5a2557 866052446 951691014 951691014        R1   866052446
+4: PFI-b56bef7a75b903ba 311107354 341812086 341812086        R2   311107354
+5: PFI-cfee1498428182d2 201610041 113358114 113358114        R1   201610041
+6: PFI-d48c9cd9664df1ee 251561855 270158955 270158955        R2   251561855
+7: PFI-d6bd64ffacd0ec9a 237347301 061160280 061160280        R2   237347301
+                    .id            rerank       from         to
+                 <char>            <char>     <char>     <char>
+1: PFI-088767f41b30f405 E2:stnum_conflict 04-3477793 04-3427247

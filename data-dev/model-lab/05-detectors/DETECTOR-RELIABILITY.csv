@@ -1,0 +1,16 @@
+flag,fires,none,none_rate,not_exempt,individual,unfindable,linkable_lost,base_rate
+d_person,15,9,0.6,1,8,0,6,0.186
+d_person_co_edu,4,4,1,0,4,0,0,0.186
+d_scholar_words,2,2,1,0,2,0,0,0.186
+d_public_school,20,19,0.95,18,1,0,1,0.186
+d_public_univ,9,5,0.556,2,3,0,4,0.186
+d_library,5,3,0.6,3,0,0,2,0.186
+d_gov_agency,13,10,0.769,10,0,0,3,0.186
+d_public_body,41,33,0.805,29,4,0,8,0.186
+d_team_no_booster,4,1,0.25,1,0,0,3,0.186
+d_church,34,9,0.265,0,0,9,25,0.186
+d_pta_state,12,10,0.833,0,0,10,2,0.186
+d_business,6,0,0,0,0,0,6,0.186
+d_private_school,10,3,0.3,1,0,2,7,0.186
+d_support_word,119,15,0.126,0,0,15,104,0.186
+d_no_good_cand,50,15,0.3,11,2,2,35,0.186

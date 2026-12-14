@@ -1,0 +1,73 @@
+fixed re-rank rules, per fold (switched groups: alt right / right pick lost):
+      rule  fold switched alt_right pick_lost
+    <char> <int>    <int>     <int>     <int>
+ 1:     R1     1       12         7         2
+ 2:     R1     2       12         8         4
+ 3:     R1     3        7         5         0
+ 4:     R1     4        4         2         1
+ 5:     R1     5        6         4         1
+ 6:     R2     1        3         2         0
+ 7:     R2     2        6         3         2
+ 8:     R2     3        3         2         0
+ 9:     R2     4        8         1         3
+10:     R2     5        5         0         0
+11:     R3     3        3         1         1
+12:     R3     4        2         2         0
+13:     R3     5        4         3         1
+     rule switched alt_right pick_lost   net
+   <char>    <int>     <int>     <int> <int>
+1:     R1       41        26         8    18
+2:     R2       25         8         5     3
+3:     R3        9         6         2     4
+               variant      mode operating_point        t     m n_yes wrong_yes recall_auto precision top1_acc  n_no reject_precision reject_loss
+                <char>    <char>          <char>    <num> <num> <int>     <int>       <num>     <num>    <num> <int>            <num>       <int>
+ 1:   rules_rerank_oof      free             p95 0.437945  0.10    29         1        7.91     96.55    62.99     0               NA           0
+ 2:   rules_rerank_oof      free             p90 0.410050  0.05    37         3        9.60     91.89    62.99     0               NA           0
+ 3:   rules_rerank_oof      free         utility 0.470050  0.05    27         0        7.63    100.00    62.99     0               NA           0
+ 4:   rules_rerank_oof      free        reject95      Inf  0.00     0         0        0.00        NA    62.99     6              100           0
+ 5:   rules_rerank_oof keep_pick             p95      Inf  0.00     0         0        0.00        NA    58.47     0               NA           0
+ 6:   rules_rerank_oof keep_pick             p90      Inf  0.00     0         0        0.00        NA    58.47     0               NA           0
+ 7:   rules_rerank_oof keep_pick         utility      Inf  0.00     0         0        0.00        NA    58.47     0               NA           0
+ 8:   rules_rerank_oof keep_pick        reject95      Inf  0.00     0         0        0.00        NA    58.47     6              100           0
+ 9: rules_rerank_fixed      free             p95 0.437945  0.10    31         1        8.47     96.77    66.10     0               NA           0
+10: rules_rerank_fixed      free             p90 0.410050  0.05    39         3       10.17     92.31    66.10     0               NA           0
+11: rules_rerank_fixed      free         utility 0.470050  0.05    29         0        8.19    100.00    66.10     0               NA           0
+12: rules_rerank_fixed      free        reject95      Inf  0.00     0         0        0.00        NA    66.10     6              100           0
+13: rules_rerank_fixed keep_pick             p95      Inf  0.00     0         0        0.00        NA    58.47     0               NA           0
+14: rules_rerank_fixed keep_pick             p90      Inf  0.00     0         0        0.00        NA    58.47     0               NA           0
+15: rules_rerank_fixed keep_pick         utility      Inf  0.00     0         0        0.00        NA    58.47     0               NA           0
+16: rules_rerank_fixed keep_pick        reject95      Inf  0.00     0         0        0.00        NA    58.47     6              100           0
+17:     rules_full_oof      free             p95 0.437945  0.05   110         5       29.66     95.45    62.99     0               NA           0
+18:     rules_full_oof      free             p90 0.410050  0.05   112         6       29.94     94.64    62.99     0               NA           0
+19:     rules_full_oof      free         utility 0.470050  0.05   103         3       28.25     97.09    62.99     0               NA           0
+20:     rules_full_oof      free        reject95      Inf  0.00     0         0        0.00        NA    62.99     8              100           0
+21:     rules_full_oof keep_pick             p95 0.896040  0.00    92         3       25.14     96.74    58.47     0               NA           0
+22:     rules_full_oof keep_pick             p90 0.470050  0.00   126        12       32.20     90.48    58.47     0               NA           0
+23:     rules_full_oof keep_pick         utility 0.902932  0.00    86         2       23.73     97.67    58.47     0               NA           0
+24:     rules_full_oof keep_pick        reject95      Inf  0.00     0         0        0.00        NA    58.47     8              100           0
+25:   rules_full_fixed      free             p95 0.437945  0.05   112         5       30.23     95.54    66.10     0               NA           0
+26:   rules_full_fixed      free             p90 0.410050  0.05   114         6       30.51     94.74    66.10     0               NA           0
+27:   rules_full_fixed      free         utility 0.470050  0.05   105         3       28.81     97.14    66.10     0               NA           0
+28:   rules_full_fixed      free        reject95      Inf  0.00     0         0        0.00        NA    66.10     8              100           0
+29:   rules_full_fixed keep_pick             p95 0.896040  0.00    93         3       25.42     96.77    58.47     0               NA           0
+30:   rules_full_fixed keep_pick             p90 0.470050  0.00   127        12       32.49     90.55    58.47     0               NA           0
+31:   rules_full_fixed keep_pick         utility 0.902932  0.00    87         2       24.01     97.70    58.47     0               NA           0
+32:   rules_full_fixed keep_pick        reject95      Inf  0.00     0         0        0.00        NA    58.47     8              100           0
+33: rules_promote_only      free             p95 0.470050  0.05   109         5       29.38     95.41    59.04     0               NA           0
+34: rules_promote_only      free             p90 0.410050  0.05   119         9       31.07     92.44    59.04     0               NA           0
+35: rules_promote_only      free         utility 0.470050  0.20   103         4       27.97     96.12    59.04     0               NA           0
+36: rules_promote_only      free        reject95      Inf  0.00     0         0        0.00        NA    59.04     6              100           0
+37: rules_promote_only keep_pick             p95 0.896040  0.00    96         4       25.99     95.83    58.47     0               NA           0
+38: rules_promote_only keep_pick             p90 0.896040  0.00    96         4       25.99     95.83    58.47     0               NA           0
+39: rules_promote_only keep_pick         utility 0.902932  0.00    90         3       24.58     96.67    58.47     0               NA           0
+40: rules_promote_only keep_pick        reject95      Inf  0.00     0         0        0.00        NA    58.47     6              100           0
+41: rpart_promote_tree      free             p95      Inf  0.00     0         0        0.00        NA    58.47     0               NA           0
+42: rpart_promote_tree      free             p90 0.961039  0.00    20         2        5.08     90.00    58.47     0               NA           0
+43: rpart_promote_tree      free         utility      Inf  0.00     0         0        0.00        NA    58.47     0               NA           0
+44: rpart_promote_tree      free        reject95      Inf  0.00     0         0        0.00        NA    58.47     2              100           0
+45: rpart_promote_tree keep_pick             p95      Inf  0.00     0         0        0.00        NA    58.47     0               NA           0
+46: rpart_promote_tree keep_pick             p90 0.961039  0.00    20         2        5.08     90.00    58.47     0               NA           0
+47: rpart_promote_tree keep_pick         utility      Inf  0.00     0         0        0.00        NA    58.47     0               NA           0
+48: rpart_promote_tree keep_pick        reject95      Inf  0.00     0         0        0.00        NA    58.47     2              100           0
+               variant      mode operating_point        t     m n_yes wrong_yes recall_auto precision top1_acc  n_no reject_precision reject_loss
+                <char>    <char>          <char>    <num> <num> <int>     <int>       <num>     <num>    <num> <int>            <num>       <int>

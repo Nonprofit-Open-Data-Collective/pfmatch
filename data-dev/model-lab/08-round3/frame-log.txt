@@ -1,0 +1,7 @@
+train3: 88389 rows, 621 groups (gold=435 holdout1=188); recoverable 447, NONE 118
+
+== truncation features vs labels (623 groups) ==
+groups with a cut-length name and an extending candidate: 7
+  extending candidate is the true EIN: 5 rows of 65 (5 groups have the true EIN among extenders)
+  rows that drop the cut word while another extends: 361, true EIN among them 0
+  cascade picks that drop the cut word while another extends: 1 (right 0)

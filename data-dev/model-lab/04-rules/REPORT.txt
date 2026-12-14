@@ -1,0 +1,263 @@
+04-rules: interpretable rule edits on top of the pfmatch cascade  (2026-12-13)
+==============================================================================
+RULE-BASED ON TOP OF THE CASCADE. Every variant starts from rule_score and rule_pick
+(the current pipeline's own score and pick) and applies a few named edits: this is
+rule imitation plus edits, not an independent model. All numbers: 435 gold groups,
+unweighted, operating points chosen by the shared evaluator. There is no locked
+holdout in this round: the next freshly labelled draw is the holdout.
+
+Scripts: 01-errors-dump.R (case dump, errors-dump.txt), 02-prep.R (binaries, frames,
+error shapes -> errors.csv), 03-mine.R (exhaustive 1-2 condition rules + rpart, OOF;
+CURATED=1 for the 95-binary curated set; logs mine-log.txt / mine-curated-log.txt),
+04-hand-rules.R (per-fold check of stated rules, hand-rules-log.txt), 05-score.R
+(scorer + evaluator, score-log.txt), 06-cases.R (cases-log.txt).
+
+1. VERDICT
+----------
+* Re-ranking is where rules pay. One rule -- "take another candidate if it is
+  address-anchored (a YES identity at the same street+ZIP matched it) and files
+  ORG-TEXT" -- was the top mined re-rank rule in 5 of 5 training folds, and switches
+  41 groups: 26 to the right EIN, 8 right picks lost (net +18). With two weaker
+  house-number rules, top-1 goes from 58.5% (cascade) to 66.1% (fixed rule set) /
+  63.0% (rules re-mined inside each fold, strictly out of fold).
+* Promote: exhaustive 1-2 condition mining at >=97% train precision does NOT hold out
+  of fold (82-83% OOF over 50-96 groups): with ~500 binaries the search finds lucky
+  rules. The rpart trees repeatedly split on "candidate files program text" x "house
+  number equal"; written as a rule with a no-rival-anchor guard (P4) it holds 92/96 =
+  95.8%, every fold >= 89%. That shape was read off the trees and the guard added by
+  hand, so it is partly in-sample: treat 95.8% as optimistic (strict OOF tree: 90%).
+* Reject: nothing reaches 95%. The best group rule (J6, tie band >= 4 around a small,
+  unanchored pick) is 82%; it is a search-queue router, not an auto-NO.
+* Best variant rules_full_fixed (free): p95 112 YES / 5 wrong (95.5%, recall 30.2%)
+  vs the cascade's 23 YES at 91.3% (recall 5.9%); top-1 66.1% vs 58.5%.
+  Honest expectation on a fresh draw: ~25-30% auto-accept at ~90-95%, +4-7 pts top-1.
+
+2. BEST VARIANT VS BASELINES (all 435 groups)
+---------------------------------------------
+variant / mode            op        YES wrong  prec   [boot CI]     recall  top1   NO  rej.prec
+cascade_current           rule       23   2    91.3   [77.8,100]     5.93  58.47   7   85.7
+rule_score (smoke)        p95         0   -     -                    0.00  59.89   0    -
+rule_score (smoke)        p90        34   2    94.1                  9.04  59.89   0    -
+rule_score (smoke)        reject95    0                                            6   100
+rules_full_fixed free     p95       112   5    95.54 [91.2,99.1]    30.23  66.10   -
+rules_full_fixed free     p90       114   6    94.74 [90.2,98.4]    30.51  66.10   -
+rules_full_fixed free     utility   105   3    97.14 [93.7,100]     28.81  66.10   -
+rules_full_fixed free     reject95    0                                     66.10   8   100
+rules_full_fixed keep_pk  p95        93   3    96.77 [92.9,100]     25.42  58.47
+rules_full_fixed keep_pk  p90       127  12    90.55                32.49  58.47
+rules_full_fixed keep_pk  utility    87   2    97.70                24.01  58.47
+rules_full_fixed keep_pk  reject95                                              8   100
+rules_full_oof   free     p95       110   5    95.45                29.66  62.99   (re-rank rules mined in-fold)
+rules_rerank_fixed free   p95        31   1    96.77                 8.47  66.10   (re-rank only)
+rules_promote_only keep_pk p95       96   4    95.83                25.99  58.47
+rpart_promote_tree keep_pk p90       20   2    90.0                  5.08  58.47   (strict OOF tree; p95 not reached)
+beta95 upper error, rules_full_fixed free p95: 9.1%; keep_pick p95: 8.0%.
+Wrong YES at free p95: PFI-5d1191bfc3d26082 CITY OF HOPE - ORANGE COUNTY -> CITY OF HOPE
+BECKMAN RESEARCH INSTITUTE; PFI-8a95f07488ee1e5b MICHIGAN LEAGUE OF CONSERVATION VOTERS
+EDUCATION FUND -> ...VOTERS INC (entity vs arm); PFI-b8e7fba25030a57e DESTINY VALEZ CO
+RIDER UNIVERSITY -> RIDER UNIVERSITY (individual); PFI-c95d083697ba5da9 DIAMOND 8 ->
+DIAMOND 8 FOUNDATION (not exempt); PFI-d4ba9c5e350b7e7c CONG KEHILATH YAKOV -> CAMP
+KEHILATH YAKOV (cascade's own wrong YES).
+
+3. ERROR SHAPES (step 1: 228 groups where the cascade pick is wrong; all read)
+-------------------------------------------------------------------------------
+Classified by explicit rules over the pick / true candidate (02-prep.R), spot-checked
+against the full case dump (errors-dump.txt). Table by group in errors.csv.
+                                                      shape     N
+                                                     <char> <int>
+ 1:         never retrieved (true EIN not among candidates)    40
+ 2:                     government / not-exempt body (NONE)    39
+ 3:                                       unfindable (NONE)    30
+ 4:                      entity vs its own foundation / arm    20
+ 5:                 exact-name collision at another address    16
+ 6:             other wrong pick (true lower by name score)    14
+ 7:  place-word namesake (shares only the town/region word)    13
+ 8:         sibling / chapter / sub-unit of the same parent    13
+ 9:                                 individual payee (NONE)    12
+10: true EIN retrieved but outside the shortlist (rank 30+)    12
+11:                near-tie at the top broken the wrong way    10
+12:    same legal name on two EINs (duplicate registration)     7
+13:                                    no candidates at all     2
+
+NONE groups, what the cascade picked:
+Key: <pick_shape>
+                                       pick_shape
+                                           <char>
+1:                            exact-name namesake
+2:               foundation/arm of the named body
+3:                                          other
+4:                           same-place other org
+5: sibling (booster/PTA/alumni) of the named body
+   government / not-exempt body (NONE) individual payee (NONE)
+                                 <int>                   <int>
+1:                                   5                       1
+2:                                   4                       0
+3:                                   4                       1
+4:                                  19                       7
+5:                                   7                       3
+   unfindable (NONE)
+               <int>
+1:                12
+2:                 2
+3:                 7
+4:                 8
+5:                 1
+
+recoverable errors with the true EIN within 0.015 of the pick score (any shape): 28 
+Reading notes:
+* Never retrieved (40) + outside the shortlist (12) + no candidates (2) = 54 linkable
+  groups no ranking rule can fix (retrieval problem: Red Cross chapters, NAACP, PTA
+  state congresses with 7,000 exact-name candidates, Wisconsin Synod ...).
+* NONE (81): the cascade's pick is usually a same-town other body (school district ->
+  booster club / PTO, library -> Friends of, police department -> police order) or a
+  booster/alumni sibling; 7 individual payees are "NAME CO <university>".
+* Entity vs own foundation/arm (20) is the largest fixable shape, both directions:
+  grant names the foundation, cascade picks the operating body (FRANCISCAN ALLIANCE,
+  NEBRASKA METHODIST HOSPITAL, OHIOHEALTH) and vice versa (VISTA CENTER FOUNDATION,
+  JUNIOR LEAGUE OF MIAMI FOUNDATION, THE MORRIS MUSEUM FOUNDATION).
+* Exact-name collision (16): bare generic names (BOY SCOUTS, FOOD BANK, CATHOLIC
+  CHARITIES, MAALOT, BIRDSONG) matched with no address to an exact-name EIN while the
+  true local body sits at the grant address with a different name.
+* 28 recoverable errors are near-ties (true within 0.015 of the pick: 0.78 vs
+  0.779999 ...): the tie is broken without looking at house number / anchors.
+
+4. SURVIVING RULES, per fold (fold 1..5: right/fires; OOF = mined on the other 4)
+----------------------------------------------------------------------------------
+Re-rank (switch to the best-scoring alternative satisfying the rule; rules applied in
+order, first firing decides). Fixed rule set, counts per fold = switched groups with
+alt right / right picks lost:
+  R1 alt fr_addr_anchor>0 & alt txt_found          f1 7/2  f2 8/4  f3 5/0  f4 2/1  f5 4/1   total 41 switched, 26 right, 8 lost, net +18
+  R2 alt stnum equal & pick stnum conflict           f1 2/0  f2 3/2  f3 2/0  f4 1/3  f5 0/0   total 25, 8 right, 5 lost, net +3  (marginal)
+  R3 alt stnum equal & pick kw_foundation=y_only     f3 1/1  f4 2/0  f5 3/1                   total 9 (after R1,R2), 6 right, 2 lost, net +4
+  Strict OOF (rules re-mined per fold, curated set): 67 switched, 29 right, 15 lost,
+  net +14. R1's shape was chosen in all 5 folds (full set: as alt anchor & street sim /
+  txt_len variants). Held-out fold stats of the
+  in-fold-chosen anchor rule (te switched/alt right/pick lost): f1 12/7/2, f2 12/8/4,
+  f3 7/5/0, f4 4/2/1, f5 6/4/1.
+Promote (rule pick right):
+  P4 stnum equal & txt_has_program & no other candidate anchored  96 fires, 92 right (95.8%)  f1 22/23 f2 23/24 f3 17/19 f4 20/20 f5 10/10
+  P3 stnum equal & txt_has_program                                 108, 101 (93.5%)          f1 23/25 f2 25/26 f3 18/20 f4 24/24 f5 11/13
+  P1 fr_addr_anchor>0                                              130, 114 (87.7%)
+  Exhaustive mined promote sets (in-fold >=97%): OOF 80/96 = 83.3% (full), 41/50 = 82%
+  (curated) -> do not survive. Recurring but non-surviving: pass=A1-name-zip5 &
+  bmf_affiliation=independent; fr_addr_anchor>0 & g_n_grants high.
+Reject (no right candidate): none >= 95%.
+  J6 q_n_close>=4 & revenue < e^11.5 & no anchor   33, 27 (81.8%)  f1 5/7 f2 5/5 f3 5/6 f4 6/8 f5 6/7
+  J2 g_flag_government                             13, 11 (84.6%)
+  J4 g_rtype=individual                            11,  8 (72.7%)
+  rpart reject trees: root-only in 1 fold, best OOF leaf 73-75% (q_n_close>=4, low revenue/assets).
+rpart promote trees (maxdepth 3, cp by in-fold 10-fold xval): stable first splits on
+txt_has_program, fr_addr_anchor>0, stnum_state=equal; OOF leaves 90-92% at the top.
+
+5. GROUPS THE RULES GET RIGHT THAT THE CASCADE GETS WRONG, AND VICE VERSA (free, top-1)
+---------------------------------------------------------------------------------------
+Net +27 picks (42 gained, 15 lost). grant_id | grant name | cascade pick -> new pick
+PFI-03dfd4d6f875a68d | VISTA CENTER | VISTA CENTER FOUNDATION | VISTA CENTER FOR THE BLIND AND VISUALLY IMPAIRED
+PFI-09c6cdeee553e086 | QUEEN CITY PREGANCY CENTER | ASSOCIATION FOR SYSTEMS MANAGEMENT QUEEN CITY | QUEEN CITY PRC
+PFI-110fd7648cd8d2a0 | FRANCISCAN ALLIANCE FOUNDATION | FRANCISCAN ALLIANCE | FRANCISCAN ALLIANCE FOUNDATION INC
+PFI-1733df20669af528 | TOLEDO NW OHIO FOODBANK | MARITIME ACADEMY OF TOLEDO | TOLEDO NORTHWESTERN OHIO FOODBANK
+PFI-276814013d8365c0 | Thaddeus Stevens Foundation & College of Technolog | THADDEUS STEVENS HOUSING | THADDEUS STEVENS FOUNDATION
+PFI-27a7e603ee70122e | KIPP KC LEGACY HIGH SCHOOL | KIPP KC SOAR | KIPP KANSAS CITY
+PFI-2f12b15af8d5b28a | AMERICAN RED CROSS - CENTRAL OKLAHOMA CHAPTER | AMERICAN RED CROSS ADAMS COUNTY CHAPTER | AMERICAN RED CROSS OF CENTRAL AND WESTERN OKLAHOMA
+PFI-2f921ace0d897217 | Haven for Hope | HAVEN FOR HOPE | HAVEN FOR HOPE OF BEXAR COUNTY
+PFI-37878c7085390f21 | BOY SCOUTS | BOY SCOUTS | BOY SCOUTS OF AMERICA
+PFI-3d52d0bda30d7df5 | UNIVERSITY OF ARIZONA GALILEO CIRCLE | UNIVERSITY OF ARIZONA ALUMNI ASSOCIATION | UNIVERSITY OF ARIZONA FOUNDATION
+PFI-3dad16e30d29790d | CENTER CITY RESIDENTS ASSOCIATION | CENTER CITY FOUNDATION | CENTER CITY RESIDENTS ASSOCIATION OF PHILADELPHIA
+PFI-3ed4072af42384d4 | CHABAD AT CHESTNUT HILL | THE CHESTNUT HILL SCHOOL | CHABAD CENTER AT CHESTNUT HILL
+PFI-4580f31aabd86cc7 | BONE MORROW FNDTN | BONE MORROW FOUNDATION | BONE MARROW AND CANCER FOUNDATION
+PFI-4c242cd6e38976ea | DAYBREAK -DAYTON OH | DAYTON HOUSE OF HOSPITALITY | DAYBREAK
+PFI-4c93f618a15ef1a6 SAN RAMON VALLEY EDUCATION FOUNDATION- QUAIL RUN LEARNING FUND | SAN RAMON VALLEY EDUCATION FOUNDATION | SAN RAMON VALLEY EDUCATION FOUNDATION
+PFI-4e955a1450ade988 | CHILDRENS HOME | CHILDRENS HOME FOUNDATION | CHILDRENS HOME SOCIETY INC
+PFI-6a75ef0776f19d31 | Hatzolah of Central Jersey | MESIVTA OF CENTRAL JERSEY | HATZOLAH EMERGENCY MEDICAL SERVICES INC
+PFI-779362638e1786a7 | Ability Food Charity | AMPPIAH DAVIS FAMILY FOUNDATION ABILITY CHARITIES | ABILITY FOUNDATION
+PFI-834232c07ead1247 | BIRDSONG | BIRDSONG | BIRDSONG NATURE CENTER
+PFI-8a5bb94a8a0194d8 | FRIENDS OF YOUTH SERVICES | FRIENDS OF YOUTH FOUNDATION | YOUTH SERVICES OF GLENVIEW- NORTHBROOK
+PFI-8ef53aa87021d6f6 | CADRE | CADRE FOUNDATION | COMMUNITY ASSET DEVELOPMENT REDEFINING CADRE
+PFI-8f05fb3ba24de5bf | Bravo Music Festival | BRAVO COLORADO MUSIC FESTIVAL ENDOWMENT FOUNDATION | BRAVO COLORADO AT VAIL-BEAVER CREEK
+PFI-996c64c9c7a66f05 | POOR CLARES OF PERPETUAL ADORATION POOR CLARES OF PERPETUAL ADORATION CANTON OHIO FOUNDATION | POOR CLARE NUNS OF PERPETUAL ADORATION
+PFI-b5ea299eb9e473f9 | Miami University Hamilton | MIAMI UNIVERSITY FOUNDATION INC | MIAMI UNIVERSITY CAMPUS KIDS
+PFI-b954bca6519d288d | QUAKER RIDGE CHARITY FUND | QUAKER RIDGE GOLF CLUB | QUAKER RIDGE EMPLOYEE CHARITY FUND
+PFI-bb5635afb85ddbc3 | CONTEMPORARY ARTS MUSEUM | CONTEMPORARY ARTS FOUNDATION | MUSEUM OF CONTEMPORARY ART
+PFI-c01571d2d0c4b54e | BETH EL | BETH EL SYNAGOGUE FOUNDATION | TEMPLE BETH EL
+PFI-c0c75c8169b6447b | SANTA YNEZ HUMANE SOCIETY | SANTA YNEZ VALLEY BOTANIC GARDEN FOUNDATION | SANTA YNEZ VALLEY HUMANE SOCIETY
+PFI-c0e7a28c394948af | MAALOT | MAALOT | CONGREGATION SHIR HA MAALOT
+PFI-c10277ea07bd9cb7 | UNION SETTLEMENT | UNION SETTLEMENT FCU | UNION SETTLEMENT ASSOC
+PFI-c4d9450988fdb5e3 | FOOD BANK | THE FOOD BANK | REGIONAL FOOD BANK OF OKLAHOMA
+PFI-c5f4ab1a88ceea6c | CITA RESCUE MISSION | CITY RESCUE MISSION | CITA
+PFI-c65d4786348333ed | Kollel Vyoel Moshe of Boro Park | YM-YWHA OF BORO PARK | KHAL VYOEL MOSHE OF BORO PARK
+PFI-d4594b642aef425d | DALLAS SPCA | DALLAS MISSION FOR LIFE DBA DALLAS LIFE FOUNDATION | SPCA OF TEXAS
+PFI-debb00c15ecd7300 | ACLU FOUNDATION | AMERICAN CIVIL LIBERTIES UNION | ACLU FOUNDATION OF VIRGINIA
+PFI-e30c54c4a8370f18 | BRISTOL BOYS & GIRLS CLUB BRISTOL BOYS & GIRLS CLUB | BOYS & GIRLS CLUB AND FAMILY CENTER OF BRISTOL | BRISTOL BGC ASSOCIATION
+PFI-e8533c86d2b25e83 | THE UNITED WAY OF CENTRAL MARYLAND INC | THE UNITED WAY OF CENTRAL MARYLAND | THE UNITED WAY OF CENTRAL MARYLAND
+PFI-e936f4e0f2f2ac53 | UNIVERSITY CITY EDUCATION FOUNDATION | UNIVERSITY CITY EAST UNIVERSITY CITY PUBLIC SCHOOLS EDUCATION FOUNDATION
+PFI-ec82c64c62ec538c | Ohio Health Foundation | OHIOHEALTH | OHIOHEALTH FOUNDATION INC
+PFI-ef461d109b851d56 | GREATER WINDHAM REGION TEN-YEAR PLAN TO END HOMELESSNESS | WINDHAM REGION CHAMBER OF COMMERCE FOUNDATION | WINDHAM REGIONAL COMMUNITY COUNCIL
+PFI-f07428a9f1d82c68 | THE MORRIS MUSEUM INC | THE MORRIS MUSEUM FOUNDATION | MORRIS MUSEUM
+PFI-f274d333b70289f9 | Neighborhood Center of South Lake | FRIENDS OF SOUTH LAKE ATHLETICS | FEED AND INSTRUCT THE HUNGRY NEIGHBORHOOD CENTER
+Lost (cascade right, rules wrong):
+PFI-209512f310ac9049 | BURLINGTON COMMUNITY POOL CORP | BURLINGTON COMMUNITY POOL BURLINGTON KIWANIS YOUTH AND FAMILY ASSISTANCE FOUNDATION
+PFI-330724a45dbc28fa | VMP | VMP FOUNDATION | THE VILLAGE AT MANOR PARK
+PFI-3354a975974e2a2c | HOLY ROSARY CHURCH OUR LADY OF THE HOLY ROSARY ST RICHARD CATHOLIC PARISH IN PALMETT | OUR LADY OF THE HOLY ROSARY ST RICHARD CATHOLIC SCHOOL
+PFI-437aca8a968d6ff7 | Vanderbilt University | VANDERBILT UNIVERSITY | VANDERBILT UNIVERSITY MEDICAL CENTER
+PFI-4c8eb0c798037dee | ARTS QUINCY | QUINCY SOCIETY OF FINE ARTS | QUINCY COMMUNITY THEATRE
+PFI-599476e31db93dde | THE SAMARITAN INN | SAMARITAN INN | SAMARITIAN INN FOUNDATION
+PFI-8d67160a51f990c4 | CONG SHEARITH ISRAEL | TRUSTEES OF THE CONGREGATION SHEARITH ISRAEL IN THE CITY OF NEW | SHEARITH ISRAEL LEAGUE FOUNDATION
+PFI-94bbb5ba7a9e88e2 | HAVERFORD ROWING | FRIENDS OF HAVERFORD SCHOOL ROWING | THE HAVERFORD SCHOOL
+PFI-a3cc55cba70561af BBBS OF THE GREATER TWIN CITIES | BIG BROTHERS BIG SISTERS OF GREATER TWIN CITIES | REBUILDING TOGETHER - TWIN CITIES
+PFI-be37720f57664601 | FULLER SEMINARY | FULLER THEOLOGICAL SEMINARY | THE FULLER FOUNDATION
+PFI-c12590c9f97906ef | MIDDLEBURY COLLEGE | PRESIDENT & FELLOWS OF MIDDLEBURY COLLEGE | MIDDLEBURY INDEPENDENT
+PFI-ceb28c1a12fa1155 | SOUTH BEND ALUMNI ASSOCATION | SOUTH BEND ALUMNI ASSOCIATION | SOUTH BEND COMMUNITY SCHOOL CORPORATION 2002 BUILDING
+PFI-d8bb7aeac0d1523a OSU CHABAD- SCHOTTENSTEIN HOUSE | CHABAD ON CAMPUS AT OSU | BNAI BRITH HILLEL FOUNDATION OSU
+PFI-f2dd7f6b1e5da802 | RILEY HOSPITAL MEMORIAL | JAMES WHITCOMB RILEY MEMORIAL ASSOCIATION | SUPPORTING RILEY CHILDREN
+PFI-f6c4837244d729d4 | ROWAN UNIVERSITY | ROWAN UNIVERSITY FOUNDATION | ASSOCIATION FOR COMPUTING MACHINERY
+Losses are mostly R1 firing on an anchored sibling: the grant names the parent and a
+sub-unit / affiliate at the same address carries the anchor (VANDERBILT UNIVERSITY ->
+...MEDICAL CENTER, ROWAN UNIVERSITY FOUNDATION -> ACM chapter, FULLER SEMINARY -> THE
+FULLER FOUNDATION).
+
+6. PROBLEM MAP (best variant, free, p95 operating point)
+--------------------------------------------------------
+shape                                         n   now right  YES  wrong YES
+cascade pick already right                  207   192        106   0
+never retrieved / outside shortlist / none   54     0          1   1
+NONE: government / not exempt                39     0          1   1
+NONE: unfindable                             30     0          0   0
+NONE: individual payee                       12     0          1   1
+entity vs own foundation / arm               20    12          1   1
+exact-name collision at another address      16     7          0   0
+other wrong pick                             14     6          0   0
+place-word namesake                          13     7          0   0
+sibling / chapter / sub-unit                 13     3          1   1
+near-tie broken the wrong way                10     5          0   0
+same legal name on two EINs                   7     2          0   0
+Handles well: address-anchored alternatives, foundation-vs-entity when the address
+agrees, generic exact names with no address, ties. Handles badly: anything not
+retrieved (54), NONE routing (0 of 81 sent to NO at 95%), university / hospital
+sub-units (the anchor sits on the parent's other arms), duplicate EINs with the same
+legal name (no feature separates them).
+
+7. PROPOSED CASCADE EDITS (genome diffs, plain words, expected gain on this frame)
+---------------------------------------------------------------------------------
+E1 Anchor re-rank. After scoring, if a non-pick candidate has an address anchor
+   (fr_addr_anchor > 0) and an ORG-TEXT row, and the pick has no anchor, make it the
+   pick. Gain: +26 right / -8 lost = +18 picks (+5.1 pts top-1). Only valid where
+   the anchor is computed in the same run from other identities' YES.
+E2 House-number tie-break. When the pick's house number conflicts (or the pick adds
+   FOUNDATION/FUND/TRUST absent from the grant name) and a candidate within the tie
+   band agrees on house number, prefer that one. Gain +7 net (R2+R3); R2 alone is
+   marginal (+3) -- ship R3 first.
+E3 Promote rule P4 to YES: house number equal, candidate files program text, no rival
+   candidate anchored, and pick not switched. 92/96 here (95.8%, beta upper error
+   ~8-9%); expected ~90-95% on a fresh draw. Raises auto-accept from 23 to ~90-110
+   groups. Gate it behind the next labelled draw before turning it on.
+E4 Demote sib_added and kw_booster=y_only candidates (foundation: 0 true EINs ever,
+   27 current picks) -- consistent with E2; cheap, no measured loss.
+E5 Search-queue router (not auto-NO): q_n_close >= 4 around a small unanchored pick,
+   or g_flag_government, or "<person> CO <university>" renderings -> send to a
+   re-search / NONE review queue. 82-85% NONE-or-unretrieved; reject95 itself only
+   reaches 8 groups.
+
+Labels are model-made (web search) and the labellers saw the cascade's top pick; the
+fixed rules R1-R3 and P4 were chosen with all five folds in view (their per-fold
+behaviour is shown, but selection is not out of fold). Strictly-OOF numbers:
+re-rank top-1 63.0%, tree promote 90% at 20 groups.

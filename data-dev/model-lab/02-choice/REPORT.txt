@@ -1,0 +1,231 @@
+02-choice: choice-set models (conditional logit with NONE; xgboost ranker + abstain)
+pfmatch model lab, round 1, 2026-12-13. All numbers out of fold (5 folds by group,
+folds.csv), sample = all (435 groups) unless marked. Operating thresholds are picked
+on the evaluated sample by pf_lab_evaluate (same optimism for every approach).
+No locked holdout this round: the next fresh labelled draw is the holdout.
+No rule_pick / rule_tier used anywhere (not rule imitation). The ranker does use
+rule_score, q_rule_rank and q_rule_gap_top (features); the labelers saw the cascade's
+top candidate, so part of the ranker's gain is an echo of the rule score.
+
+Files (data-dev/model-lab/02-choice/)
+  model.R        all variants (hand-rolled ridge softmax clogit; nested xgb ranker + abstain)
+  extra.R        rank_pw_anyright (reject-oriented abstain head)
+  analyse.R      evaluation, reject analysis, problem map, wins/losses -> analysis.txt
+  keyfeat.R      KEY-FEATURES.csv
+  oof_all.rds    OOF of every variant; oof_predictions.csv = best variant (rank_pw_abstain)
+  RESULTS.csv    6 variants written: clogit_core, clogit_rule, rank_pw_abstain,
+                 rank_pw_abstain_nogap, rank_ndcg_abstain, rank_pw_anyright
+
+1. VARIANTS
+  clogit_core   softmax over shortlist candidates + a NONE row; 20 candidate features,
+                NONE utility from 17 group features (Q flags, declared type, best
+                cmp_name, n EINs with cmp_name>=0.9, q_n_close, q_n_cand_eins, ...).
+                Ridge lambda chosen by inner CV (3 in every fold). Groups whose true
+                EIN is not in the shortlist choose NONE. p = choice share.
+  clogit_rule   + rule_score, q_rule_gap_top.
+  rank_pw_abstain   xgb rank:pairwise (group = grant_id, all 200-odd built features)
+                + ridge-logit abstain head predicting "top-1 is right" from the top
+                score s1, gap s1-s2, softmax share and the NONE cues. The abstain
+                head is trained on inner-OOF ranker scores (nested). p(top) =
+                P(top1 right); others p(top)*exp(s_j - s1).
+  rank_pw_abstain_nogap   same without gap/share (margin ablation).
+  rank_ndcg_abstain       rank:ndcg ranker.
+  rank_pw_anyright        same ranker, abstain head target = "true EIN anywhere in
+                the shortlist" (a reject head).
+
+2. HEADLINE (free mode unless noted; all 435 groups)
+                        top1   p95 recall (YES/wrong)   p90 recall (wrong)  utility    reject95 NO (safe/lost) spec
+  frozen baseline       55.9   0                        0                   -          0
+  cascade_current       58.5   5.9 at 91.3% (23/2)      -                   -          7 NO at 85.7% (6/1)     1.2
+  clogit_core           70.3   22.6 (84/4)              35.9 (13)           76/3       10 (10/0)               6.2
+  clogit_rule           70.3   22.6 (84/4)              38.1 (14)           54/1        9 (9/0)                4.9
+  rank_pw_abstain BEST  74.6   37.9 (141/7) 95.0%,      56.2 (22)           124/4      27 (26/1) 96.3%        21.0
+                               boot CI 91.2-98.6, beta95 upper error 9.1%
+  rank_pw_abstain_nogap 74.6   35.6 (132/6)             55.6 (21)           124/4      23 (22/1)              18.5
+  rank_ndcg_abstain     73.7   38.1 (142/7)             54.5 (21)           120/4      17 (17/0)              13.6
+  rank_pw_anyright      74.6   24.9 (92/4)              43.2 (17)            92/4      32 (31/1) 96.9%        28.4
+  keep_pick (cascade pick kept, rank_pw_abstain): p95 39.0% (145 YES, 7 wrong), p90 50.6%,
+     reject95 only 7 NO (100%) -- promotion works without re-picking; rejection needs the free score.
+  stage1 only (389): rank_pw_abstain top1 75.2, p95 36.8% (123 YES, 6 wrong), reject95 23 NO (22 safe).
+
+3. THE NONE / REJECT SIDE (the emphasis of this paradigm)
+  Base: 81 NONE groups + 42 linkable-never-retrieved = 123 groups with nothing to find
+  (12 of the 312 "recoverable" have the true EIN outside the shortlist; the evaluator
+  still counts those as recoverable).
+  * reject95, best accept model (rank_pw_abstain): 27 groups to NO, 26 safe = 17 NONE
+    (12 NOT_EXEMPT, 3 INDIVIDUAL, 2 UNFINDABLE) + 9 linkable-not-retrieved (incl. the 2
+    with no candidates). The single loss: PFI-1a0732f35b15fbfe PAN AMERICAN HEALTH
+    ORGANIZATION (flag_government on, true EIN at rank 1). NONE specificity 21%.
+  * Reject curve by lowest P(top1 right): first 15 groups 15/15 safe, 20 -> 19/20,
+    25 -> 24/25, 30 -> 28/30, 40 -> 35/40, 60 -> 48/60. So ~25 groups (about 1 in 5
+    NONE groups) can go to NO at 95%; beyond ~30 precision drops fast.
+  * A dedicated reject head (rank_pw_anyright: P(true EIN anywhere in the list)) sends
+    32 to NO at 96.9% (31 safe, spec 28.4%) but is worse for promotion (p95 24.9%).
+    => ship two heads: P(top1 right) for YES, P(any candidate right) for NO.
+  * Conditional logit's NONE alternative is a weak rejector (10 NO, spec 6%): the
+    softmax share of the top candidate is low both for NONE groups and for groups
+    with several close namesakes, which are mostly recoverable. 1 - P(NONE) as the
+    score (clogit_core_pany, not written) gives 9 NO.
+  * Cues driving NONE (all 435 groups; unrecov = NONE or never retrieved):
+      cue                      fires  NONE  unrecov  mean P(none)  sent NO at reject95
+      flag_government            13    10     11        0.94          9
+      declared individual        11     8      8        0.75          4
+      flag_individual            15     8      8        0.64          4
+      g_rtype other_unknown     100    28     36        0.50         11
+      weak best cand (cmp<0.8)   50    15     22        0.56         11
+      no candidates               2     0      2         -            2
+    Mean P(none) = 1 - P(top1 right): recoverable 0.26, never retrieved 0.72, NONE 0.73.
+    Clogit NONE utility (standardized, sign-stable over 5 folds): n EINs with
+    cmp_name>=0.9 +1.60 (a crowded generic name -> true org often not retrieved),
+    q_n_cand_eins +1.06, best cmp_name -0.88, q_n_close +0.64, flag_government +0.55,
+    declared individual +0.40, log dollars -0.23. rtype other_unknown ~0 and
+    looks_personal ~0 once the others are in; flag_individual unstable (sd 0.27).
+    Abstain head: flag_government -0.63, declared individual -0.57, n_name90 -0.48,
+    best cmp_name +0.61, s1 +1.27, gap +0.68.
+  * flag_government (13 groups) and declared individual (11) are each under the
+    15-group support bar for a stand-alone rule; use them as features.
+
+4. MARGIN (task 3)
+  The gap s1-s2 in the abstain head helps: p95 recall 37.9 vs 35.6 without it, p90
+  56.2 vs 55.6, reject95 27 vs 23 NO. A margin gate on p1-p2 after the fact (evaluator
+  m in 0.05/0.1/0.2) never raises p95/p90 recall for any variant (best is m = 0),
+  except rank_ndcg p90 (+2.0 at m = 0.2). The margin is worth having as an input,
+  not as a separate gate.
+
+5. TOP FEATURES (KEY-FEATURES.csv has all, with support and precision)
+  Ranker gain: q_rule_gap_top .24, rule_score .10, cmp_street .06, fr_addr_anchor .06,
+  fr_grantee_prior .05, q_rule_rank .04, ein_n_rows .03, stname_sim .03,
+  bmf_log_revenue .03, bmf_log_assets .02.
+  Clogit candidate utility: state_eq +1.22, ein_any_name_exact +0.89, cmp_name +0.56,
+  sim_tsort +0.51, ein_legal_eq_x +0.38, sib_added -0.33, veto_soft -0.32,
+  kw_booster y_only -0.30, cmp_city +0.26, cmp_street +0.22, kw_foundation y_only -0.21,
+  fr_grantee_prior +0.13, fr_addr_anchor +0.11.
+
+6. PROBLEM MAP (rank_pw_abstain; top1 = pick right, YES90 = YES at the p90 point)
+  true EIN rank 1 (212):   model 205, cascade 203; YES90 173, 1 wrong; 1 sent NO (PAHO)
+  true EIN rank 2-3 (48):  model 34, cascade 4      <- the re-pick gain
+  true EIN rank 4+ (40):   model 25, cascade 0
+  absent (135 = NONE + never retrieved + 12 out of shortlist): YES90 14, all wrong;
+                           26 safely sent NO
+  >=2 close candidates (208): model 104/155 linkable, cascade 63; 13 of 22 YES90 errors
+  pass B1-token-state (202) is weakest (116/158; 12 YES90 errors); A1-name-zip5 and
+  D1-acronym near perfect. Purpose stated vs bare: 161/203 vs 103/151.
+  Handles well: re-picking within namesakes, promoting rank-1 picks with address or
+  anchor support, rejecting government/individual payees with no good candidate.
+  Handles badly: NONE groups whose name matches an exempt namesake (public schools,
+  city libraries, state universities: OMAHA NORTH HIGH SCHOOL, MOUNT VERNON CITY
+  LIBRARY, BLUE VALLEY NORTH HIGH, THE UNIVERSITY OF ARIZONA, DIAMOND 8), and entity
+  vs affiliate (VANDERBILT UNIVERSITY vs its medical center, UNICEF USA, MOUNT CARMEL
+  FOUNDATION, UNIVERSITY OF DELAWARE MEN'S BASKETBALL).
+  Wrong at p95 (7): PFI-09e80cc8c7469c4e South Florida Rescue & Rehab (NONE),
+  PFI-5bb9eebeffe7d63a VANDERBILT UNIVERSITY - VANDERBILT CHILDREN'S HOSPITAL,
+  PFI-707ffefc96e81084 METRO MEALS ON WHEELS, PFI-c95d083697ba5da9 DIAMOND 8 (NONE),
+  PFI-dedeecf19a59d56c OMAHA NORTH HIGH SCHOOL (NONE), PFI-fc694b9ca909cbce UNICEF USA,
+  PFI-fd53290514d8fd69 KHAL CHASIDEI CHERNOBYL.
+
+7. VS THE CASCADE (top-1 pick on linkable groups)
+  Cascade right, model wrong (7, all true rank 1):
+    PFI-1a0732f35b15fbfe PAN AMERICAN HEALTH ORGANIZATION
+    PFI-3354a975974e2a2c HOLY ROSARY CHURCH
+    PFI-437aca8a968d6ff7 Vanderbilt University
+    PFI-8d67160a51f990c4 CONG SHEARITH ISRAEL
+    PFI-adb108a6e37cc797 LEUKEMIA AND LYMPHOMA - BAY AREA CHAPT
+    PFI-d8bb7aeac0d1523a OSU CHABAD- SCHOTTENSTEIN HOUSE
+    PFI-e9c99396391a1c87 UNIVERSITY OF MN
+  Model right, cascade wrong (64; rank = true EIN's rank by rule score):
+  PFI-022de7eeda8ee438  LAWYERS CLEARINGHOUSE                            rank 19
+  PFI-03dfd4d6f875a68d  VISTA CENTER                                     rank 3
+  PFI-09c3216fcb412688  Valley Center Chamber                            rank 2
+  PFI-09c6cdeee553e086  QUEEN CITY PREGANCY CENTER                       rank 2
+  PFI-110fd7648cd8d2a0  FRANCISCAN ALLIANCE FOUNDATION                   rank 2
+  PFI-1733df20669af528  TOLEDO NW OHIO FOODBANK                          rank 1
+  PFI-1e6b08b409f023de  PHILADELPHIA SHAKESPEARE COMPANY                 rank 2
+  PFI-276814013d8365c0  Thaddeus Stevens Foundation & College of Technol rank 1
+  PFI-2a2e0b862816e3f8  PARTNERS IN EDUCATION                            rank 28
+  PFI-2f12b15af8d5b28a  AMERICAN RED CROSS - CENTRAL OKLAHOMA CHAPTER    rank 2
+  PFI-2f921ace0d897217  Haven for Hope                                   rank 7
+  PFI-37878c7085390f21  BOY SCOUTS                                       rank 10
+  PFI-3d52d0bda30d7df5  UNIVERSITY OF ARIZONA GALILEO CIRCLE             rank 2
+  PFI-3dad16e30d29790d  CENTER CITY RESIDENTS ASSOCIATION                rank 3
+  PFI-3ed4072af42384d4  CHABAD AT CHESTNUT HILL                          rank 3
+  PFI-432b4901c0fccf82  NASHVILLE AQUATIC PROGRAM                        rank 12
+  PFI-4580f31aabd86cc7  BONE MORROW FNDTN                                rank 2
+  PFI-463577b7458c3eb8  JUNIOR LEAGUE OF MIAMI                           rank 2
+  PFI-4905c73cede01f3a  MESIVTA YESHIVA CHAIM                            rank 1
+  PFI-4aedc5333f6df9c4  University of Chicago Urban Education Institute  rank 5
+  PFI-4c242cd6e38976ea  DAYBREAK -DAYTON OH                              rank 2
+  PFI-4c93f618a15ef1a6  SAN RAMON VALLEY EDUCATION FOUNDATION- QUAIL RUN rank 2
+  PFI-4e955a1450ade988  CHILDRENS HOME                                   rank 2
+  PFI-53120cab35677c1a  UNIVERSITY OF MISSISSIPPI                        rank 9
+  PFI-5d1191bfc3d26082  CITY OF HOPE - ORANGE COUNTY                     rank 46
+  PFI-5fd5b7bb5f851877  NEBRASKA METHODIST HOSPITAL FOUNDATION           rank 2
+  PFI-68a2f659a3c76ddc  WINCHESTER HEALTHCARE MANAGEMENT) WINCHESTER HOS rank 4
+  PFI-6a75ef0776f19d31  Hatzolah of Central Jersey                       rank 11
+  PFI-6ae474b0b92720df  DUKE UNIVERSITY - NICHOLAS SCHOOL OF THE ENVIRON rank 21
+  PFI-779362638e1786a7  Ability Food Charity                             rank 2
+  PFI-834232c07ead1247  BIRDSONG                                         rank 4
+  PFI-8a5bb94a8a0194d8  FRIENDS OF YOUTH SERVICES                        rank 3
+  PFI-8ef53aa87021d6f6  CADRE                                            rank 4
+  PFI-8f04c9df4409c73b  MULTIPLIER                                       rank 3
+  PFI-8f05fb3ba24de5bf  Bravo Music Festival                             rank 2
+  PFI-959fcac0fb413458  UNIVERSITY OF PITTSBURGH GREENSBURG              rank 2
+  PFI-996c64c9c7a66f05  POOR CLARES OF PERPETUAL ADORATION               rank 2
+  PFI-a9f5ecb64172d076  AUXILLARY OF LENOX HILL HOSPITAL                 rank 28
+  PFI-ab42d87c16c24ed0  SAN ANTONIO AREA FOUNDATION                      rank 25
+  PFI-b199fc519fb65c81  BETTER HEALTH EAST BAY AKA ALTA BATES            rank 2
+  PFI-b7b5f8714137cc88  THE LEUKEMIA & LYMPHOMA SOCIETY RESEARCH FOUNDAT rank 2
+  PFI-b954bca6519d288d  QUAKER RIDGE CHARITY FUND                        rank 1
+  PFI-bb5635afb85ddbc3  CONTEMPORARY ARTS MUSEUM                         rank 6
+  PFI-bbf9f1fe1de96ab3  HOWARD UNIVERSITY ENGINEERING FOUNDATION         rank 2
+  PFI-c01571d2d0c4b54e  BETH EL                                          rank 2
+  PFI-c0c75c8169b6447b  SANTA YNEZ HUMANE SOCIETY                        rank 1
+  PFI-c0e7a28c394948af  MAALOT                                           rank 2
+  PFI-c10277ea07bd9cb7  UNION SETTLEMENT                                 rank 1
+  PFI-c4d9450988fdb5e3  FOOD BANK                                        rank 9
+  PFI-c5f4ab1a88ceea6c  CITA RESCUE MISSION                              rank 4
+  PFI-c65d4786348333ed  Kollel Vyoel Moshe of Boro Park                  rank 1
+  PFI-c8b68d493f6b7930  GOODWILL                                         rank 22
+  PFI-d264d1175f569e46  AIR FORCE AID SOCIETY INC                        rank 2
+  PFI-d4594b642aef425d  DALLAS SPCA                                      rank 2
+  PFI-d7112df69ebdfbaa  SPACE COAST SYMPHONY                             rank 2
+  PFI-debb00c15ecd7300  ACLU FOUNDATION                                  rank 4
+  PFI-e8533c86d2b25e83  THE UNITED WAY OF CENTRAL MARYLAND INC           rank 2
+  PFI-e936f4e0f2f2ac53  UNIVERSITY CITY EDUCATION FOUNDATION             rank 4
+  PFI-e9a03c5de5d349cf  MAKE A WISH FOUNDATION                           rank 25
+  PFI-ec82c64c62ec538c  Ohio Health Foundation                           rank 1
+  PFI-eeaeb026bfa1bbcb  COLUMBIA UNIVERSITY ATHLETIC DEPARTMENT          rank 14
+  PFI-ef461d109b851d56  GREATER WINDHAM REGION TEN-YEAR PLAN TO END HOME rank 5
+  PFI-f07428a9f1d82c68  THE MORRIS MUSEUM INC                            rank 1
+  PFI-f274d333b70289f9  Neighborhood Center of South Lake                rank 4
+
+8. VERDICT
+  The two-stage design (xgb pairwise ranker + a small group-level abstain logit) is
+  the best choice formulation: top-1 74.6% vs the cascade's 58.5%, auto-accept recall
+  37.9% at 95.0% precision (141 YES, 7 wrong, beta95 upper error 9.1%) vs the
+  cascade's 5.9% at 91.3%, and 27 groups to NO at 96.3% (1 loss) vs 7 at 85.7%. The
+  conditional logit with a NONE alternative is interpretable and stable (all main
+  coefficients sign-stable) but clearly weaker (top-1 70.3, p95 22.6%, 10 rejects):
+  a linear utility cannot express "close namesakes but one has the address".
+  The NONE side is the hard part: only ~20-28% of non-linkable groups can be sent to NO
+  at 95%, and the main NONE failure (a public school / library / government body named
+  like an exempt namesake) is promoted to YES rather than rejected.
+  Caveats: thresholds picked in-sample; labels model-made and not independent of the
+  rule score the ranker leans on; 98% is not certifiable at this n. Confirm on the next
+  fresh labelled draw (the holdout) before shipping anything.
+
+9. PROPOSED RULES / GENOME DIFFS
+  1. Two heads, not one score: promote on P(top1 right) (ranker + gap + NONE cues);
+     reject on P(true EIN anywhere in the list). Same ranker, two small logits.
+  2. Re-pick layer: let the ranker override the cascade pick when the cascade's
+     rank-2..5 candidate has state_eq + ein_any_name_exact (or address anchor) and the
+     top does not -- worth 59 groups here (rank 2+ right: model 59, cascade 4).
+  3. Public-entity block on promotion: grant names with HIGH SCHOOL, PUBLIC SCHOOLS,
+     SCHOOL DISTRICT, CITY LIBRARY, POLICE/FIRE DEPARTMENT, "UNIVERSITY OF <state>"
+     never auto-accept unless the candidate is the matching foundation/support org
+     with address agreement (several YES90 errors are NONE_NOT_EXEMPT of this shape).
+     Needs a support count on the next draw (>= 15).
+  4. Crowded-name abstain: when >= 3 candidate EINs have cmp_name >= 0.9 and none has
+     ZIP5 or anchor support, hold at MAYBE (n_name90 is the strongest NONE cue).
+  5. NO route for flag_government or declared-individual identities whose best
+     candidate has cmp_name < 0.9 (as a feature now; 13 + 11 groups, below the 15
+     support bar as a stand-alone rule).

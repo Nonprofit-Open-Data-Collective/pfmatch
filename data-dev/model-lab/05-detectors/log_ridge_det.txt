@@ -1,0 +1,37 @@
+Warning message:
+package 'xgboost' was built under R version 4.4.3 
+X: 74151 353 
+  fold 1 lambda=0.01 alpha=0 nz=349 top1=0.921
+  fold 2 lambda=0.01 alpha=0 nz=352 top1=0.918
+  fold 3 lambda=0.01 alpha=0 nz=352 top1=0.966
+  fold 4 lambda=0.01 alpha=0 nz=351 top1=0.862
+  fold 5 lambda=0.01 alpha=0 nz=351 top1=0.847
+     fold lambda alpha         ll      top1
+    <int>  <num> <num>      <num>     <num>
+ 1:     1  0.030     0 0.04591905 0.8588621
+ 2:     1  0.010     0 0.04261039 0.8756544
+ 3:     1  0.003     0 0.04344965 0.8798346
+ 4:     1  0.001     0 0.05029314 0.8718981
+ 5:     2  0.030     0 0.04836579 0.8673139
+ 6:     2  0.010     0 0.04617769 0.8797548
+ 7:     2  0.003     0 0.04860722 0.8880974
+ 8:     2  0.001     0 0.05821140 0.8710680
+ 9:     3  0.030     0 0.04638387 0.8587448
+10:     3  0.010     0 0.04427720 0.8803344
+11:     3  0.003     0 0.04713874 0.8844327
+12:     3  0.001     0 0.05665073 0.8550124
+13:     4  0.030     0 0.04287651 0.8657451
+14:     4  0.010     0 0.04048009 0.8972588
+15:     4  0.003     0 0.04198052 0.8932265
+16:     4  0.001     0 0.04877938 0.8762266
+17:     5  0.030     0 0.04373235 0.8890704
+18:     5  0.010     0 0.04050542 0.9015992
+19:     5  0.003     0 0.04174325 0.9056315
+20:     5  0.001     0 0.04987988 0.8926045
+     fold lambda alpha         ll      top1
+    <int>  <num> <num>      <num>     <num>
+         variant  top1 free_p95_rec free_p95_n free_p90_rec free_p90_n free_util_rec free_util_wrong free_rej95_n keep_p95_rec keep_p90_rec keep_rej95_n
+          <char> <num>        <num>      <int>        <num>      <int>         <num>           <int>        <int>        <num>        <num>        <int>
+1: ridge_all_det 76.55         45.2        168        53.67        211         35.88               4           11        41.81        46.33           13
+secs 456.0936 
+ridge exit 0

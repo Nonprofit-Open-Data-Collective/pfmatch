@@ -1,0 +1,13 @@
+base 05r: AUC(top right) raw top_p 0.882 | head core 0.873 | head core+detectors 0.882
+            variant  top1 p95_yes p95_wrong p95_rec p90_rec util_yes util_wrong rej95_no rej95_prec keep_p95_yes keep_rej95_no
+             <char> <num>   <int>     <int>   <num>   <num>    <int>      <int>    <int>      <num>        <int>         <int>
+1:         base_05r 76.55     168         8   45.20   53.67      131          4       11     100.00          155            13
+2: abstain_core_05r 76.55     120         6   32.20   51.41      184         11        4     100.00          161            13
+3:  abstain_det_05r 76.55     148         7   39.83   54.80      132          4       48      95.83          160            20
+                 term        beta         sd same_sign
+               <char>       <num>      <num>     <int>
+ 1:            lg_top  1.16999320 0.21068792         5
+ 2:       (Intercept)  0.75891410 0.08875842         5
+ 3:               gap  0.75854834 0.12928947         5
+ 4:     d_public_body -0.58754097 0.16056990         5
+ 5:   d_public_school -0.56504229 0.07451065    

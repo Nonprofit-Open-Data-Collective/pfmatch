@@ -1,0 +1,67 @@
+-- wrong YES at p95 (t=0.639, m=0.1)
+Key: <grant_id>
+               grant_id           verdict                                  grant                               pick                                truth    p1
+                 <char>            <char>                                 <char>                             <char>                               <char> <num>
+1: PFI-09e80cc8c7469c4e NO_ORG_UNFINDABLE           South Florida Rescue & Rehab      SOUTH FLORIDA WILDLIFE CENTER                                 <NA> 0.791
+2: PFI-5bb9eebeffe7d63a         ORG_FOUND VANDERBILT UNIVERSITY - VANDERBILT CHI              VANDERBILT UNIVERSITY VANDERBILT UNIVERSITY MEDICAL CENTER 0.996
+3: PFI-aa38ed7358d36c1c         ORG_FOUND                MOUNT CARMEL FOUNDATION               MOUNT CARMEL COLLEGE                 MT CARMEL FOUNDATION 0.868
+4: PFI-b8e7fba25030a57e NO_ORG_INDIVIDUAL      DESTINY VALEZ CO RIDER UNIVERSITY                   RIDER UNIVERSITY                                 <NA> 0.966
+5: PFI-c95d083697ba5da9 NO_ORG_NOT_EXEMPT                              DIAMOND 8               DIAMOND 8 FOUNDATION                                 <NA> 0.715
+6: PFI-dedeecf19a59d56c NO_ORG_NOT_EXEMPT                OMAHA NORTH HIGH SCHOOL OMAHA NORTH HIGH SCHOOL FOUNDATION                                 <NA> 0.976
+7: PFI-fd53290514d8fd69         ORG_FOUND                KHAL CHASIDEI CHERNOBYL  CONGREGATION KHAL CHASIDEI SKWERA                                 <NA> 0.960
+8: PFI-ff1d00c89db19ab4         ORG_FOUND         TARRANT COUNTY COMM FOUNDATION  TARRANT COUNTY COLLEGE FOUNDATION                                 <NA> 0.851
+
+-- foundation/arm swaps among recoverable-in-shortlist groups
+cascade wrong with a foundation/arm swap: 37 (model fixes 28 of them)
+model wrong with a foundation/arm swap: 6 (cascade right on 1)
+cascade wrong, no swap: 56 (model fixes 43); model wrong, no swap: 23
+
+swap direction among cascade errors (cascade pick has foundation word / truth has):
+    casc_found true_found casc_arm true_arm     N
+        <lgcl>     <lgcl>   <fctr>   <fctr> <int>
+ 1:       TRUE      FALSE   y_only  neither    17
+ 2:      FALSE       TRUE   x_only     both     8
+ 3:      FALSE       TRUE   x_only   x_only     4
+ 4:      FALSE       TRUE  neither   y_only     2
+ 5:      FALSE       TRUE   y_only   y_only     1
+ 6:       TRUE       TRUE  neither   y_only     1
+ 7:      FALSE       TRUE  neither  neither     1
+ 8:       TRUE      FALSE     both   x_only     1
+ 9:       TRUE      FALSE  neither  neither     1
+10:      FALSE      FALSE   y_only  neither     1
+
+-- model errors on recoverable groups (all 29 )
+Key: <grant_id>
+                grant_id                                  grant                             model_pick                                  truth    p1 casc_right
+                  <char>                                 <char>                                 <char>                                 <char> <num>     <lgcl>
+ 1: PFI-09c3216fcb412688                  Valley Center Chamber          VALLEY CENTER ART ASSOCIATION      VALLEY CENTER CHAMBER OF COMMERCE 0.064      FALSE
+ 2: PFI-10de0366ecd8d15b                MERCY HEALTH FOUNDATION                MERCY HEALTH FOUNDATION    BON SECOURS MERCY HEALTH FOUNDATION 0.326      FALSE
+ 3: PFI-14cf96f6d4af6303          WEDDINGTON MIDDLE SCHOOL PTSO WEDDINGTON MIDDLE SCHOOL ATHLETICBOOST                               WMS PTSO 0.048      FALSE
+ 4: PFI-27dcca7ab9a16749                  KOREAN AMERICAN ASSOC          THE KOREAN AMERICAN INSTITUTE KOREAN AMERICAN ASSOCIATION OF GREATER 0.021      FALSE
+ 5: PFI-31352f4449c36eca                    VILLA MARIA ACADEMY                    VILLA MARIA ACADEMY VILLA MARIA CATHERDRAL PREPARATORY CAT 0.260      FALSE
+ 6: PFI-3354a975974e2a2c                     HOLY ROSARY CHURCH OUR LADY OF THE HOLY ROSARY ST RICHARD OUR LADY OF THE HOLY ROSARY ST RICHARD 0.335       TRUE
+ 7: PFI-4104b53d63c00766                    PROJECT PROSPER INC                        PROJECT PROSPER                        PROJECT PROSPER 0.484       TRUE
+ 8: PFI-48ca1aef50ebcc78 BROAD CENTER FOR THE MANAGEMENT OF SCH BROAD CENTER FOR URBAN SUPERINTENDENTS                       THE BROAD CENTER 0.037      FALSE
+ 9: PFI-5bb9eebeffe7d63a VANDERBILT UNIVERSITY - VANDERBILT CHI                  VANDERBILT UNIVERSITY   VANDERBILT UNIVERSITY MEDICAL CENTER 0.996      FALSE
+10: PFI-85f647c6596e0b47                   US FRIENDS OF SHALVA      AMERICAN FRIENDS OF SHALVA ISRAEL      AMERICAN FRIENDS OF SHALVA ISRAEL 0.586      FALSE
+11: PFI-899ac2a71624aaec RWU WOMAN IN CONSTRUCTION ROGER WILLIA ROGER WILIAMS UNIVERSITY FACULTY ASSOC         LATINO POLICY INSTITUTE AT RWU 0.189      FALSE
+12: PFI-941537d127233942                     CATHOLIC CHARITIES                     CATHOLIC CHARITIES CATHOLIC CHARITIES OF THE DIOCESE OF S 0.300      FALSE
+13: PFI-94bbb5ba7a9e88e2                       HAVERFORD ROWING                   THE HAVERFORD SCHOOL     FRIENDS OF HAVERFORD SCHOOL ROWING 0.921       TRUE
+14: PFI-996c64c9c7a66f05     POOR CLARES OF PERPETUAL ADORATION POOR CLARES OF PERPETUAL ADORATION CAN POOR CLARE NUNS OF PERPETUAL ADORATION 0.367      FALSE
+15: PFI-a5569860f5a3aaed                     ADVOCACY INSTITUTE                               ADVOCACY                     ADVOCACY INSTITUTE 0.069       TRUE
+16: PFI-a9f5ecb64172d076       AUXILLARY OF LENOX HILL HOSPITAL                LENOX HILL BIKUR CHOLIM                    LENOX HILL HOSPITAL 0.063      FALSE
+17: PFI-aa38ed7358d36c1c                MOUNT CARMEL FOUNDATION                   MOUNT CARMEL COLLEGE                   MT CARMEL FOUNDATION 0.868      FALSE
+18: PFI-adb108a6e37cc797 LEUKEMIA AND LYMPHOMA - BAY AREA CHAPT          JDRF GREATER BAY AREA CHAPTER            LEUKEMIA & LYMPHOMA SOCIETY 0.223       TRUE
+19: PFI-b199fc519fb65c81  BETTER HEALTH EAST BAY AKA ALTA BATES MEDICAL STAFF OF ALTA BATES MEDICAL CE      BETTER HEALTH EAST BAY FOUNDATION 0.111      FALSE
+20: PFI-b28d4f2d4a1df43b                            PREBLE ARTS     PREBLE COUNTY AGRICULTURAL SOCIETY      PREBLE COUNTY ART ASSOCIATION INC 0.061      FALSE
+21: PFI-b38477926659778c          BENEDICTINE HEALTH FOUNDATION          BENEDICTINE HEALTH FOUNDATION BENEDICTINE SCHOOL FOR EXCEPTIONAL CHI 0.430      FALSE
+22: PFI-b7b5f8714137cc88 THE LEUKEMIA & LYMPHOMA SOCIETY RESEAR LEUKEMIA AND LYMPHOMA SOCIETY GEORGIA  THE LEUKEMIA & LYMPHOMA SOCIETY RESEAR 0.600      FALSE
+23: PFI-bf91d886e39e7698            Cong Kahal Yeshaye Kerestur              BE ER YESHAYE OF KERESTUR         CONG KAHAL JESHAJE OF KERESTUR 0.109      FALSE
+24: PFI-c6f47c378aa33f68 JUMPSTART COALITION FOR PERSONAL FINAN JUMPSTART COALITION FOR PERSONAL FINAN JUMPSTART COALITION FOR PERSONAL FINAN 0.636       TRUE
+25: PFI-c8b68d493f6b7930                               GOODWILL GOODWILL INDUSTRIES OF ORANGE COUNTY C           GOODWILL INDUSTRIES-SUNCOAST 0.221      FALSE
+26: PFI-d8bb7aeac0d1523a        OSU CHABAD- SCHOTTENSTEIN HOUSE       LORI SCHOTTENSTEIN CHABAD CENTER                CHABAD ON CAMPUS AT OSU 0.522       TRUE
+27: PFI-ec82c64c62ec538c                 Ohio Health Foundation         OHIO HEALTH RESEARCH INSTITUTE              OHIOHEALTH FOUNDATION INC 0.039      FALSE
+28: PFI-f533184c29014805 AMERICAN FRIENDS ISRAEL PHILHARMONIC O AMERICAN FRIENDS OF THE ROYAL PHILHARM AMERICAN FRIENDS OF THE ISRAEL PHILHAR 0.208      FALSE
+29: PFI-fc694b9ca909cbce                             UNICEF USA    UNICEF USA IMPACT FUND FOR CHILDREN          UNITED STATES FUND FOR UNICEF 0.537      FALSE
+                grant_id                                  grant                             model_pick                                  truth    p1 casc_right
+                  <char>                                 <char>                                 <char>                                 <char> <num>     <lgcl>

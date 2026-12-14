@@ -1,0 +1,221 @@
+feature,family,type,description,source
+tok_jaccard,A,numeric,Jaccard of the distinct-token sets of name_key,pairs name_key_x/name_key_y; REF-augmented token_idf
+tok_cov_x,A,numeric,Share of grant-name tokens found in the reference name,pairs name_key_x/name_key_y; REF-augmented token_idf
+tok_cov_y,A,numeric,Share of reference tokens found in the grant name,pairs name_key_x/name_key_y; REF-augmented token_idf
+tok_idf_cov_x,A,numeric,IDF-weighted share of grant-name tokens found on the reference side,pairs name_key_x/name_key_y; REF-augmented token_idf
+tok_idf_cov_y,A,numeric,IDF-weighted share of reference tokens found on the grant side,pairs name_key_x/name_key_y; REF-augmented token_idf
+tok_idf_cov_min,A,numeric,"min(tok_idf_cov_x, tok_idf_cov_y); catches one-sided containment",pairs name_key_x/name_key_y; REF-augmented token_idf
+tok_n_x,A,numeric,Distinct tokens in the grant name_key,pairs name_key_x/name_key_y; REF-augmented token_idf
+tok_n_y,A,numeric,Distinct tokens in the reference name_key,pairs name_key_x/name_key_y; REF-augmented token_idf
+tok_n_diff,A,numeric,tok_n_x - tok_n_y,pairs name_key_x/name_key_y; REF-augmented token_idf
+tok_first_eq,A,binary,First tokens equal,pairs name_key_x/name_key_y; REF-augmented token_idf
+tok_last_eq,A,binary,Last tokens equal,pairs name_key_x/name_key_y; REF-augmented token_idf
+tok_order_eq,A,binary,Shared tokens appear in the same order on both sides,pairs name_key_x/name_key_y; REF-augmented token_idf
+tok_rarest_x_in_y,A,binary,The grant name's highest-IDF token appears in the reference name,pairs name_key_x/name_key_y; REF-augmented token_idf
+tok_rarest_y_in_x,A,binary,The reference's highest-IDF token appears in the grant name,pairs name_key_x/name_key_y; REF-augmented token_idf
+tok_unshared_max_idf_x,A,numeric,Max IDF among grant tokens absent from the reference (0 if none),pairs name_key_x/name_key_y; REF-augmented token_idf
+tok_unshared_max_idf_y,A,numeric,Max IDF among reference tokens absent from the grant name (0 if none),pairs name_key_x/name_key_y; REF-augmented token_idf
+tok_unshared_n_x,A,numeric,Grant tokens absent from the reference,pairs name_key_x/name_key_y; REF-augmented token_idf
+tok_unshared_n_y,A,numeric,Reference tokens absent from the grant name,pairs name_key_x/name_key_y; REF-augmented token_idf
+tok_fuzzy_cov,A,numeric,Share of all tokens with a partner at Jaro-Winkler >= 0.92 (typos),pairs name_key_x/name_key_y; REF-augmented token_idf
+tok_despaced_eq,A,binary,name_key equal once spaces are removed,pairs name_key_x/name_key_y; REF-augmented token_idf
+tok_subset_x,A,binary,Every grant token is in the reference name,pairs name_key_x/name_key_y; REF-augmented token_idf
+tok_subset_y,A,binary,Every reference token is in the grant name,pairs name_key_x/name_key_y; REF-augmented token_idf
+tok_stem_cov,A,numeric,Coverage after stemming,not built: [later] as in npmatch
+tok_synonym_cov,A,numeric,Coverage with a synonym table,not built: [later] as in npmatch
+kw_foundation,B,tristate,"Keyword group on each name: FOUNDATION, FDN, FUND, ENDOWMENT, TRUST",pairs name_x/name_key_x vs name_y/name_key_y
+kw_friends,B,tristate,"Keyword group on each name: FRIENDS OF, AUXILIARY, GUILD, SUPPORTERS",pairs name_x/name_key_x vs name_y/name_key_y
+kw_booster,B,tristate,"Keyword group on each name: BOOSTER, BOOSTERS, PTA, PTO, PTSA, PARENT, ALUMNI",pairs name_x/name_key_x vs name_y/name_key_y
+kw_chapter,B,tristate,"Keyword group on each name: CHAPTER, LOCAL, POST, LODGE, COUNCIL, DISTRICT, SECTION, BRANCH, UNIT, TROOP, DEPARTMENT, DEPT",pairs name_x/name_key_x vs name_y/name_key_y
+kw_church,B,tristate,"Keyword group on each name: CHURCH, MINISTRY, MINISTRIES, PARISH, TEMPLE, MOSQUE, SYNAGOGUE, CONGREGATION, FELLOWSHIP",pairs name_x/name_key_x vs name_y/name_key_y
+kw_housing,B,tristate,"Keyword group on each name: HOUSING, APARTMENTS, APTS, VILLAGE, RESIDENCES, HOMES, MANOR, TOWERS, HDFC, DEVELOPMENT FUND",pairs name_x/name_key_x vs name_y/name_key_y
+kw_health,B,tristate,"Keyword group on each name: HOSPITAL, HOSP, HEALTH, MEDICAL, CLINIC, CARE, NURSING, HEALTHCARE",pairs name_x/name_key_x vs name_y/name_key_y
+kw_edu,B,tristate,"Keyword group on each name: UNIVERSITY, UNIV, COLLEGE, SCHOOL, ACADEMY, INSTITUTE, INST, SEMINARY",pairs name_x/name_key_x vs name_y/name_key_y
+kw_assoc,B,tristate,"Keyword group on each name: ASSOCIATION, ASSN, ASSOC, SOCIETY, LEAGUE, CLUB, ALLIANCE, COALITION, FEDERATION",pairs name_x/name_key_x vs name_y/name_key_y
+kw_center,B,tristate,"Keyword group on each name: CENTER, CENTRE, CTR",pairs name_x/name_key_x vs name_y/name_key_y
+kw_national,B,tristate,"Keyword group on each name: NATIONAL, NATL, INTERNATIONAL, INTL, AMERICA, AMERICAN, USA, US",pairs name_x/name_key_x vs name_y/name_key_y
+kw_scope_local,B,tristate,"Keyword group on each name: COUNTY, CITY, AREA, REGIONAL, COMMUNITY",pairs name_x/name_key_x vs name_y/name_key_y
+kw_govt,B,tristate,"Keyword group on each name: AUTHORITY, COMMISSION, BOARD, DISTRICT, DEPARTMENT, DEPT, AGENCY",pairs name_x/name_key_x vs name_y/name_key_y
+kw_fire_ems,B,tristate,"Keyword group on each name: FIRE, RESCUE, AMBULANCE, EMS, VOLUNTEER",pairs name_x/name_key_x vs name_y/name_key_y
+kw_holding,B,tristate,"Keyword group on each name: HOLDING, HOLDINGS, PROPERTIES, REALTY, CORPORATION, CORP",pairs name_x/name_key_x vs name_y/name_key_y
+kw_research,B,tristate,"Keyword group on each name: RESEARCH, INSTITUTE, INST, LABORATORY",pairs name_x/name_key_x vs name_y/name_key_y
+kw_the,B,tristate,Raw name starts with THE,pairs name_raw_x / name_raw_y
+kw_inc,B,tristate,"Name carries a corporate legal suffix (INC/CORP/LLC/CO/LTD/LP/PLLC, or ends NFP)","pairs name_form_*, name_raw_*"
+kw_learned_*,B,tristate,Learned lexicon,not built: [later] as in npmatch
+num_state,C,atom,Agreement on embedded number sets (equal = the sets intersect),"pairs name_nums_*, name_ord_*, name_dir_*, name_gen_rank_*"
+num_joined_eq,C,binary,Digits equal once separators are removed,"pairs name_nums_*, name_ord_*, name_dir_*, name_gen_rank_*"
+roman_state,C,atom,Agreement on the trailing serial when either side has a Roman numeral I-XX,pairs name_x / name_y
+ord_state,C,atom,Agreement on ordinal markers,"pairs name_nums_*, name_ord_*, name_dir_*, name_gen_rank_*"
+dir_state,C,atom,Agreement on compass words,"pairs name_nums_*, name_ord_*, name_dir_*, name_gen_rank_*"
+gen_state,C,atom,Agreement on generation words (JR/SR; almost always both_missing),"pairs name_nums_*, name_ord_*, name_dir_*, name_gen_rank_*"
+year_in_name_state,C,atom,A 4-digit year in the name,not built: [later] as in npmatch
+sim_jw,D,numeric,Jaro-Winkler similarity (p = 0.1) on name_key,pairs name_key_x / name_key_y; stringdist
+sim_lv,D,numeric,"1 - Levenshtein / max length, on name_key",pairs name_key_x / name_key_y; stringdist
+sim_cos3,D,numeric,Cosine similarity of character 3-grams on name_key,pairs name_key_x / name_key_y; stringdist
+sim_lcs,D,numeric,"Longest common subsequence / max length, on name_key",pairs name_key_x / name_key_y; stringdist
+sim_tsort,D,numeric,Jaro-Winkler on token-sorted name_key,pairs name_key_x / name_key_y; stringdist
+sim_raw_jw,D,numeric,"Jaro-Winkler on the raw names (uppercased, punctuation removed)",pairs name_raw_x / name_raw_y
+acro_x_of_y,D,binary,Grant name (despaced) equals the reference name's initials,pairs name_key_x / name_key_y; stringdist
+acro_y_of_x,D,binary,Reference name (despaced) equals the grant name's initials,pairs name_key_x / name_key_y; stringdist
+acro_eq,D,binary,Initials of both names equal (both >= 2 tokens),pairs name_key_x / name_key_y; stringdist
+sim_soundex_cov,D,numeric,Share of tokens whose soundex code appears on the other side,pairs name_key_x / name_key_y; stringdist
+sim_url_x_y,D,binary,SAM URL vs name,not built: a 990-PF grant row names no recipient URL
+sim_embed,D,numeric,Cosine of sentence embeddings,not built: [later] as in npmatch
+form_x,E,factor,Legal form on the grant name (name_form_x; none = no suffix; levels < 30 rows -> other),pairs name_form_x
+form_y,E,factor,Legal form on the reference row (levels < 30 rows -> other),pairs name_form_y
+trunc_y,E,binary,Reference raw name >= 35 chars or ends in a connector word (IRS field limit),pairs name_raw_y
+placeholder_y,E,binary,Reference name_placeholder on the matched row,REF-augmented via .y
+name_len_x,E,numeric,Characters in the grant name_key,pairs name_key_x
+name_len_y,E,numeric,Characters in the reference name_key,pairs name_key_y
+name_ver_x,E,factor,"Which grant name field matched (MAIN, DBA, TOKEN_OVERLAP, none)",pairs name_ver_x
+name_ver_y,E,factor,Which reference name field matched,pairs name_ver_y
+dba_x_has,E,binary,The identity carries an alternate rendering (pfmatch maps it to dba_x; npmatch: SAM DBA),pairs dba_x
+dba_eq_legal_x,E,binary,The alternate rendering equals the representative name (cleaned),"pairs dba_x, name_raw_x"
+ein_n_rows,F,count,log1p(reference rows for this EIN) (augmented renderings),REF-augmented rows of the candidate EIN
+ein_n_names,F,count,log1p(distinct name_keys of this EIN),REF-augmented rows of the candidate EIN
+ein_n_cities,F,count,log1p(distinct cities across the EIN's rows),REF-augmented rows of the candidate EIN
+ein_best_is_legal,F,binary,The matched reference row carries the BMF legal name (cleaned equality),REF row via .y + NCCS BMF org_name_raw
+ein_legal_eq_x,F,binary,The grant name equals the BMF legal name (cleaned),pairs name_raw_x + NCCS BMF
+ein_any_name_exact,F,binary,Some row of the EIN has name_key equal to the grant name_key,REF-augmented rows of the candidate EIN
+ein_any_city_match,F,binary,Some row of the EIN has the grant's city,REF-augmented rows of the candidate EIN
+mail_only_y,F,binary,Matched reference row is a mail-only address,REF row via .y
+pobox_y,F,binary,Matched reference row is a PO box,REF row via .y
+var_class,F,factor,matchdb variant class,not built: REF-augmented has no variant_class
+layer,F,factor,matchdb layer (active/inactive),not built: REF-augmented `active` is NA everywhere; see bmf_last_year (K)
+stnum_state,G,atom,Agreement on the house number (PO box number for boxes),"pairs street_norm_*, unit_*, city_*, state_*, geo_*"
+stname_sim,G,numeric,"Jaro-Winkler on the street name without number, direction or type","pairs street_norm_*, unit_*, city_*, state_*, geo_*"
+sttype_state,G,atom,Agreement on the street type,"pairs street_norm_*, unit_*, city_*, state_*, geo_*"
+unit_state,G,atom,Agreement on the unit / suite id,"pairs street_norm_*, unit_*, city_*, state_*, geo_*"
+pobox_state,G,tristate,PO box on the grant and/or reference side,"pairs street_norm_*, unit_*, city_*, state_*, geo_*"
+zip5_eq,G,binary,ZIP5 agree (geo_zip5),pairs geo_zip5
+zip3_eq,G,binary,ZIP3 agree (geo_zip3),pairs geo_zip3
+zip9_eq,G,binary,ZIP+4 agree (geo_zip9),pairs geo_zip9
+city_eq,G,binary,City strings equal,"pairs street_norm_*, unit_*, city_*, state_*, geo_*"
+city_jw,G,numeric,Jaro-Winkler on city,"pairs street_norm_*, unit_*, city_*, state_*, geo_*"
+state_eq,G,binary,State equal,"pairs street_norm_*, unit_*, city_*, state_*, geo_*"
+street_full_eq,G,binary,Normalized street strings equal,"pairs street_norm_*, unit_*, city_*, state_*, geo_*"
+addr_shared,G,count,log1p(records sharing the reference address) (npmatch addr_shared),pairs addr_shared
+addr_units,G,count,log1p(distinct units at the address),pairs addr_units
+addr_unit_coverage,G,numeric,Share of records at the address carrying a unit,pairs addr_unit_coverage
+addr_top_name_share,G,numeric,Share of the most common name at the address,pairs addr_top_name_share
+addr_class,G,factor,npmatch address class,pairs addr_class
+geo_dist_km,G,numeric,Distance between geocodes,not built: grant side not geocoded
+county_eq,G,binary,County agreement,not built: grant side has no county
+place_n_eins,H,count,log1p(distinct EINs at the matched reference address),"REF-augmented, all rows sharing the matched row's street_key + zip5"
+place_n_names,H,count,log1p(distinct name_keys at that address),"REF-augmented, all rows sharing the matched row's street_key + zip5"
+place_multi_ein,H,binary,Two or more EINs at that address,"REF-augmented, all rows sharing the matched row's street_key + zip5"
+place_missing,H,binary,The matched row has no street_key,"REF-augmented, all rows sharing the matched row's street_key + zip5"
+place_flag_*,H,binary,"matchdb place flags (CMRA, care-of, bank trust, group, agent churn)",not built: no matchdb place table for REF-augmented
+name_freq_y,I,count,log1p(reference rows with exactly the reference name_key),REF-augmented token_idf / name_freq
+name_freq_x,I,count,log1p(reference rows with exactly the grant name_key) (0 = not in the reference),REF-augmented token_idf / name_freq
+name_idf_sum_x,I,numeric,Sum of token IDF of the grant name,REF-augmented token_idf / name_freq
+name_idf_mean_x,I,numeric,Mean token IDF of the grant name,REF-augmented token_idf / name_freq
+name_idf_max_x,I,numeric,Max token IDF of the grant name,REF-augmented token_idf / name_freq
+shared_idf_sum,I,numeric,Sum of IDF of the grant tokens found in the reference name,REF-augmented token_idf / name_freq
+rare_tok_neighbors,I,count,"log1p(reference rows containing the grant name's rarest token), assuming idf = ln(N/df)",REF-augmented token_idf / name_freq
+acro_freq,I,count,Names with these initials,not built: [later] as in npmatch
+q_n_cand_eins,J,count,"log1p(distinct candidate EINs for the identity, full candidate set)",within-identity aggregates over all candidates (no labels)
+q_n_exact_name_eins,J,numeric,Candidate EINs whose matched name_key equals the grant name_key,within-identity aggregates over all candidates (no labels)
+q_n_any_exact_eins,J,numeric,Candidate EINs with SOME reference row whose name_key equals the grant name_key,within-identity aggregates over all candidates (no labels)
+q_rule_rank,J,numeric,"Rank of this EIN by rule score (1 = best, ties = min)",within-identity aggregates over all candidates (no labels)
+q_rule_gap_top,J,numeric,Identity's top rule score minus this EIN's,within-identity aggregates over all candidates (no labels)
+q_rule_margin,J,numeric,Top minus runner-up rule score among non-vetoed candidates,within-identity aggregates over all candidates (no labels)
+q_top_score,J,numeric,Identity's top rule score,within-identity aggregates over all candidates (no labels)
+q_n_close,J,numeric,Non-vetoed candidates within 0.05 of the top (npmatch's tie band),within-identity aggregates over all candidates (no labels)
+q_n_same_city_eins,J,count,log1p(candidate EINs with a row in the grant's city),within-identity aggregates over all candidates (no labels)
+q_n_same_zip_eins,J,count,log1p(candidate EINs with ZIP5 agreement),within-identity aggregates over all candidates (no labels)
+q_other_exact_while_not,J,binary,"Another candidate has an exact-name row while this one has none (npmatch's q_other_legal_exact, without the legal/alias split)",within-identity aggregates over all candidates (no labels)
+q_n_other_exact_name,J,numeric,Other candidates whose matched name_key equals the grant name_key,within-identity aggregates over all candidates (no labels)
+q_family_size,J,numeric,Other candidates in the same brand cluster,not built here: see P6 (dyads and Schedule A/R links)
+bmf_found,K,binary,The EIN is present in the NCCS unified BMF CSV,../npmatch/data-raw/bmf_unified_geocoded.csv by EIN
+bmf_subsection,K,factor,501(c) subsection: c3/c4/c6/c7/other/missing,../npmatch/data-raw/bmf_unified_geocoded.csv by EIN
+bmf_affiliation,K,factor,Affiliation code: independent / central / subordinate / other / missing,../npmatch/data-raw/bmf_unified_geocoded.csv by EIN
+bmf_group,K,binary,Group exemption number > 0,../npmatch/data-raw/bmf_unified_geocoded.csv by EIN
+bmf_foundation,K,factor,Foundation code: public_charity / private_fdn / not_c3 / other / missing,../npmatch/data-raw/bmf_unified_geocoded.csv by EIN
+bmf_has_dba,K,binary,The BMF lists a DBA name,../npmatch/data-raw/bmf_unified_geocoded.csv by EIN
+bmf_has_care_of,K,binary,The BMF lists an in-care-of name,../npmatch/data-raw/bmf_unified_geocoded.csv by EIN
+bmf_ruling_age,K,numeric,2026 - ruling year (0 when missing),../npmatch/data-raw/bmf_unified_geocoded.csv by EIN
+bmf_ruling_missing,K,binary,Ruling date missing or invalid,../npmatch/data-raw/bmf_unified_geocoded.csv by EIN
+bmf_log_revenue,K,count,log1p(revenue_amount),../npmatch/data-raw/bmf_unified_geocoded.csv by EIN
+bmf_revenue_zero_or_missing,K,binary,Revenue missing or <= 0,../npmatch/data-raw/bmf_unified_geocoded.csv by EIN
+bmf_log_assets,K,count,log1p(asset_amount),../npmatch/data-raw/bmf_unified_geocoded.csv by EIN
+bmf_last_year,K,numeric,last_year_in_bmf (median-filled when absent); the activity signal REF-augmented lacks,../npmatch/data-raw/bmf_unified_geocoded.csv by EIN
+bmf_years_present,K,numeric,last - first year in BMF + 1 (0 when absent),../npmatch/data-raw/bmf_unified_geocoded.csv by EIN
+bmf_ntee_major,K,factor,NTEE major group letter A-Z (missing),../npmatch/data-raw/bmf_unified_geocoded.csv by EIN
+bmf_filing_req,K,factor,Filing-requirement code (levels < 30 rows -> other),../npmatch/data-raw/bmf_unified_geocoded.csv by EIN
+g_rtype,Q,factor,"Filer-declared recipient type, modal over the identity's grants (pfmatch recipient_type)",TRI-V2 grant rows of the identity (pf_prepare() fields)
+g_looks_personal,Q,binary,Any grant row flagged looks_personal (individual payee shape),TRI-V2 grant rows of the identity (pf_prepare() fields)
+g_flag_individual,Q,binary,Any grant row flagged individual,TRI-V2 grant rows of the identity (pf_prepare() fields)
+g_flag_government,Q,binary,Any grant row flagged government,TRI-V2 grant rows of the identity (pf_prepare() fields)
+g_is_foreign,Q,binary,Any grant row with a foreign address,TRI-V2 grant rows of the identity (pf_prepare() fields)
+g_name_truncated,Q,binary,Any rendering truncated at the e-file field limit,TRI-V2 grant rows of the identity (pf_prepare() fields)
+g_has_street,Q,binary,Some grant row carries a street address,TRI-V2 grant rows of the identity (pf_prepare() fields)
+g_n_grants,Q,count,log1p(grant rows collapsed into the identity) (repeat vs one-off),TRI-V2 grant rows of the identity (pf_prepare() fields)
+g_n_funders,Q,count,log1p(distinct funders),TRI-V2 grant rows of the identity (pf_prepare() fields)
+g_log_dollars,Q,count,log1p(total dollars to the identity),TRI-V2 grant rows of the identity (pf_prepare() fields)
+g_n_years,Q,numeric,Distinct tax years,TRI-V2 grant rows of the identity (pf_prepare() fields)
+g_min_year,Q,numeric,Earliest tax year (e-file vintage; 2020 when missing),TRI-V2 grant rows of the identity (pf_prepare() fields)
+g_n_renderings,Q,count,log1p(distinct cleaned renderings of the name),TRI-V2 grant rows of the identity (pf_prepare() fields)
+g_purpose_stated,Q,binary,Some grant purpose survives the boilerplate stoplist,TRI-V2 grant rows of the identity (pf_prepare() fields)
+g_relationship,Q,binary,Some grant row discloses a relationship between funder and recipient,TRI-V2 grant rows of the identity (pf_prepare() fields)
+g_purpose_band,Q,factor,"The round's purpose band (bare / purpose), from the case file",round case files
+x_pf_declared_vs_bmf,Q,tristate,x = filer called the recipient a private foundation; y = candidate's BMF foundation code is 2-4,grants + BMF
+x_pc_declared_vs_bmf_c3,Q,tristate,x = filer called it a public charity; y = candidate is a 501(c)(3) public charity in the BMF,grants + BMF
+x_govt_declared_vs_kw,Q,tristate,x = grant flagged government; y = candidate name carries a government word,grants + pairs name_y
+fr_same_funder_yes,P,count,"log1p(other identities in the TRI-V2 frame, from one of this identity's funders, that cleared YES to this EIN)",TRI-V2 frame (other identities only)
+fr_same_funder_any,P,binary,Some funder of this identity has a YES to this EIN on another identity,TRI-V2 frame
+fr_funder_has_yes,P,binary,Some funder of this identity has any YES in the frame (context for the two above),TRI-V2 frame
+fr_grantee_prior,P,count,log1p(distinct OTHER funders with a YES to this EIN in the frame),TRI-V2 frame
+fr_addr_anchor,P,count,log1p(YES identities at the same street+ZIP key that matched this EIN) -- the triangulation anchor as a feature,TRI-V2 frame (key = street|zip)
+q_addr_anchor_eins,P,numeric,Identity-level: distinct YES EINs anchored at its address keys,TRI-V2 frame
+pur_cov,P,numeric,IDF containment of the grant purpose in the candidate's mission/program/NTEE text (pf_purpose_coverage); 0 when undefined,ORG-TEXT-BUNDLE + grant purposes
+pur_cov_missing,P,binary,Purpose coverage undefined (bare purpose or no text),ORG-TEXT-BUNDLE
+txt_found,P,binary,The candidate has an ORG-TEXT row (files a 990/990-EZ with text),ORG-TEXT-BUNDLE
+txt_has_mission,P,binary,The candidate reports a mission statement,ORG-TEXT-BUNDLE
+txt_has_program,P,binary,The candidate reports program services,ORG-TEXT-BUNDLE
+txt_n_programs,P,count,log1p(program services reported),ORG-TEXT-BUNDLE
+txt_len,P,count,log1p(characters of mission + program text) (a size prior),ORG-TEXT-BUNDLE
+ntee_funder_eq,P,binary,The candidate's NTEE major group equals some funder's,BMF
+ntee_funder_missing,P,binary,No funder NTEE available,BMF
+amt_vs_rev,P,numeric,log1p(mean grant) - log1p(candidate revenue); 0 when missing,grants + BMF
+amt_gt_rev,P,binary,Mean grant exceeds the candidate's annual revenue,grants + BMF
+amt_vs_rev_missing,P,binary,Revenue or amount missing,grants + BMF
+fd_grant_at_funder_zip,P,binary,The grant address ZIP5 is the funder's own BMF ZIP,grants + BMF (funder EIN2)
+fd_grant_at_funder_street,P,binary,The grant address is the funder's own street address (pass-through / related-party shape),grants + BMF
+fd_cand_at_funder_street,P,binary,The CANDIDATE's BMF address is the funder's own street address,BMF
+fd_funder_linked,P,binary,Schedule A/R link between a funder and the candidate,AFFIL-LINKS
+arm_state,P,tristate,pf_is_arm() on the grant name (x) and the candidate name (y): fundraising/support arm shape,pfmatch R/affiliation.R
+arm_core_eq,P,binary,pf_arm_core() of both names equal (same body once arm markers and suffixes are removed),pfmatch R/affiliation.R
+q_core_twin,P,binary,Another candidate of the identity shares this candidate's arm core,"pairs, pf_arm_core()"
+q_core_arm_mix,P,binary,Candidates sharing this core include both an arm and a non-arm (operating entity vs its foundation in the list),"pairs, pf_is_arm()"
+sib_added,P,binary,"The candidate name adds a sibling-entity marker (pf_sibling_words(): STAFF ASSN, ALUMNI, AUXILIARY, PAC ...) absent from the grant name",pfmatch R/sibling.R
+dy_in_q,P,binary,The candidate forms a pfmatch dyad with another candidate of the identity,PF-DYADS-UNIFIED
+dy_subst_in_q,P,binary,... a substitutable dyad,PF-DYADS-UNIFIED
+af_link_in_q,P,count,log1p(other candidates of the identity linked to this one by Schedule A/R),AFFIL-LINKS
+rule_score,N,numeric,Current hier rule score (base column),pairs score
+pass,N,factor,Cascade pass that produced the candidate (base column),pairs pass
+cmp_name,N,numeric,npmatch name similarity,pairs (npmatch rule outputs)
+cmp_street,N,numeric,npmatch street similarity,pairs (npmatch rule outputs)
+cmp_city,N,numeric,npmatch city similarity,pairs (npmatch rule outputs)
+cmp_zip5,N,numeric,npmatch zip5 similarity,pairs (npmatch rule outputs)
+geo_state,N,binary,geo credit: state,pairs (npmatch rule outputs)
+geo_zip5,N,binary,geo credit: zip5,pairs (npmatch rule outputs)
+geo_zip9,N,binary,geo credit: zip9,pairs (npmatch rule outputs)
+geo_zip3,N,binary,geo credit: zip3,pairs (npmatch rule outputs)
+geo_stnum,N,binary,geo credit: street number,pairs (npmatch rule outputs)
+geo_pobox,N,binary,geo credit: PO box,pairs (npmatch rule outputs)
+geo_unit,N,factor,unit comparison: na / match / mismatch,pairs (npmatch rule outputs)
+veto,N,binary,Any hard veto fired,pairs (npmatch rule outputs)
+veto_soft,N,binary,Any soft veto fired,pairs (npmatch rule outputs)
+name_match_type,N,factor,npmatch name_match_type,pairs (npmatch rule outputs)
+name_idf,N,numeric,npmatch name_idf (0 if NA),pairs (npmatch rule outputs)
+name_freq,N,count,log1p(npmatch name_freq),pairs (npmatch rule outputs)
+veto_number,V,binary,number_conflict fired (hard),pairs veto_reason
+veto_ordinal,V,binary,ordinal_conflict fired (hard),pairs veto_reason
+veto_direction,V,binary,direction_conflict fired (hard),pairs veto_reason
+veto_forprofit,V,binary,forprofit_form fired (hard),pairs veto_reason
+veto_legal_form,V,binary,legal_form_conflict (npmatch opt-in): name_form present on both sides and different,pairs name_form_*
+veto_affiliate,V,binary,affiliate_suffix fired (soft),pairs veto_soft_reason
+veto_government,V,binary,government_entity fired (soft),pairs veto_soft_reason
+veto_roman,V,binary,Proposed in npmatch: trailing Roman numerals differ,pairs name_x / name_y
+veto_number_joined,V,binary,Proposed in npmatch: disjoint numbers equal once joined,"pairs name_nums_*, name_key_*"

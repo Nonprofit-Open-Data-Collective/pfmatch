@@ -1,0 +1,137 @@
+== re-picks: rules right, cascade wrong
+                grant_id                                                         name_x                                              cascade_name                                            new_name
+                  <char>                                                         <char>                                                    <char>                                              <char>
+ 1: PFI-03dfd4d6f875a68d                                                   VISTA CENTER                                   VISTA CENTER FOUNDATION    VISTA CENTER FOR THE BLIND AND VISUALLY IMPAIRED
+ 2: PFI-09c6cdeee553e086                                     QUEEN CITY PREGANCY CENTER             ASSOCIATION FOR SYSTEMS MANAGEMENT QUEEN CITY                                      QUEEN CITY PRC
+ 3: PFI-110fd7648cd8d2a0                                 FRANCISCAN ALLIANCE FOUNDATION                                       FRANCISCAN ALLIANCE                  FRANCISCAN ALLIANCE FOUNDATION INC
+ 4: PFI-1733df20669af528                                        TOLEDO NW OHIO FOODBANK                                MARITIME ACADEMY OF TOLEDO                   TOLEDO NORTHWESTERN OHIO FOODBANK
+ 5: PFI-276814013d8365c0             Thaddeus Stevens Foundation & College of Technolog                                  THADDEUS STEVENS HOUSING                         THADDEUS STEVENS FOUNDATION
+ 6: PFI-27a7e603ee70122e                                     KIPP KC LEGACY HIGH SCHOOL                                              KIPP KC SOAR                                    KIPP KANSAS CITY
+ 7: PFI-2f12b15af8d5b28a                  AMERICAN RED CROSS - CENTRAL OKLAHOMA CHAPTER                   AMERICAN RED CROSS ADAMS COUNTY CHAPTER  AMERICAN RED CROSS OF CENTRAL AND WESTERN OKLAHOMA
+ 8: PFI-2f921ace0d897217                                                 Haven for Hope                                            HAVEN FOR HOPE                      HAVEN FOR HOPE OF BEXAR COUNTY
+ 9: PFI-37878c7085390f21                                                     BOY SCOUTS                                                BOY SCOUTS                               BOY SCOUTS OF AMERICA
+10: PFI-3d52d0bda30d7df5                           UNIVERSITY OF ARIZONA GALILEO CIRCLE                  UNIVERSITY OF ARIZONA ALUMNI ASSOCIATION                    UNIVERSITY OF ARIZONA FOUNDATION
+11: PFI-3dad16e30d29790d                              CENTER CITY RESIDENTS ASSOCIATION                                    CENTER CITY FOUNDATION   CENTER CITY RESIDENTS ASSOCIATION OF PHILADELPHIA
+12: PFI-3ed4072af42384d4                                        CHABAD AT CHESTNUT HILL                                  THE CHESTNUT HILL SCHOOL                      CHABAD CENTER AT CHESTNUT HILL
+13: PFI-4580f31aabd86cc7                                              BONE MORROW FNDTN                                    BONE MORROW FOUNDATION                   BONE MARROW AND CANCER FOUNDATION
+14: PFI-4c242cd6e38976ea                                            DAYBREAK -DAYTON OH                               DAYTON HOUSE OF HOSPITALITY                                            DAYBREAK
+15: PFI-4c93f618a15ef1a6 SAN RAMON VALLEY EDUCATION FOUNDATION- QUAIL RUN LEARNING FUND                     SAN RAMON VALLEY EDUCATION FOUNDATION               SAN RAMON VALLEY EDUCATION FOUNDATION
+16: PFI-4e955a1450ade988                                                 CHILDRENS HOME                                 CHILDRENS HOME FOUNDATION                          CHILDRENS HOME SOCIETY INC
+17: PFI-6a75ef0776f19d31                                     Hatzolah of Central Jersey                                 MESIVTA OF CENTRAL JERSEY             HATZOLAH EMERGENCY MEDICAL SERVICES INC
+18: PFI-779362638e1786a7                                           Ability Food Charity         AMPPIAH DAVIS FAMILY FOUNDATION ABILITY CHARITIES                                  ABILITY FOUNDATION
+19: PFI-834232c07ead1247                                                       BIRDSONG                                                  BIRDSONG                              BIRDSONG NATURE CENTER
+20: PFI-8a5bb94a8a0194d8                                      FRIENDS OF YOUTH SERVICES                               FRIENDS OF YOUTH FOUNDATION              YOUTH SERVICES OF GLENVIEW- NORTHBROOK
+21: PFI-8ef53aa87021d6f6                                                          CADRE                                          CADRE FOUNDATION        COMMUNITY ASSET DEVELOPMENT REDEFINING CADRE
+22: PFI-8f05fb3ba24de5bf                                           Bravo Music Festival        BRAVO COLORADO MUSIC FESTIVAL ENDOWMENT FOUNDATION                 BRAVO COLORADO AT VAIL-BEAVER CREEK
+23: PFI-996c64c9c7a66f05                             POOR CLARES OF PERPETUAL ADORATION POOR CLARES OF PERPETUAL ADORATION CANTON OHIO FOUNDATION              POOR CLARE NUNS OF PERPETUAL ADORATION
+24: PFI-b5ea299eb9e473f9                                      Miami University Hamilton                           MIAMI UNIVERSITY FOUNDATION INC                        MIAMI UNIVERSITY CAMPUS KIDS
+25: PFI-b954bca6519d288d                                      QUAKER RIDGE CHARITY FUND                                    QUAKER RIDGE GOLF CLUB                  QUAKER RIDGE EMPLOYEE CHARITY FUND
+26: PFI-bb5635afb85ddbc3                                       CONTEMPORARY ARTS MUSEUM                              CONTEMPORARY ARTS FOUNDATION                          MUSEUM OF CONTEMPORARY ART
+27: PFI-c01571d2d0c4b54e                                                        BETH EL                              BETH EL SYNAGOGUE FOUNDATION                                      TEMPLE BETH EL
+28: PFI-c0c75c8169b6447b                                      SANTA YNEZ HUMANE SOCIETY               SANTA YNEZ VALLEY BOTANIC GARDEN FOUNDATION                    SANTA YNEZ VALLEY HUMANE SOCIETY
+29: PFI-c0e7a28c394948af                                                         MAALOT                                                    MAALOT                         CONGREGATION SHIR HA MAALOT
+30: PFI-c10277ea07bd9cb7                                               UNION SETTLEMENT                                      UNION SETTLEMENT FCU                              UNION SETTLEMENT ASSOC
+31: PFI-c4d9450988fdb5e3                                                      FOOD BANK                                             THE FOOD BANK                      REGIONAL FOOD BANK OF OKLAHOMA
+32: PFI-c5f4ab1a88ceea6c                                            CITA RESCUE MISSION                                       CITY RESCUE MISSION                                                CITA
+33: PFI-c65d4786348333ed                                Kollel Vyoel Moshe of Boro Park                                      YM-YWHA OF BORO PARK                       KHAL VYOEL MOSHE OF BORO PARK
+34: PFI-d4594b642aef425d                                                    DALLAS SPCA        DALLAS MISSION FOR LIFE DBA DALLAS LIFE FOUNDATION                                       SPCA OF TEXAS
+35: PFI-debb00c15ecd7300                                                ACLU FOUNDATION                            AMERICAN CIVIL LIBERTIES UNION                         ACLU FOUNDATION OF VIRGINIA
+36: PFI-e30c54c4a8370f18            BRISTOL BOYS & GIRLS CLUB BRISTOL BOYS & GIRLS CLUB            BOYS & GIRLS CLUB AND FAMILY CENTER OF BRISTOL                             BRISTOL BGC ASSOCIATION
+37: PFI-e8533c86d2b25e83                         THE UNITED WAY OF CENTRAL MARYLAND INC                        THE UNITED WAY OF CENTRAL MARYLAND                  THE UNITED WAY OF CENTRAL MARYLAND
+38: PFI-e936f4e0f2f2ac53                           UNIVERSITY CITY EDUCATION FOUNDATION                                      UNIVERSITY CITY EAST UNIVERSITY CITY PUBLIC SCHOOLS EDUCATION FOUNDATION
+39: PFI-ec82c64c62ec538c                                         Ohio Health Foundation                                                OHIOHEALTH                           OHIOHEALTH FOUNDATION INC
+40: PFI-ef461d109b851d56       GREATER WINDHAM REGION TEN-YEAR PLAN TO END HOMELESSNESS             WINDHAM REGION CHAMBER OF COMMERCE FOUNDATION                  WINDHAM REGIONAL COMMUNITY COUNCIL
+41: PFI-f07428a9f1d82c68                                          THE MORRIS MUSEUM INC                              THE MORRIS MUSEUM FOUNDATION                                       MORRIS MUSEUM
+42: PFI-f274d333b70289f9                              Neighborhood Center of South Lake                           FRIENDS OF SOUTH LAKE ATHLETICS    FEED AND INSTRUCT THE HUNGRY NEIGHBORHOOD CENTER
+                grant_id                                                         name_x                                              cascade_name                                            new_name
+                  <char>                                                         <char>                                                    <char>                                              <char>
+== re-picks: cascade right, rules wrong
+                grant_id                          name_x                                                      cascade_name                                                  new_name
+                  <char>                          <char>                                                            <char>                                                    <char>
+ 1: PFI-209512f310ac9049  BURLINGTON COMMUNITY POOL CORP                                         BURLINGTON COMMUNITY POOL BURLINGTON KIWANIS YOUTH AND FAMILY ASSISTANCE FOUNDATION
+ 2: PFI-330724a45dbc28fa                             VMP                                                    VMP FOUNDATION                                 THE VILLAGE AT MANOR PARK
+ 3: PFI-3354a975974e2a2c              HOLY ROSARY CHURCH OUR LADY OF THE HOLY ROSARY ST RICHARD CATHOLIC PARISH IN PALMETT    OUR LADY OF THE HOLY ROSARY ST RICHARD CATHOLIC SCHOOL
+ 4: PFI-437aca8a968d6ff7           Vanderbilt University                                             VANDERBILT UNIVERSITY                      VANDERBILT UNIVERSITY MEDICAL CENTER
+ 5: PFI-4c8eb0c798037dee                     ARTS QUINCY                                       QUINCY SOCIETY OF FINE ARTS                                  QUINCY COMMUNITY THEATRE
+ 6: PFI-599476e31db93dde               THE SAMARITAN INN                                                     SAMARITAN INN                                 SAMARITIAN INN FOUNDATION
+ 7: PFI-8d67160a51f990c4            CONG SHEARITH ISRAEL   TRUSTEES OF THE CONGREGATION SHEARITH ISRAEL IN THE CITY OF NEW                         SHEARITH ISRAEL LEAGUE FOUNDATION
+ 8: PFI-94bbb5ba7a9e88e2                HAVERFORD ROWING                                FRIENDS OF HAVERFORD SCHOOL ROWING                                      THE HAVERFORD SCHOOL
+ 9: PFI-a3cc55cba70561af BBBS OF THE GREATER TWIN CITIES                   BIG BROTHERS BIG SISTERS OF GREATER TWIN CITIES                         REBUILDING TOGETHER - TWIN CITIES
+10: PFI-be37720f57664601                 FULLER SEMINARY                                       FULLER THEOLOGICAL SEMINARY                                     THE FULLER FOUNDATION
+11: PFI-c12590c9f97906ef              MIDDLEBURY COLLEGE                         PRESIDENT & FELLOWS OF MIDDLEBURY COLLEGE                                    MIDDLEBURY INDEPENDENT
+12: PFI-ceb28c1a12fa1155    SOUTH BEND ALUMNI ASSOCATION                                     SOUTH BEND ALUMNI ASSOCIATION     SOUTH BEND COMMUNITY SCHOOL CORPORATION 2002 BUILDING
+13: PFI-d8bb7aeac0d1523a OSU CHABAD- SCHOTTENSTEIN HOUSE                                           CHABAD ON CAMPUS AT OSU                          BNAI BRITH HILLEL FOUNDATION OSU
+14: PFI-f2dd7f6b1e5da802         RILEY HOSPITAL MEMORIAL                         JAMES WHITCOMB RILEY MEMORIAL ASSOCIATION                                 SUPPORTING RILEY CHILDREN
+15: PFI-f6c4837244d729d4                ROWAN UNIVERSITY                                       ROWAN UNIVERSITY FOUNDATION                       ASSOCIATION FOR COMPUTING MACHINERY
+== wrong YES at p95 (free)
+               grant_id           verdict                                                name_x                                   new_name        p1
+                 <char>            <char>                                                <char>                                     <char>     <num>
+1: PFI-5d1191bfc3d26082         ORG_FOUND                          CITY OF HOPE - ORANGE COUNTY    CITY OF HOPE BECKMAN RESEARCH INSTITUTE 0.8960400
+2: PFI-8a95f07488ee1e5b         ORG_FOUND MICHIGAN LEAGUE OF CONSERVATION VOTERS EDUCATION FUND MICHIGAN LEAGUE OF CONSERVATION VOTERS INC 0.9753733
+3: PFI-b8e7fba25030a57e NO_ORG_INDIVIDUAL                     DESTINY VALEZ CO RIDER UNIVERSITY                           RIDER UNIVERSITY 0.9120396
+4: PFI-c95d083697ba5da9 NO_ORG_NOT_EXEMPT                                             DIAMOND 8                       DIAMOND 8 FOUNDATION 0.4500500
+5: PFI-d4ba9c5e350b7e7c         ORG_FOUND                                   CONG KEHILATH YAKOV                        CAMP KEHILATH YAKOV 0.4584711
+== promoted (P4) groups that are wrong
+Key: <grant_id>
+               grant_id           verdict                                                name_x                                   new_name
+                 <char>            <char>                                                <char>                                     <char>
+1: PFI-5d1191bfc3d26082         ORG_FOUND                          CITY OF HOPE - ORANGE COUNTY    CITY OF HOPE BECKMAN RESEARCH INSTITUTE
+2: PFI-8a95f07488ee1e5b         ORG_FOUND MICHIGAN LEAGUE OF CONSERVATION VOTERS EDUCATION FUND MICHIGAN LEAGUE OF CONSERVATION VOTERS INC
+3: PFI-b8e7fba25030a57e NO_ORG_INDIVIDUAL                     DESTINY VALEZ CO RIDER UNIVERSITY                           RIDER UNIVERSITY
+promoted: 93  right: 90 
+== J6 rejected groups
+Key: <grant_id>
+                grant_id           verdict recoverable                                                     name_x                                                         cascade_name
+                  <char>            <char>      <lgcl>                                                     <char>                                                               <char>
+ 1: PFI-081f998cc1893073         ORG_FOUND       FALSE                                      ALZHEIMER ASSOCIATION                                         TOMORROW WITHOUT ALZHEIMER S
+ 2: PFI-09c3216fcb412688         ORG_FOUND        TRUE                                      Valley Center Chamber                                        VALLEY CENTER ART ASSOCIATION
+ 3: PFI-129321fc60c9d769 NO_ORG_INDIVIDUAL       FALSE                        Selemani Kikyeombe CO Weber State U SOCIETY OF ELECTRONICS ENGINEERING TECHNOLOGY OF WEBER STATE COLLEGE
+ 4: PFI-1665c35aaa368671 NO_ORG_UNFINDABLE       FALSE PTA CALIFORNIA CONGRESS OF PARENTS TEACHERS & STUDENTS INC               PTA CALIFORNIA CONGRESS OF PARENTS TEACHERS & STUDENTS
+ 5: PFI-1bf4252c6f086874 NO_ORG_UNFINDABLE       FALSE                                         PTA TEXAS CONGRESS                                                   PTA TEXAS CONGRESS
+ 6: PFI-355184eac78fd454 NO_ORG_NOT_EXEMPT       FALSE                                        OAKDALE HIGH SCHOOL                        OAKDALE JUNIOR HIGH SCHOOL PARENTTEACHER CLUB
+ 7: PFI-3b906c537570ee20 NO_ORG_UNFINDABLE       FALSE                 MONTCLAIR ST MARKS UNITED METHODIST CHURCH                    THE TRUSTEES OF UNION BAPTIST CHURCH AT MONTCLAIR
+ 8: PFI-3f94067a526ba313         ORG_FOUND       FALSE             PTA MARYLAND CONGRESS OF PARENT & TEACHERS INC                          PTA MARYLAND CONGRESS OF PARENTS & TEACHERS
+ 9: PFI-4c93755e414befc4 NO_ORG_NOT_EXEMPT       FALSE           Parkers Prairie Independent School District #547                                   PARKERS PRAIRIE FIREMENS AUXILIARY
+10: PFI-5f163b894da7b6fa NO_ORG_UNFINDABLE       FALSE                                          PTA OHIO CONGRESS                                                    PTA OHIO CONGRESS
+11: PFI-6be6e019ad4e2917 NO_ORG_INDIVIDUAL       FALSE                        ALEX NGENDAKURIYO CO WEBER STATE UN SOCIETY OF ELECTRONICS ENGINEERING TECHNOLOGY OF WEBER STATE COLLEGE
+12: PFI-76105ece93364c79 NO_ORG_NOT_EXEMPT       FALSE                                BELLE PLAINE PUBLIC SCHOOLS                                          BELLE PLAINE ELEMENTARY PTO
+13: PFI-7e6390ab6c634339 NO_ORG_UNFINDABLE       FALSE                                     AMERICAN JEWISH CENTER                                              AMERICAN JEWISH THEATRE
+14: PFI-804d6634d7abcfee NO_ORG_UNFINDABLE       FALSE PTA CALIFORNIA CONGRESS OF PARENTS TEACHERS & STUDENTS INC               PTA CALIFORNIA CONGRESS OF PARENTS TEACHERS & STUDENTS
+15: PFI-8165bbdae8e72eb7 NO_ORG_INDIVIDUAL       FALSE                        ALEX VANDI CO WEBER STATE UNIVERSIT SOCIETY OF ELECTRONICS ENGINEERING TECHNOLOGY OF WEBER STATE COLLEGE
+16: PFI-8ae3e0f10af6e044 NO_ORG_INDIVIDUAL       FALSE                        Angeline Tuyisabe CO Weber State Un SOCIETY OF ELECTRONICS ENGINEERING TECHNOLOGY OF WEBER STATE COLLEGE
+17: PFI-944e83f7f8c0b884         ORG_FOUND       FALSE                                     PTA MINNESOTA CONGRESS                                               PTA MINNESOTA CONGRESS
+18: PFI-9d40420611a0b994 NO_ORG_NOT_EXEMPT       FALSE                                         LAKE ZURICH CSD 95                           ROTARY CLUB OF LAKE ZURICH CHARITABLE FUND
+19: PFI-a27df9c6b8b1a5bc NO_ORG_NOT_EXEMPT       FALSE                         FREELANCE LEAGUE OF NORTH CAROLINA                                      OSLER SOCIETY OF NORTH CAROLINA
+20: PFI-a6ffa12c8684ec14 NO_ORG_NOT_EXEMPT       FALSE                                    SCHOOL DISTRICT OF UNIV          WEBSTER GROVES SCHOOL DISTRICT PARENT-TEACHERS ORGANIZATION
+21: PFI-b0935d55299ba65e NO_ORG_INDIVIDUAL       FALSE                        Halima Hassan - CO Weber State Univ SOCIETY OF ELECTRONICS ENGINEERING TECHNOLOGY OF WEBER STATE COLLEGE
+22: PFI-b5f9d58cbda7e016 NO_ORG_NOT_EXEMPT       FALSE                                    WEST TENNESSEE STEM HUB                                         WEST TENNESSEE BLUES SOCIETY
+23: PFI-c80df1627ae4eefb NO_ORG_UNFINDABLE       FALSE                                      PTA COLORADO CONGRESS                                                PTA COLORADO CONGRESS
+24: PFI-d23c465855551231 NO_ORG_INDIVIDUAL       FALSE                    ADAM CROUCH - MICHIGAN STATE UNIVERSITY                         MICHIGAN STATE UNIVERSITY ALUMNI ASSOCIATION
+25: PFI-d414a640c7551889 NO_ORG_UNFINDABLE       FALSE         COLORADO CONGRESS OF PARENTS TEACHERS AND STUDENTS                    PTA COLORADO CONGRESS GARFIELD ELEMENTARY COUNCIL
+26: PFI-d785201f109b96e0         ORG_FOUND        TRUE                         TETON HIGH SCHOOL BOOSTER CLUB INC                                                   TETON BOOSTER CLUB
+27: PFI-ea44cb3a53cb4908         ORG_FOUND        TRUE         Wisconsin Evangelical Lutheran Synod - Wisconsin L                                 WISCONSIN EVANGELICAL LUTHERAN SYNOD
+28: PFI-ec82c64c62ec538c         ORG_FOUND        TRUE                                     Ohio Health Foundation                                                           OHIOHEALTH
+29: PFI-ef461d109b851d56         ORG_FOUND        TRUE   GREATER WINDHAM REGION TEN-YEAR PLAN TO END HOMELESSNESS                        WINDHAM REGION CHAMBER OF COMMERCE FOUNDATION
+30: PFI-f7d87ffacce097de NO_ORG_UNFINDABLE       FALSE PTA CALIFORNIA CONGRESS OF PARENTS TEACHERS & STUDENTS INC               PTA CALIFORNIA CONGRESS OF PARENTS TEACHERS & STUDENTS
+31: PFI-fb034479e216fcee         ORG_FOUND        TRUE                                 Kershaw County Free Clinic                                 HOSPITAL AUXILIARY OF KERSHAW COUNTY
+32: PFI-fb24d9ab89c9c45e         ORG_FOUND       FALSE                                            AMERICAN LEGION                                                      AMERICAN LEGION
+33: PFI-fb3471eb8336aff0 NO_ORG_UNFINDABLE       FALSE                                       PTA GEORGIA CONGRESS                                                 PTA GEORGIA CONGRESS
+                grant_id           verdict recoverable                                                     name_x                                                         cascade_name
+                  <char>            <char>      <lgcl>                                                     <char>                                                               <char>
+== problem map
+                                                      shape     n now_right   yes wrong_yes
+                                                     <char> <int>     <int> <int>     <int>
+ 1:                                      cascade pick right   207       192   106         0
+ 2:         never retrieved (true EIN not among candidates)    40         0     0         0
+ 3:                     government / not-exempt body (NONE)    39         0     1         1
+ 4:                                       unfindable (NONE)    30         0     0         0
+ 5:                      entity vs its own foundation / arm    20        12     1         1
+ 6:                 exact-name collision at another address    16         7     0         0
+ 7:             other wrong pick (true lower by name score)    14         6     0         0
+ 8:  place-word namesake (shares only the town/region word)    13         7     0         0
+ 9:         sibling / chapter / sub-unit of the same parent    13         3     1         1
+10:                                 individual payee (NONE)    12         0     1         1
+11: true EIN retrieved but outside the shortlist (rank 30+)    12         0     1         1
+12:                near-tie at the top broken the wrong way    10         5     0         0
+13:    same legal name on two EINs (duplicate registration)     7         2     0         0
+14:                                    no candidates at all     2         0     0         0
