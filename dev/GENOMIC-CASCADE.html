@@ -208,7 +208,18 @@ input[type=range]{width:min(100%,420px);accent-color:var(--red);height:44px}
 <h3>Second test: failed, 6 of 12</h3>
 <p>The revised probe was tested on twelve <i>planted</i> moments. The labelled groups were split into what the probe sees and a reserve; each moment hid half the labels, a feature family or a better model, and an oracle that could see the hidden part measured what each lever was really worth. The probe matched 6 of 12 (the bar was 10). A rule that always says "buy labels" scores 7.</p>
 <p>What it taught: at a few hundred labelled groups, <b>more labels is the lever</b> almost everywhere (doubling added 10–14 points of volume at 95%). <b>Headroom is trustworthy only when it is large</b> (+42 points: search). And the yardstick itself is too coarse: volume at 95% moves only when the ninth or tenth error crosses the line, so even the oracle could not see gains under about 5 points. Blind readers of the probe's worst errors mostly found mistakes the model's own features should have caught (a same-name candidate in the wrong state), which points to search or labels; the registered rule wrongly sent those nodes to "stop".</p>
-<p><b>For now:</b> buy labels by default; search only when the generic ensemble's gain is large. A third test needs a smoother metric and fresh labels.</p>
+<h3>Checking the yardstick: most of the answers were noise</h3>
+<p>We rebuilt every score behind the twelve moments (they reproduced exactly) and re-scored them on smoother metrics. A gain counted only if its 90% interval, from bootstrapping the same groups for both sides, stayed above zero.</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Metric</th><th>Noise on a gain (1 SE)</th><th>Real gains found, of 31</th></tr></thead>
+<tbody>
+<tr><td>Volume at 95% (the original)</td><td>6.3 points</td><td>1</td></tr>
+<tr><td>Same, averaged over bootstraps</td><td>4.2 points</td><td>4</td></tr>
+<tr><td>Clean-equivalent volume</td><td>4.4 points</td><td>3</td></tr>
+<tr><td>Ranking: top-1 right, or AUC for rejects</td><td>1.1 points</td><td>9</td></tr>
+</tbody></table></div>
+<p>No metric built on a 95% cut-off can see a 3–5 point gain at about 400 groups. Seeing 3 points would take about 1,700 groups per comparison. Under the significance rule, 8 to 10 of the twelve moments have <b>no measurable answer</b>. Only two hold up: the large search gap and labels at half data. So the second test graded the probe against noise, and the probe can't be re-tested on re-slices of the same 797 groups. Restoring a hidden feature family neither clearly hurt nor clearly helped anywhere: what a feature family is worth can't be measured at this size.</p>
+<p><b>For now:</b> buy labels by default; search only when the generic ensemble's gain is large. Compare models and trees <b>paired</b>, on the ranking metric, and report volume at 95% only with its interval. Re-test the probe only on fresh labels.</p>
 <p class="note">Where it could fail: gains that come from features or conventions rather than models (the public-body case) are invisible to an ensemble on the old features; that is why "new information" is an outcome and the disagreement sample is read by a person.</p>
 </div>
 </div>
@@ -355,6 +366,7 @@ input[type=range]{width:min(100%,420px);accent-color:var(--red);height:44px}
 <h2>The genome is a tree written down</h2>
 <p>A genome is a YAML tree of node genes plus a few global settings. Searched: structure, gates, routers, model types, feature families, local features, guards, retrieval routes. Fitted inside each evaluation: model weights. Solved: thresholds. Fixed by people: the labelling convention, error costs and precision floors. No fitness function can choose its own labels.</p>
 <p><b>Fitness</b> is the utility of the whole tree on held-out folds: correct decisions minus 10 per wrong YES, 3 per wrong NO, 1 per MAYBE, 0.2 per LLM call. It is subject to every node and action meeting its floor on the lower bound. The best genomes are kept on a front of utility, lower-bound precision, simplicity and stability. The evaluated winner <i>is</i> the per-region confidence table.</p>
+<p><b>Measuring it.</b> At about 800 labelled groups, utility and volume at 95% swing by 4–6 points between two genomes on noise alone. So two genomes are compared on the same bootstrap samples, a difference counts only when its interval excludes zero, and the search ranks on the ranking metric, about four times more sensitive. The interpreter saves every group's decision, not just totals, so any metric can be recomputed later. At this size a search can only tell apart trees that differ by about 8 points of accepted volume, so the next labels come before the search.</p>
 <p><b>First test.</b> Seed the search with today's cascade minus three findings we made by hand: the public-body split, the separate reject head, and the choice between keeping and re-picking. Pass if the search rediscovers at least two and matches 36.5% at 97.1% on the second random draw. If it cannot rediscover known findings, it will not find new ones at this data size.</p>
 <p class="note">Full specification: <code>dev/GENOMIC-CASCADE.md</code> in pfmatch.</p>
 </div>
