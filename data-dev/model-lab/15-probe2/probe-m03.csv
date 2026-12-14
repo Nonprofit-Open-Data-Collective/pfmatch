@@ -1,0 +1,2 @@
+moment,name,task,n_node,floor_metric,ens_metric,floor_v95,ens_v95,head,lo,hi,signal,sig_real,null95,curve_gain,rising,large,call
+3,"all, floor = lab xgboost",pick,400,0.867549668874172,0.880794701986755,0.335,0.4175,0.0825,-0.070125,0.13,TRUE,0.867549668874172,0.137913907284768,0.0182119205298013,TRUE,FALSE,BUY LABELS

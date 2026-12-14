@@ -1,0 +1,2 @@
+moment,name,task,n_node,floor_metric,ens_metric,floor_v95,ens_v95,head,lo,hi,signal,sig_real,null95,curve_gain,rising,large,call
+6,"all, family K hidden",pick,400,0.864238410596026,0.887417218543046,0.4325,0.4325,0,-0.040125,0.15525,TRUE,0.877483443708609,0.144867549668874,0.0198675496688742,TRUE,FALSE,BUY LABELS

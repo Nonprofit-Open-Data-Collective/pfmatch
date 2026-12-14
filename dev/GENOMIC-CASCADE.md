@@ -495,7 +495,7 @@ the cost), and certifiable nodes that a generic set never reaches.
 
 ## 6c. Theory to test: a cheap node probe before any search
 
-*Status: tested once retrospectively (section 9b): failed 3 of 5; two parts worked, three need revision.*
+*Status: failed twice. Retrospectively (section 9b) it scored 3 of 5. Revised, on twelve planted moments (section 9c), it scored 6 of 12, below a constant "buy labels" rule (7 of 12). Large headroom is reliable; the rest is limited by the vol95 metric's noise at ~400 groups.*
 
 Full lab search at a node (paradigm agents, rule mining, heterogeneity
 scouting, tuned models) costs hours and many peeks at the folds. Most new
@@ -666,6 +666,175 @@ precision out of fold, then a fresh draw), placed after headroom in the
 decision list; the disagreement flag replaced by reading a sample; the
 ceiling fitted with partial pooling at nodes under ~150 groups; and more
 than five test moments, because a 4-of-5 bar is decided by single cases.
+
+### 9c. Second test: the revised probe on twelve planted moments
+
+*Pre-registered 2026-12-14, before any code for it ran (`data-dev/model-lab/15-probe2/`).*
+
+**Why planted moments.** Lab history has no more clean moments with a known
+answer: the five above are used, and most later steps mixed several levers at
+once (round 4 relabelled *and* added labels). So the new moments are built on
+the round-4 frame (797 groups), and the right answer for each one is
+**measured**, not remembered. Each moment hides something from the probe:
+half the labels, a feature family, or a better model. Then an oracle that
+can see the hidden part measures what each lever is actually worth.
+
+**Set-up.** The 797 groups are split in half within each lab fold (seed
+20261215): the probe sees half S (about 400 groups); the other half R is the
+label reserve. Every number is out of fold on S's groups, with the lab's folds.
+The metric is vol95: the share of the node's groups accepted (pick moments) or
+rejected (reject moments) at 95% point precision.
+
+**The twelve moments.**
+
+| # | Node | Task | Probe sees | Hidden from the probe (W) | Floor (current model) |
+|---|---|---|---|---|---|
+| 1 | all of S | pick | base features minus family P (funder history, address anchor, program text, arms) | P | lab xgboost on what it sees |
+| 2 | all of S | pick | all base features | – | the cascade's rule score |
+| 3 | all of S | pick | all base features | – | lab xgboost |
+| 4 | half of S (~200 groups); reserve = other half of S | pick | all base features | – | lab xgboost |
+| 5 | all of S | pick | minus families C, E, H, I | C, E, H, I | lab xgboost |
+| 6 | all of S | pick | minus family K (BMF fields) | K | lab xgboost |
+| 7 | all of S | pick | minus family A (token overlap) | A | lab xgboost |
+| 8 | all of S | reject | group summary of the pair model (top score, gap, n, old flags) | the 15 recipient-type detectors | lab ridge head |
+| 9 | all of S | reject | summary + detectors | – | lab ridge head |
+| 10 | S groups where the parent's pick is not the cascade's pick | pick | all base features | – | parent lab xgboost |
+| 11 | S groups whose recipient name has a support word | pick | minus the arm and sibling features | arm and sibling features | parent lab xgboost |
+| 12 | S groups with 2+ exact-name EINs among candidates | pick | minus family I (name frequency) | I | parent lab xgboost |
+
+Base features are the round-4 `noN_trunc` set. "Lab xgboost" and "lab ridge"
+are the round-4 recipes, unchanged.
+
+**The oracle (hindsight).** For each moment it measures three levers, as
+vol95 gains on the node:
+* **search** = the best of a model grid on the visible features and labels
+  (lab xgboost, deep xgboost, ranger with 500 trees, a linear booster, the
+  pairwise ranker for picks, the probe's own ensemble) minus the floor;
+* **labels** = lab recipe trained with the reserve added (twice the groups)
+  minus lab recipe at current labels;
+* **new information** = lab recipe with W added minus lab recipe without it.
+
+The acceptable answers are every lever whose gain is at least 3 points and
+within 2 points of the best lever. If no lever gains 3 points, the answer is
+STOP.
+
+**The revised probe (three fixes).**
+1. **Signal:** the xgboost member beats the 95th percentile of 10
+   label shuffles; if not, STOP.
+2. **Headroom:** ensemble vol95 minus floor vol95. It counts as large if the
+   90% group-bootstrap interval excludes 0 and the point gain is at least
+   3 points. Large means SEARCH (SEARCH + LABELS if the curve also rises).
+3. **Learning curve:** xgboost member at 50% versus 100% of the training
+   groups, averaged over two draws. A gain of at least 1.5 points of top-1
+   (or AUC) counts as rising, and means BUY LABELS.
+4. **Otherwise, READ.** Reachability is reported (point vol95), not used as
+   a gate.
+
+At sub-nodes (10–12), the ensemble, curve and shuffles are fitted on the
+parent's population S with a node indicator, and scored on the node only.
+
+**The read (replaces the disagreement count).** For each READ moment, a
+packet is built with up to 20 of the node's cases the ensemble gets most
+confidently wrong. Each case shows:
+* the filed recipient, its address, funders and purpose;
+* the labelled answer;
+* the ensemble's pick, plus five other candidates with addresses and NTEE codes;
+* one-line descriptions of the feature families the probe could see.
+
+A reader (a subagent with no knowledge of the moment's set-up or answer)
+labels each case:
+* **LABEL**: the label looks wrong;
+* **HAVE**: the visible features should have decided it;
+* **RECORD**: the deciding fact is in these records, but no visible family
+  captures it;
+* **OUTSIDE**: it needs facts not in the records.
+
+The verdict is RELABEL if LABEL is at least half of all cases. Otherwise it
+is NEW INFORMATION if RECORD is at least half of the non-LABEL cases, and STOP
+if not.
+
+**Pass, fixed in advance.**
+* The final call (after any read) is in the acceptable set at **10 or more
+  of 12** moments.
+* The automated stage alone is reported too. There, READ counts as right
+  when the answer is new information or STOP.
+* SEARCH + LABELS matches if either lever is acceptable, and RELABEL
+  matches labels.
+
+**Result (2026-12-14, `15-probe2/PROBE2.txt`): FAIL, 6 of 12** against the
+bar of 10. The automated stage alone also scored 6 of 12. A constant
+"always buy labels" rule scores **7 of 12**, so the probe did no better than
+no probe. (Moments 8 and 9 ran first as a debugging run; their results were
+kept unchanged, and nothing in the rule was changed after any result.)
+
+| # | Moment | Headroom [90%] | Curve | Probe call | Read (L/H/R/O) | Final | Oracle gains: search / labels / info | Hindsight | Hit |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | P hidden | -0.08 [-0.12, +0.14] | +2.5 | BUY LABELS | | BUY LABELS | 0.00 / +0.04 / -0.08 | LABELS | yes |
+| 2 | floor = rule score | **+0.42 [+0.31, +0.51]** | +1.8 | SEARCH+LABELS | | SEARCH+LABELS | **+0.42** / +0.13 / – | SEARCH | yes |
+| 3 | floor = lab xgboost | +0.08 [-0.07, +0.13] | +1.8 | BUY LABELS | | BUY LABELS | +0.08 / **+0.13** / – | LABELS | yes |
+| 4 | half the labels | +0.06 [-0.13, +0.22] | +1.3 | READ | 4/14/0/2 | STOP | +0.08 / **+0.14** / – | LABELS | no |
+| 5 | C E H I hidden | +0.04 [-0.02, +0.12] | +1.2 | READ | 5/13/0/2 | STOP | +0.04 / +0.03 / -0.04 | SEARCH or LABELS | no |
+| 6 | K hidden | 0.00 [-0.04, +0.16] | +2.0 | BUY LABELS | | BUY LABELS | 0.00 / 0.00 / -0.10 | STOP | no |
+| 7 | A hidden | +0.09 [-0.03, +0.18] | -0.2 | READ | 6/11/0/3 | STOP | +0.09 / **+0.13** / 0.00 | LABELS | no |
+| 8 | reject, detectors hidden | 0.00 [-0.03, +0.02] | +1.4 | READ | 6/5/6/3 | STOP | +0.02 / +0.01 / +0.02 | STOP | yes |
+| 9 | reject, with detectors | -0.01 [-0.03, +0.04] | +2.3 | BUY LABELS | | BUY LABELS | +0.04 / +0.01 / – | SEARCH | no |
+| 10 | sub: re-picks (157) | -0.08 [-0.11, +0.05] | +3.2 | BUY LABELS | | BUY LABELS | -0.06 / +0.10 / – | LABELS | yes |
+| 11 | sub: support word (101) | -0.03 [-0.39, +0.09] | -2.6 | READ | 4/13/0/3 | STOP | +0.13 / -0.01 / -0.14 | SEARCH | no |
+| 12 | sub: exact-name (102) | 0.00 [-0.10, +0.06] | +4.0 | BUY LABELS | | BUY LABELS | 0.00 / +0.05 / -0.03 | LABELS | yes |
+
+Gains are in vol95 (share of the node's groups). The curve is in top-1 or AUC
+points per doubling. In the read column, L/H/R/O count LABEL, HAVE, RECORD
+and OUTSIDE cases.
+
+What the second test shows:
+
+* **The lever at this data size is labels.** Doubling the labelled groups
+  (about 400 to 800) raised vol95 by 10–14 points at most pick moments. It was
+  the best lever, or tied for best, at 7 of 12. The probe's learning curve
+  (200 to 400 groups, measured in top-1) pointed the right way, but its
+  1.5-point threshold missed three label moments (4, 5 and 7) by a few
+  tenths of a point. That threshold is a judgement on a noisy number.
+* **Headroom works only when it is large.** It called the one big gap
+  (moment 2, +42 points) correctly, as it did at M1 in the first test.
+  Everywhere else its 90% interval was about 20 points wide, so it could
+  never say "large".
+* **vol95 is too lumpy to measure gains under about 5 points at 400 groups.**
+  The 95% cut-off moves only when the ninth or tenth error crosses it.
+  Different models land on identical values (0.432 four times at moment 6),
+  and restoring a feature family *lowered* vol95 in 5 of 7 moments. That
+  includes family P, the most valuable family in round 1. **The oracle is as
+  noisy as the probe**, so several "hindsight" answers (moments 5, 6, 9 and
+  11) are themselves within noise.
+* **The read worked as a read, but the decision rule was wrong.** Readers found
+  almost no RECORD cases (0 of 20 at four nodes). Mostly they found HAVE
+  (11–14 of 20): visible signals the model ignored, above all a city or state
+  mismatch on a same-name candidate, and failing to pick "none" when the
+  right EIN was absent. The registered rule maps "not RECORD, not LABEL" to
+  STOP, but a HAVE majority means the model can still learn: it points to
+  search or labels. Mapped that way, moments 4, 5, 7 and 11 would have been
+  hits (10 of 12). That mapping was chosen after seeing the result, so it is
+  a hypothesis for a third test, not a pass.
+* **The readers flagged label leads,** repeated across packets:
+  * national NAACP labelled unfindable;
+  * Kirk Highlander Foundation and PTA Hawaii Congress at the filed address,
+    labelled unfindable;
+  * public universities labelled "reject" although their foundation is among
+    the candidates, against the support-arm convention;
+  * the Salvation Army division at the exact filed street.
+
+  These are worth an audit whatever happens to the probe.
+
+**Where this leaves the probe.** Not usable as a gate yet. A cheap diagnostic
+at this data size is only as good as the metric it measures, and vol95 at
+400 groups cannot see 5-point gains. A third test would need three changes:
+1. a smooth metric, such as mean precision over the top 50% or expected
+   volume at 95% averaged over bootstraps, in place of the single cut-off;
+2. a read rule where a HAVE majority means search or labels;
+3. moments from fresh labels, not re-slicing the same 797 groups.
+
+Until then the practical rule is simpler than the probe: **at a few hundred
+groups, buy labels; search only when the generic ensemble's gain is large
+(more than 20 points).**
 
 If a revised probe passes, it becomes the gate in front of every expensive step:
 of the lab tiers (a tier-2 model search only where the probe shows

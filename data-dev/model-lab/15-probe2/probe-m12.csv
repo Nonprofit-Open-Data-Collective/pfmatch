@@ -1,0 +1,2 @@
+moment,name,task,n_node,floor_metric,ens_metric,floor_v95,ens_v95,head,lo,hi,signal,sig_real,null95,curve_gain,rising,large,call
+12,"sub: 2+ exact-name EINs, family I hidden",pick,102,0.8,0.8,0.519607843137255,0.519607843137255,0,-0.0980392156862745,0.0588235294117647,TRUE,0.8,0.134666666666667,0.04,TRUE,FALSE,BUY LABELS

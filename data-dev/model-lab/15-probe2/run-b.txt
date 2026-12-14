@@ -1,0 +1,59 @@
+Warning messages:
+1: package 'xgboost' was built under R version 4.4.3 
+2: package 'ranger' was built under R version 4.4.3 
+
+==== M6 all, family K hidden (pick): node 400 groups, sample 400, reserve 397, 299 columns visible, 65 hidden ==== 
+floor   : top-1 0.864  vol95 0.432 
+ensemble: top-1 0.887  vol95 0.432   (members: xgbp 0.877, rf300 0.854, lin 0.689) 
+signal  : 0.877 vs shuffled 95th pct 0.145 -> TRUE 
+headroom: +0.000 [-0.040, +0.155] -> small 
+curve   : top-1 at 50% 0.858 (2 draws), at 100% 0.877 -> +0.020 (rising) 
+PROBE CALL: BUY LABELS   (2.8 min) 
+oracle  : grid vol95 lab 0.432, deep 0.362, rf 0.312, lin 0.062, rank 0.310, ens 0.432 
+oracle  : lab+reserve 0.432, lab+hidden 0.335 
+GAINS   : search +0.000, labels +0.000, new info -0.097 -> HINDSIGHT STOP   (2.7 min) 
+
+==== M7 all, family A hidden (pick): node 400 groups, sample 400, reserve 397, 342 columns visible, 22 hidden ==== 
+floor   : top-1 0.864  vol95 0.335 
+ensemble: top-1 0.884  vol95 0.422   (members: xgbp 0.858, rf300 0.864, lin 0.699) 
+signal  : 0.858 vs shuffled 95th pct 0.139 -> TRUE 
+headroom: +0.087 [-0.025, +0.175] -> small 
+curve   : top-1 at 50% 0.859 (2 draws), at 100% 0.858 -> -0.002 (flat) 
+PROBE CALL: READ   (3.0 min) 
+oracle  : grid vol95 lab 0.335, deep 0.312, rf 0.323, lin 0.065, rank 0.265, ens 0.422 
+oracle  : lab+reserve 0.468, lab+hidden 0.335 
+GAINS   : search +0.087, labels +0.133, new info +0.000 -> HINDSIGHT LABELS   (2.9 min) 
+
+==== M10 sub: parent pick != cascade pick (pick): node 157 groups, sample 400, reserve 397, 365 columns visible, 0 hidden ==== 
+floor   : top-1 0.710  vol95 0.134 
+ensemble: top-1 0.763  vol95 0.057   (members: xgbp 0.731, rf300 0.742, lin 0.559) 
+signal  : 0.731 vs shuffled 95th pct 0.075 -> TRUE 
+headroom: -0.076 [-0.108, +0.051] -> small 
+curve   : top-1 at 50% 0.699 (2 draws), at 100% 0.731 -> +0.032 (rising) 
+PROBE CALL: BUY LABELS   (3.2 min) 
+oracle  : grid vol95 lab 0.076, deep 0.076, rf 0.064, lin 0.038, rank 0.076, ens 0.057 
+oracle  : lab+reserve 0.172, lab+hidden - 
+GAINS   : search -0.057, labels +0.096, new info - -> HINDSIGHT LABELS   (2.7 min) 
+
+==== M11 sub: support word, arm features hidden (pick): node 101 groups, sample 400, reserve 397, 354 columns visible, 11 hidden ==== 
+floor   : top-1 0.882  vol95 0.485 
+ensemble: top-1 0.895  vol95 0.455   (members: xgbp 0.868, rf300 0.868, lin 0.711) 
+signal  : 0.868 vs shuffled 95th pct 0.158 -> TRUE 
+headroom: -0.030 [-0.386, +0.089] -> small 
+curve   : top-1 at 50% 0.895 (2 draws), at 100% 0.868 -> -0.026 (flat) 
+PROBE CALL: READ   (3.1 min) 
+oracle  : grid vol95 lab 0.614, deep 0.455, rf 0.297, lin 0.069, rank 0.327, ens 0.455 
+oracle  : lab+reserve 0.604, lab+hidden 0.475 
+GAINS   : search +0.129, labels -0.010, new info -0.139 -> HINDSIGHT SEARCH   (2.9 min) 
+
+==== M12 sub: 2+ exact-name EINs, family I hidden (pick): node 102 groups, sample 400, reserve 397, 358 columns visible, 7 hidden ==== 
+floor   : top-1 0.800  vol95 0.520 
+ensemble: top-1 0.800  vol95 0.520   (members: xgbp 0.800, rf300 0.760, lin 0.547) 
+signal  : 0.800 vs shuffled 95th pct 0.135 -> TRUE 
+headroom: +0.000 [-0.098, +0.059] -> small 
+curve   : top-1 at 50% 0.760 (2 draws), at 100% 0.800 -> +0.040 (rising) 
+PROBE CALL: BUY LABELS   (3.1 min) 
+oracle  : grid vol95 lab 0.471, deep 0.461, rf 0.265, lin 0.000, rank 0.284, ens 0.520 
+oracle  : lab+reserve 0.520, lab+hidden 0.441 
+GAINS   : search +0.000, labels +0.049, new info -0.029 -> HINDSIGHT LABELS   (2.5 min) 
+done 

@@ -1,0 +1,36 @@
+Key: <moment>
+    moment n_node floor_v95 ens_v95   head     lo    hi curve_gain          call g_search g_labels g_info     hindsight         read verdict         final auto_hit final_hit always_labels
+     <int>  <int>     <num>   <num>  <num>  <num> <num>      <num>        <char>    <num>    <num>  <num>        <char>       <char>  <char>        <char>   <lgcl>    <lgcl>        <lgcl>
+ 1:      1    400     0.410   0.328 -0.082 -0.120 0.135      0.025    BUY LABELS    0.000    0.040 -0.075        LABELS         <NA>    <NA>    BUY LABELS     TRUE      TRUE          TRUE
+ 2:      2    400     0.000   0.418  0.418  0.307 0.507      0.018 SEARCH+LABELS    0.418    0.128     NA        SEARCH         <NA>    <NA> SEARCH+LABELS     TRUE      TRUE         FALSE
+ 3:      3    400     0.335   0.418  0.082 -0.070 0.130      0.018    BUY LABELS    0.082    0.128     NA        LABELS         <NA>    <NA>    BUY LABELS     TRUE      TRUE          TRUE
+ 4:      4    201     0.274   0.333  0.060 -0.125 0.224      0.013          READ    0.080    0.144     NA        LABELS L4 H14 R0 O2    STOP          STOP    FALSE     FALSE          TRUE
+ 5:      5    400     0.372   0.410  0.038 -0.018 0.123      0.012          READ    0.038    0.032 -0.038 SEARCH|LABELS L5 H13 R0 O2    STOP          STOP    FALSE     FALSE          TRUE
+ 6:      6    400     0.432   0.432  0.000 -0.040 0.155      0.020    BUY LABELS    0.000    0.000 -0.098          STOP         <NA>    <NA>    BUY LABELS    FALSE     FALSE         FALSE
+ 7:      7    400     0.335   0.422  0.088 -0.025 0.175     -0.002          READ    0.088    0.132  0.000        LABELS L6 H11 R0 O3    STOP          STOP    FALSE     FALSE          TRUE
+ 8:      8    400     0.000   0.002  0.002 -0.030 0.020      0.014          READ    0.018    0.005  0.022          STOP  L6 H5 R6 O3    STOP          STOP     TRUE      TRUE         FALSE
+ 9:      9    400     0.022   0.018 -0.005 -0.033 0.038      0.023    BUY LABELS    0.038    0.007     NA        SEARCH         <NA>    <NA>    BUY LABELS    FALSE     FALSE         FALSE
+10:     10    157     0.134   0.057 -0.076 -0.108 0.051      0.032    BUY LABELS   -0.057    0.096     NA        LABELS         <NA>    <NA>    BUY LABELS     TRUE      TRUE          TRUE
+11:     11    101     0.485   0.455 -0.030 -0.386 0.089     -0.026          READ    0.129   -0.010 -0.139        SEARCH L4 H13 R0 O3    STOP          STOP    FALSE     FALSE         FALSE
+12:     12    102     0.520   0.520  0.000 -0.098 0.059      0.040    BUY LABELS    0.000    0.049 -0.029        LABELS         <NA>    <NA>    BUY LABELS     TRUE      TRUE          TRUE
+
+Key: <moment>
+    moment                                     name
+     <int>                                   <char>
+ 1:      1                     all, family P hidden
+ 2:      2                  all, floor = rule score
+ 3:      3                 all, floor = lab xgboost
+ 4:      4                     all, half the labels
+ 5:      5             all, families C E H I hidden
+ 6:      6                     all, family K hidden
+ 7:      7                     all, family A hidden
+ 8:      8                 reject, detectors hidden
+ 9:      9                   reject, with detectors
+10:     10         sub: parent pick != cascade pick
+11:     11   sub: support word, arm features hidden
+12:     12 sub: 2+ exact-name EINs, family I hidden
+
+final calls matching hindsight: 6 of 12 (pre-registered pass: >= 10)
+automated stage alone: 6 of 12
+constant 'buy labels' baseline: 7 of 12
+hidden family lowered vol95 in 5 of 7 moments that had one

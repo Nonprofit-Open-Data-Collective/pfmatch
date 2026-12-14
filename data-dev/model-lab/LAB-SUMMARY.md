@@ -351,3 +351,34 @@ M4: the only rising curve, where labels were the lever). The reachability rule
 overrode the rest; the disagreement count flagged nodes indiscriminately; and
 node-only ensembles at 50-70 groups scored below the parent head. Revisions
 and the next test are in `dev/GENOMIC-CASCADE.md` section 9b.
+
+## Node probe, second test (`15-probe2/`)
+
+The revised probe (no reachability gate; partial pooling at small nodes; a
+blind subagent read in place of the shared-error count) was tested on twelve
+**planted** moments built from the round-4 frame. The 797 groups were split
+into a probe sample and a label reserve. Each moment hid half the labels, a
+feature family or a better model. An oracle then measured each lever's real
+vol95 gain. The rule was pre-registered in `dev/GENOMIC-CASCADE.md` section 9c.
+
+**Failed: 6 of 12 (bar 10).** A constant "buy labels" rule scores 7.
+
+- **Labels are the lever at this size.** Doubling about 400 groups to 800
+  added 10–14 points of vol95 at most pick moments. The probe's learning
+  curve missed three of these by tenths of a point.
+- **Headroom is reliable only when large.** It caught the +42-point case;
+  elsewhere its interval was about 20 points wide.
+- **vol95 is lumpy at 400 groups.** It moves when the ninth error crosses the
+  cut-off. Restoring a hidden family *lowered* it in 5 of 7 moments, so the
+  oracle's small gains are noise as well.
+- **Reads found errors the model should have caught.** HAVE was 11–14 of 20:
+  same-name candidates in the wrong city or state, and no "none" pick when
+  the right EIN was absent. RECORD was almost never found. The registered
+  rule sent these to STOP; they point to search or labels.
+- **Label leads for an audit:**
+  - national NAACP labelled unfindable;
+  - Kirk Highlander Foundation and PTA Hawaii Congress at the filed address,
+    labelled unfindable;
+  - public universities labelled reject although their foundation is a
+    candidate;
+  - Salvation Army Indiana Division at the exact filed street.

@@ -1,0 +1,2 @@
+moment,name,task,n_node,floor_metric,ens_metric,floor_v95,ens_v95,head,lo,hi,signal,sig_real,null95,curve_gain,rising,large,call
+9,"reject, with detectors",reject,400,0.877415867009055,0.870218948506555,0.0225,0.0175,-0.005,-0.032625,0.0375,TRUE,0.848695769698608,0.571188674145155,0.0229929720232465,TRUE,FALSE,BUY LABELS

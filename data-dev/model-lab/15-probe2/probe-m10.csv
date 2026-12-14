@@ -1,0 +1,2 @@
+moment,name,task,n_node,floor_metric,ens_metric,floor_v95,ens_v95,head,lo,hi,signal,sig_real,null95,curve_gain,rising,large,call
+10,sub: parent pick != cascade pick,pick,157,0.709677419354839,0.763440860215054,0.133757961783439,0.0573248407643312,-0.0764331210191083,-0.10828025477707,0.0509554140127388,TRUE,0.731182795698925,0.0752688172043011,0.032258064516129,TRUE,FALSE,BUY LABELS

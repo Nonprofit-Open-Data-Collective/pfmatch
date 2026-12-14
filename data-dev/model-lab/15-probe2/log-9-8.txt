@@ -1,0 +1,23 @@
+
+==== M9 reject, with detectors (reject): node 400 groups, sample 400, reserve 397, 22 columns visible, 0 hidden ==== 
+floor   : AUC 0.877  vol95 0.022 
+ensemble: AUC 0.870  vol95 0.018   (members: xgbp 0.849, rf300 0.869, lin 0.869) 
+signal  : 0.849 vs shuffled 95th pct 0.571 -> TRUE 
+headroom: -0.005 [-0.033, +0.038] -> small 
+curve   : AUC at 50% 0.826 (2 draws), at 100% 0.849 -> +0.023 (rising) 
+PROBE CALL: BUY LABELS   (0.3 min) 
+oracle  : grid vol95 ridge 0.022, lab 0.002, deep 0.005, rf 0.060, lin 0.028, ens 0.018 
+oracle  : lab+reserve 0.030, lab+hidden - 
+GAINS   : search +0.037, labels +0.007, new info - -> HINDSIGHT SEARCH   (0.1 min) 
+
+==== M8 reject, detectors hidden (reject): node 400 groups, sample 400, reserve 397, 7 columns visible, 15 hidden ==== 
+floor   : AUC 0.880  vol95 0.000 
+ensemble: AUC 0.862  vol95 0.002   (members: xgbp 0.835, rf300 0.867, lin 0.874) 
+signal  : 0.835 vs shuffled 95th pct 0.563 -> TRUE 
+headroom: +0.002 [-0.030, +0.020] -> small 
+curve   : AUC at 50% 0.821 (2 draws), at 100% 0.835 -> +0.014 (flat) 
+PROBE CALL: READ   (0.3 min) 
+oracle  : grid vol95 ridge 0.000, lab 0.002, deep 0.000, rf 0.018, lin 0.002, ens 0.002 
+oracle  : lab+reserve 0.005, lab+hidden 0.022 
+GAINS   : search +0.018, labels +0.005, new info +0.022 -> HINDSIGHT STOP   (0.1 min) 
+done 

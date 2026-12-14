@@ -1,0 +1,2 @@
+moment,name,task,n_node,floor_metric,ens_metric,floor_v95,ens_v95,head,lo,hi,signal,sig_real,null95,curve_gain,rising,large,call
+7,"all, family A hidden",pick,400,0.864238410596026,0.884105960264901,0.335,0.4225,0.0875,-0.025125,0.175,TRUE,0.857615894039735,0.139403973509934,-0.0016556291390728,FALSE,FALSE,READ

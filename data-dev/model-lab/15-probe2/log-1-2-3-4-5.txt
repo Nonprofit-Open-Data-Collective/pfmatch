@@ -1,0 +1,56 @@
+
+==== M1 all, family P hidden (pick): node 400 groups, sample 400, reserve 397, 333 columns visible, 31 hidden ==== 
+floor   : top-1 0.858  vol95 0.410 
+ensemble: top-1 0.874  vol95 0.328   (members: xgbp 0.868, rf300 0.861, lin 0.659) 
+signal  : 0.868 vs shuffled 95th pct 0.147 -> TRUE 
+headroom: -0.082 [-0.120, +0.135] -> small 
+curve   : top-1 at 50% 0.843 (2 draws), at 100% 0.868 -> +0.025 (rising) 
+PROBE CALL: BUY LABELS   (3.0 min) 
+oracle  : grid vol95 lab 0.410, deep 0.333, rf 0.252, lin 0.010, rank 0.205, ens 0.328 
+oracle  : lab+reserve 0.450, lab+hidden 0.335 
+GAINS   : search +0.000, labels +0.040, new info -0.075 -> HINDSIGHT LABELS   (2.8 min) 
+
+==== M2 all, floor = rule score (pick): node 400 groups, sample 400, reserve 397, 364 columns visible, 0 hidden ==== 
+floor   : top-1 0.689  vol95 0.000 
+ensemble: top-1 0.881  vol95 0.417   (members: xgbp 0.868, rf300 0.854, lin 0.699) 
+signal  : 0.868 vs shuffled 95th pct 0.138 -> TRUE 
+headroom: +0.417 [+0.307, +0.507] -> large 
+curve   : top-1 at 50% 0.849 (2 draws), at 100% 0.868 -> +0.018 (rising) 
+PROBE CALL: SEARCH+LABELS   (2.9 min) 
+oracle  : grid vol95 lab 0.335, deep 0.328, rf 0.305, lin 0.065, rank 0.352, ens 0.417 
+oracle  : lab+reserve 0.463, lab+hidden - 
+GAINS   : search +0.417, labels +0.128, new info - -> HINDSIGHT SEARCH   (2.7 min) 
+
+==== M3 all, floor = lab xgboost (pick): node 400 groups, sample 400, reserve 397, 364 columns visible, 0 hidden ==== 
+floor   : top-1 0.868  vol95 0.335 
+ensemble: top-1 0.881  vol95 0.417   (members: xgbp 0.868, rf300 0.854, lin 0.699) 
+signal  : 0.868 vs shuffled 95th pct 0.138 -> TRUE 
+headroom: +0.082 [-0.070, +0.130] -> small 
+curve   : top-1 at 50% 0.849 (2 draws), at 100% 0.868 -> +0.018 (rising) 
+PROBE CALL: BUY LABELS   (3.2 min) 
+oracle  : grid vol95 lab 0.335, deep 0.328, rf 0.305, lin 0.065, rank 0.352, ens 0.417 
+oracle  : lab+reserve 0.463, lab+hidden - 
+GAINS   : search +0.082, labels +0.128, new info - -> HINDSIGHT LABELS   (2.8 min) 
+
+==== M4 all, half the labels (pick): node 201 groups, sample 201, reserve 199, 364 columns visible, 0 hidden ==== 
+floor   : top-1 0.872  vol95 0.274 
+ensemble: top-1 0.859  vol95 0.333   (members: xgbp 0.846, rf300 0.872, lin 0.698) 
+signal  : 0.846 vs shuffled 95th pct 0.175 -> TRUE 
+headroom: +0.060 [-0.125, +0.224] -> small 
+curve   : top-1 at 50% 0.832 (2 draws), at 100% 0.846 -> +0.013 (flat) 
+PROBE CALL: READ   (2.4 min) 
+oracle  : grid vol95 lab 0.274, deep 0.239, rf 0.353, lin 0.090, rank 0.209, ens 0.333 
+oracle  : lab+reserve 0.418, lab+hidden - 
+GAINS   : search +0.080, labels +0.144, new info - -> HINDSIGHT LABELS   (1.7 min) 
+
+==== M5 all, families C E H I hidden (pick): node 400 groups, sample 400, reserve 397, 296 columns visible, 68 hidden ==== 
+floor   : top-1 0.877  vol95 0.372 
+ensemble: top-1 0.877  vol95 0.410   (members: xgbp 0.868, rf300 0.868, lin 0.685) 
+signal  : 0.868 vs shuffled 95th pct 0.139 -> TRUE 
+headroom: +0.037 [-0.017, +0.123] -> small 
+curve   : top-1 at 50% 0.856 (2 draws), at 100% 0.868 -> +0.012 (flat) 
+PROBE CALL: READ   (2.8 min) 
+oracle  : grid vol95 lab 0.372, deep 0.350, rf 0.378, lin 0.060, rank 0.310, ens 0.410 
+oracle  : lab+reserve 0.405, lab+hidden 0.335 
+GAINS   : search +0.037, labels +0.033, new info -0.037 -> HINDSIGHT SEARCH|LABELS   (2.7 min) 
+done 
