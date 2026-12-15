@@ -1,20 +1,11 @@
-<div id="main" class="col-md-9" role="main">
-
 # Build a dictionary of resolved grant renderings
-
-<div class="ref-description section level2">
 
 Turns matched grant rows into a reference the cascade can run against,
 keyed on the **filer-written** name and address rather than the BMF's.
-Use it with `pf_recover_from_dictionary()`.
-
-</div>
-
-<div class="section level2">
+Use it with
+[`pf_recover_from_dictionary()`](https://nonprofit-open-data-collective.github.io/pfmatch/reference/pf_recover_from_dictionary.md).
 
 ## Usage
-
-<div class="sourceCode">
 
 ``` r
 pf_grant_dictionary(
@@ -27,61 +18,47 @@ pf_grant_dictionary(
 )
 ```
 
-</div>
-
-</div>
-
-<div class="section level2">
-
 ## Arguments
 
--   grants:
+- grants:
 
-    Matched grant rows: the prepared recipient columns (`recip_name`,
-    `recip_street`, `recip_city`, `recip_state`, `recip_zip5`) plus a
-    tier and an EIN. A list carrying `$grants` is accepted, so the
-    output of a run can be passed straight in.
+  Matched grant rows: the prepared recipient columns (`recip_name`,
+  `recip_street`, `recip_city`, `recip_state`, `recip_zip5`) plus a tier
+  and an EIN. A list carrying `$grants` is accepted, so the output of a
+  run can be passed straight in.
 
--   keep:
+- keep:
 
-    Tiers to build from. `"YES"` only, by default: a dictionary seeded
-    from MAYBE would propagate exactly the decisions in doubt.
+  Tiers to build from. `"YES"` only, by default: a dictionary seeded
+  from MAYBE would propagate exactly the decisions in doubt.
 
--   exclude:
+- exclude:
 
-    Optional grant keys to leave out — pass the keys of the rows you
-    intend to match, or the dictionary answers them with themselves.
+  Optional grant keys to leave out — pass the keys of the rows you
+  intend to match, or the dictionary answers them with themselves.
 
--   key_col:
+- key_col:
 
-    Column holding the grant key, for `exclude`.
+  Column holding the grant key, for `exclude`.
 
--   stats:
+- stats:
 
-    `"dictionary"` (default) computes the name and token statistics over
-    the dictionary itself; supply a reference bundle to borrow its
-    `name_freq` and `token_idf` instead. The IDF of \~90k filer
-    renderings is not the IDF of 3.88M BMF names, and which one is right
-    is an open question — the argument exists so the two are never
-    confounded silently.
+  `"dictionary"` (default) computes the name and token statistics over
+  the dictionary itself; supply a reference bundle to borrow its
+  `name_freq` and `token_idf` instead. The IDF of ~90k filer renderings
+  is not the IDF of 3.88M BMF names, and which one is right is an open
+  question — the argument exists so the two are never confounded
+  silently.
 
--   verbose:
+- verbose:
 
-    Print what was built and what was dropped.
-
-</div>
-
-<div class="section level2">
+  Print what was built and what was dropped.
 
 ## Value
 
 A reference bundle — `reference`, `name_freq`, `token_idf`, `ref_index`,
 `normalizer` — with attributes `n_eins`, `n_renderings`,
 `ambiguous_dropped` and `built_from`.
-
-</div>
-
-<div class="section level2">
 
 ## Why the address is not optional
 
@@ -93,18 +70,6 @@ Adding ZIP5 takes that to **0 of 66,425**. Any `(name_key, zip5)` that
 still resolves to more than one EIN is dropped rather than guessed at,
 and the count is reported in the `ambiguous_dropped` attribute.
 
-</div>
-
-<div class="section level2">
-
 ## See also
 
-<div class="dont-index">
-
-`pf_recover_from_dictionary()`
-
-</div>
-
-</div>
-
-</div>
+[`pf_recover_from_dictionary()`](https://nonprofit-open-data-collective.github.io/pfmatch/reference/pf_recover_from_dictionary.md)

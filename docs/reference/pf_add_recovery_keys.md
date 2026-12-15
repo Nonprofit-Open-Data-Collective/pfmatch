@@ -1,84 +1,71 @@
-<div id="main" class="col-md-9" role="main">
-
 # Add acronym and prefix recovery columns to a normalized frame
-
-<div class="ref-description section level2">
 
 Adds three blocking columns:
 
--   `name_acro`:
+- `name_acro`:
 
-    `name_key` with the record's initials appended as extra synthetic
-    tokens. Blocking on this column lets a query that *is* an acronym
-    (`NJOP`) or merely *contains* one (`PVCC EDUCATIONAL FOUNDATION`)
-    find the spelled-out reference record. Initials are rare, so they
-    carry high IDF and justify a pair on their own — while the IDF
-    machinery still prunes the common ones.
+  `name_key` with the record's initials appended as extra synthetic
+  tokens. Blocking on this column lets a query that *is* an acronym
+  (`NJOP`) or merely *contains* one (`PVCC EDUCATIONAL FOUNDATION`) find
+  the spelled-out reference record. Initials are rare, so they carry
+  high IDF and justify a pair on their own — while the IDF machinery
+  still prunes the common ones.
 
--   `name_pre`:
+- `name_pre`:
 
-    the first `prefix_len` characters of `name_key`, for the truncation
-    pass.
+  the first `prefix_len` characters of `name_key`, for the truncation
+  pass.
 
--   `name_is_acro`:
+- `name_is_acro`:
 
-    `TRUE` when the whole name is a single short all-letter token, i.e.
-    the query is itself an acronym.
-
-</div>
-
-<div class="section level2">
+  `TRUE` when the whole name is a single short all-letter token, i.e.
+  the query is itself an acronym.
 
 ## Usage
 
-<div class="sourceCode">
-
 ``` r
-pf_add_recovery_keys(d, prefix_len = 18L, only_truncated = NULL)
+pf_add_recovery_keys(
+  d,
+  prefix_len = 18L,
+  only_truncated = NULL,
+  addr_max = 20L
+)
 ```
-
-</div>
-
-</div>
-
-<div class="section level2">
 
 ## Arguments
 
--   d:
+- d:
 
-    A normalized frame from `npmatch::np_normalize()`.
+  A normalized frame from
+  [`npmatch::np_normalize()`](https://nonprofit-open-data-collective.github.io/npmatch/reference/reexports.html).
 
--   prefix_len:
+- prefix_len:
 
-    Characters to keep for the truncation prefix key.
+  Characters to keep for the truncation prefix key.
 
--   only_truncated:
+- only_truncated:
 
-    Optional logical vector, one per row. When supplied, `name_pre` is
-    `NA` wherever it is `FALSE`, so the prefix pass never fires on a
-    name that was not cut off.
+  Optional logical vector, one per row. When supplied, `name_pre` is
+  `NA` wherever it is `FALSE`, so the prefix pass never fires on a name
+  that was not cut off.
 
-</div>
+- addr_max:
 
-<div class="section level2">
+  For the address key: on a reference frame (one with an `.ein` column),
+  an address holding more than this many distinct EINs gets no key, so
+  office towers and registered-agent addresses do not fan out. A query
+  frame is never capped.
 
 ## Value
 
-`d` with the three columns added.
-
-</div>
-
-<div class="section level2">
+`d` with the recovery columns added: `name_acro`, `name_pre`,
+`name_is_acro` and `addr_key` (house number + ZIP5, `NA` for PO boxes
+and rows without either).
 
 ## Details
 
 Apply to **both** sides. On the reference it supplies the initials to
 match against; on the query it supplies the prefix and the acronym flag.
-
-</div>
-
-<div class="section level2">
 
 ## Restricting the prefix key
 
@@ -89,7 +76,3 @@ name and an 18-character prefix is far too blunt a key:
 `AMERICAN ASSOCIATION OF PRO-LIFE OBSTETRICIANS` and
 `AMERICAN ASSOCIATION OF ZOO KEEPERS` share one, and that exact false
 positive appeared in testing.
-
-</div>
-
-</div>

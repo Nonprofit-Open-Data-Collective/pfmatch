@@ -1,33 +1,21 @@
-<div id="main" class="col-md-9" role="main">
-
 # Patterns that mark a recipient name as a pointer rather than a name
-
-<div class="ref-description section level2">
 
 Patterns that mark a recipient name as a pointer rather than a name
 
-</div>
-
-<div class="section level2">
-
 ## Usage
-
-<div class="sourceCode">
 
 ``` r
 pf_placeholder_pattern()
 ```
 
-</div>
-
-</div>
-
-<div class="section level2">
-
 ## Value
 
-A single regular expression, matched case-insensitively.
+A single regular expression, matched against an upper-cased name.
 
-</div>
+## Why `MISC` is spelled out
 
-</div>
+`^MISC` was the pattern until 2026-11-24, and it matched
+`MISCARRIAGE ABORTION HOTLINE` — a real organisation with an EIN,
+discarded as a pointer. `^MISC\\b` alone would fix that but drops
+`MISCELLEANOUS`, a filer's misspelling that is a genuine pointer, so
+both branches are needed.

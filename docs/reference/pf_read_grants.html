@@ -22,6 +22,7 @@
     <li><a class="dropdown-item" href="../articles/clustering-by-address.html">Clustering recipients by address</a></li>
     <li><a class="dropdown-item" href="../articles/adjudicating-maybe.html">Adjudicating the MAYBE tier</a></li>
     <li><a class="dropdown-item" href="../articles/outside-the-bmf.html">What lives outside the BMF</a></li>
+    <li><a class="dropdown-item" href="../articles/identifying-people.html">Identifying people in the recipient list</a></li>
     <li><a class="dropdown-item" href="../articles/matching-dictionaries.html">Choosing a matching dictionary</a></li>
     <li><a class="dropdown-item" href="../articles/yes-tier-dictionary.html">Matching against your own YES tier</a></li>
   </ul></li>
@@ -57,7 +58,8 @@
     <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">pf_read_grants</span><span class="op">(</span></span>
 <span>  path <span class="op">=</span> <span class="st">"inputs"</span>,</span>
 <span>  pattern <span class="op">=</span> <span class="st">"grants.*\\.csv$"</span>,</span>
-<span>  allow_mixed <span class="op">=</span> <span class="cn">FALSE</span></span>
+<span>  allow_mixed <span class="op">=</span> <span class="cn">FALSE</span>,</span>
+<span>  placeholders <span class="op">=</span> <span class="cn">TRUE</span></span>
 <span><span class="op">)</span></span></code></pre></div>
     </div>
 
@@ -79,6 +81,10 @@ pick one set.</p></dd>
 <dt id="arg-allow-mixed">allow_mixed<a class="anchor" aria-label="anchor" href="#arg-allow-mixed"></a></dt>
 <dd><p>Set <code>TRUE</code> to suppress the vintage check described below.
 Only do this when the mixture is genuinely wanted.</p></dd>
+
+
+<dt id="arg-placeholders">placeholders<a class="anchor" aria-label="anchor" href="#arg-placeholders"></a></dt>
+<dd><p>Passed to <code><a href="pf_prepare_grants.html">pf_prepare_grants()</a></code>.</p></dd>
 
 </dl></div>
     <div class="section level2">

@@ -1,8 +1,4 @@
-<div id="main" class="col-md-9" role="main">
-
 # Disclosed EIN dyads: substitutable pairs and merely related ones
-
-<div class="ref-description section level2">
 
 A grant reported to `EAGLE RANCH` may have been paid to
 `EAGLE RANCH FOUNDATION`, and nothing in the name or the address decides
@@ -10,10 +6,6 @@ which. The cascade cannot resolve that and should not pretend to. This
 module builds the table that lets it stop trying: one row per
 **disclosed pair of EINs**, drawn from Schedule A Part I line 12g and
 Schedule R Part II.
-
-</div>
-
-<div class="section level2">
 
 ## Dyads, not clusters — the one design decision that matters
 
@@ -32,12 +24,10 @@ Association.
 
 So this module emits **direct edges only**. Two EINs are in a dyad when
 one filing names the other, and never because a third party names them
-both. `pf_dyad_collapse()` enforces that by resolving groups only within
-the candidates of a single grant. See `dev/CLUSTER-FINDINGS.md` §2.
-
-</div>
-
-<div class="section level2">
+both.
+[`pf_dyad_collapse()`](https://nonprofit-open-data-collective.github.io/pfmatch/reference/pf_dyad_collapse.md)
+enforces that by resolving groups only within the candidates of a single
+grant. See `dev/CLUSTER-FINDINGS.md` §2.
 
 ## Substitutable versus related
 
@@ -50,19 +40,15 @@ definition across those edges launders real errors into passes.
 
 `dyad_class` therefore separates two things:
 
--   `substitutable`:
+- `substitutable`:
 
-    The arm exists to fund this one body, or carries its name. Three
-    conditions, all measured: see *Why exclusivity is the test*.
+  The arm exists to fund this one body, or carries its name. Three
+  conditions, all measured: see *Why exclusivity is the test*.
 
--   `related`:
+- `related`:
 
-    Every other disclosed edge. Useful for context and for flagging,
-    never for relaxing a correctness test.
-
-</div>
-
-<div class="section level2">
+  Every other disclosed edge. Useful for context and for flagging, never
+  for relaxing a correctness test.
 
 ## Why exclusivity is the test
 
@@ -78,8 +64,9 @@ supporter with more than ten supportees.
 The mirror-image failure is the federated sibling: an identical name
 core catches 337 chapters of `ALPHA LAMBDA DELTA`, 214 South Carolina
 Masonic lodges, and 150-odd `VOLUNTEERS OF AMERICA` affiliates. Siblings
-are not substitutes either — that is `pf_group_siblings()` territory,
-and a warning rather than an invitation to merge.
+are not substitutes either — that is
+[`pf_group_siblings()`](https://nonprofit-open-data-collective.github.io/pfmatch/reference/pf_group_siblings.md)
+territory, and a warning rather than an invitation to merge.
 
 Both failures are the same measurement: **degree**. A body with an arm
 has one to three of them; anything with fifty is a network. So
@@ -103,10 +90,6 @@ MAYBE tier (1,055 of 1,183 top-two pairs on the 50k run). The sweep is
 between any of the six rules tried, so this is chosen on graph safety,
 not on labels.
 
-</div>
-
-<div class="section level2">
-
 ## What it is worth
 
 On a 50,000-grant run, 14.9% of MAYBE grants have a directly disclosed
@@ -114,14 +97,11 @@ top two, rising to 24.4% inside the tie band, and collapsing dissolves
 the tie entirely for 1,224 grants (22.2% of the MAYBE tie band). Where
 the edge fires it is precise: 98.9% of linked top-two pairs share a
 content token and 54% share an identical name core. Its increment over
-the disclosure-free name rule in `pf_cluster_arms()` is 5.0% of the
-MAYBE tier — this is a direction-and-confirmation feature, not a recall
-feature.
+the disclosure-free name rule in
+[`pf_cluster_arms()`](https://nonprofit-open-data-collective.github.io/pfmatch/reference/pf_cluster_arms.md)
+is 5.0% of the MAYBE tier — this is a direction-and-confirmation
+feature, not a recall feature.
 
 Pooling fifteen years buys almost nothing over a single year (49% to 52%
 of known arm pairs) because the ceiling is non-filing, not vintage. Pool
 for the `n_years` stability signal, not for coverage.
-
-</div>
-
-</div>

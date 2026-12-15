@@ -1,20 +1,12 @@
-<div id="main" class="col-md-9" role="main">
-
 # Download the e-file 990-PF grants-paid extracts
-
-<div class="ref-description section level2">
 
 Downloads to a staging name and renames on success, so an interrupted
 run never leaves a truncated file that a later run would treat as
-complete — the same discipline `pf_schedi_download()` uses.
-
-</div>
-
-<div class="section level2">
+complete — the same discipline
+[`pf_schedi_download()`](https://nonprofit-open-data-collective.github.io/pfmatch/reference/pf_schedi_download.md)
+uses.
 
 ## Usage
-
-<div class="sourceCode">
 
 ``` r
 pf_efilepf_download(
@@ -27,40 +19,27 @@ pf_efilepf_download(
 )
 ```
 
-</div>
-
-</div>
-
-<div class="section level2">
-
 ## Arguments
 
--   dir:
+- dir:
 
-    Destination directory. Defaults to `~/Documents/grants/efilepf`,
-    deliberately outside the package and outside any synced folder: the
-    full set is several GB.
+  Destination directory. Defaults to `~/Documents/grants/efilepf`,
+  deliberately outside the package and outside any synced folder: the
+  full set is several GB.
 
--   years, version, table:
+- years, version, table:
 
-    Passed to `pf_efilepf_url()`.
+  Passed to
+  [`pf_efilepf_url()`](https://nonprofit-open-data-collective.github.io/pfmatch/reference/pf_efilepf_url.md).
 
--   overwrite:
+- overwrite:
 
-    Re-download files that already exist.
+  Re-download files that already exist.
 
--   verbose:
+- verbose:
 
-    Print progress.
-
-</div>
-
-<div class="section level2">
+  Print progress.
 
 ## Value
 
 Character vector of local paths, invisibly.
-
-</div>
-
-</div>

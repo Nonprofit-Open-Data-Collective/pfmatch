@@ -22,6 +22,7 @@
     <li><a class="dropdown-item" href="../articles/clustering-by-address.html">Clustering recipients by address</a></li>
     <li><a class="dropdown-item" href="../articles/adjudicating-maybe.html">Adjudicating the MAYBE tier</a></li>
     <li><a class="dropdown-item" href="../articles/outside-the-bmf.html">What lives outside the BMF</a></li>
+    <li><a class="dropdown-item" href="../articles/identifying-people.html">Identifying people in the recipient list</a></li>
     <li><a class="dropdown-item" href="../articles/matching-dictionaries.html">Choosing a matching dictionary</a></li>
     <li><a class="dropdown-item" href="../articles/yes-tier-dictionary.html">Matching against your own YES tier</a></li>
   </ul></li>
@@ -59,7 +60,8 @@
 <span>  method <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"exact"</span>, <span class="st">"fuzzy"</span><span class="op">)</span>,</span>
 <span>  threshold <span class="op">=</span> <span class="fl">0.92</span>,</span>
 <span>  max_block <span class="op">=</span> <span class="fl">2000L</span>,</span>
-<span>  verbose <span class="op">=</span> <span class="cn">TRUE</span></span>
+<span>  verbose <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>  chain_guard <span class="op">=</span> <span class="cn">FALSE</span></span>
 <span><span class="op">)</span></span></code></pre></div>
     </div>
 
@@ -88,11 +90,25 @@ fuzzily — a guard against a quadratic blow-up on a huge shared ZIP.</p></dd>
 <dt id="arg-verbose">verbose<a class="anchor" aria-label="anchor" href="#arg-verbose"></a></dt>
 <dd><p>Print the collapse ratio.</p></dd>
 
+
+<dt id="arg-chain-guard">chain_guard<a class="anchor" aria-label="anchor" href="#arg-chain-guard"></a></dt>
+<dd><p>Fuzzy only. Single linkage chains: on the TY2021-2024
+file 41 different "CINCINNATI ..." organisations joined one cluster, each
+within 0.08 of a neighbour but not of each other. With <code>chain_guard = TRUE</code> every member must also clear <code>threshold</code> against its cluster's
+<strong>anchor</strong>, the member key with the most grant rows; members that do not
+are detached, the joins between the two sides are dropped, and the
+components are rebuilt, up to five rounds. Off by default: it changes the
+identities, and so the <code>recipient_id</code>s, of every cluster it splits.</p></dd>
+
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
-    <p><code>grants</code> with two columns added: <code>recipient_uid</code> (the identity a match
-is computed for) and <code>recipient_n</code> (how many grant rows share it).</p>
+    <p><code>grants</code> with four columns added: <code>recipient_id</code> (the identity's
+stable, content-derived id — the key the cascade and every label use; see
+<code><a href="pf_identity_id.html">pf_identity_id()</a></code>), <code>recipient_key</code> (the canonical dedup key it hashes),
+<code>recipient_uid</code> (an integer position, kept for cheap within-run grouping
+and <strong>not</strong> safe to key a label on) and <code>recipient_n</code> (how many grant rows
+share the identity).</p>
     </div>
 
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

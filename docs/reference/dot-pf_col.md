@@ -1,65 +1,38 @@
-<div id="main" class="col-md-9" role="main">
-
 # Read a grant column by either schema name
-
-<div class="ref-description section level2">
 
 Accepts a concordance990 v2 name or the legacy v1/GTDC name and returns
 whichever the frame carries, so a reader works against both the
 published ef2 files and artifacts built before the migration.
 
-</div>
-
-<div class="section level2">
-
 ## Usage
-
-<div class="sourceCode">
 
 ``` r
 .pf_col(g, name, default = NA_character_)
 ```
 
-</div>
-
-</div>
-
-<div class="section level2">
-
 ## Arguments
 
--   g:
+- g:
 
-    A grant frame.
+  A grant frame.
 
--   name:
+- name:
 
-    Column name in either schema.
+  Column name in either schema.
 
--   default:
+- default:
 
-    Value when the column is absent in both schemas.
-
-</div>
-
-<div class="section level2">
+  Value when the column is absent in both schemas.
 
 ## Value
 
 A character vector, `nrow(g)` long.
-
-</div>
-
-<div class="section level2">
 
 ## Details
 
 Returns `default` (recycled) when neither name is present. That is
 deliberate for genuinely optional fields — 2025 has no
 `PF_15_G_PAID_RECIP_STAT`, for instance — but it does mean a typo reads
-as all-missing rather than erroring, so `.pf_require_cols()` guards the
-columns a caller cannot proceed without.
-
-</div>
-
-</div>
+as all-missing rather than erroring, so
+[`.pf_require_cols()`](https://nonprofit-open-data-collective.github.io/pfmatch/reference/dot-pf_require_cols.md)
+guards the columns a caller cannot proceed without.

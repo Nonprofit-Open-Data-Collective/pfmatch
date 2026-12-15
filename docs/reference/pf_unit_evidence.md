@@ -1,83 +1,65 @@
-<div id="main" class="col-md-9" role="main">
-
 # Compare two unit lines as adjudication evidence
-
-<div class="ref-description section level2">
 
 Compare two unit lines as adjudication evidence
 
-</div>
-
-<div class="section level2">
-
 ## Usage
-
-<div class="sourceCode">
 
 ``` r
 pf_unit_evidence(a, b, street_a = NULL, street_b = NULL)
 ```
 
-</div>
-
-</div>
-
-<div class="section level2">
-
 ## Arguments
 
--   a, b:
+- a, b:
 
-    Raw address line 2 values, the anchor's and the candidate's.
+  Raw address line 2 values, the anchor's and the candidate's.
 
--   street_a, street_b:
+- street_a, street_b:
 
-    Optional street lines, passed through to `pf_street_unit()` so a box
-    number is not read as a suite.
-
-</div>
-
-<div class="section level2">
+  Optional street lines, passed through to
+  [`pf_street_unit()`](https://nonprofit-open-data-collective.github.io/pfmatch/reference/pf_street_unit.md)
+  so a box number is not read as a suite.
 
 ## Value
 
 A character vector, one per pair:
 
--   `conflict`:
+- `conflict`:
 
-    Both parse to a unit and they disagree. Two different doors at one
-    street, so the two renderings are very likely different
-    organizations and a triangulated label assigning them one EIN is
-    probably wrong. This is the case worth a reviewer's attention.
+  Both parse to a unit and they disagree. Two different doors at one
+  street, so the two renderings are very likely different organizations
+  and a triangulated label assigning them one EIN is probably wrong.
+  This is the case worth a reviewer's attention.
 
--   `agree`:
+- `agree`:
 
-    Both parse and match. **Do not read this as support for one
-    organization.** Measured on the triangulation run it is close to
-    worthless: `SUITE 100`, `SUITE 300` and `SUITE 400` are shared by
-    unrelated tenants (`MIDDLE EAST CHILDRENS ALLIANCE` and
-    `IRISH REPERTORY THEATER` both at Suite 100; `GLOBAL FUND FOR WOMEN`
-    and `THAKKER CHARITABLE TRUST` both at Suite 400), a fiscal
-    sponsor's suite is shared by everything it sponsors, and some values
-    are not units at all — `15219` is a Pittsburgh ZIP code sitting on
-    line 2. It is recorded for completeness, not as evidence.
+  Both parse and match. **Do not read this as support for one
+  organization.** Measured on the triangulation run it is close to
+  worthless: `SUITE 100`, `SUITE 300` and `SUITE 400` are shared by
+  unrelated tenants (`MIDDLE EAST CHILDRENS ALLIANCE` and
+  `IRISH REPERTORY THEATER` both at Suite 100; `GLOBAL FUND FOR WOMEN`
+  and `THAKKER CHARITABLE TRUST` both at Suite 400), a fiscal sponsor's
+  suite is shared by everything it sponsors, and some values are not
+  units at all — `15219` is a Pittsburgh ZIP code sitting on line 2. It
+  is recorded for completeness, not as evidence.
 
--   `one_sided`:
+- `one_sided`:
 
-    One parses, the other does not. Carries nothing — filers omit the
-    line constantly, so silence is not disagreement.
+  One parses, the other does not. Carries nothing — filers omit the line
+  constantly, so silence is not disagreement.
 
--   `absent`:
+- `absent`:
 
-    Neither parses.
+  Neither parses.
 
 Two units agree when their identifiers match **and** their designators
 fall in the same class: the room-level designators are interchangeable
 (`.PF_UNIT_ROOM`), everything else is not, so `UNIT 1200` is `STE 1200`
 but `FL 2` is not `STE 2`. This is where pfmatch departs from npmatch,
 which compares `street_unit_id` alone and so reads a floor as a suite.
-Upstream the cost is a missing 0.97 rung in a `max()` ladder; here it
-would be a false `agree`, which no reviewer ever looks at.
+Upstream the cost is a missing 0.97 rung in a
+[`max()`](https://rdrr.io/r/base/Extremes.html) ladder; here it would be
+a false `agree`, which no reviewer ever looks at.
 
 Against npmatch's own pair annotations: `conflict` and `agree` are
 `geo_unit == 0` and `geo_unit == 1` under the stricter designator rule
@@ -95,18 +77,6 @@ counter into line 2, one per individual grantee) produced 31 of the 69.
 A conflict is a prompt for a reviewer, never an automatic verdict. See
 the "Name and address variants" vignette for the full rates.
 
-</div>
-
-<div class="section level2">
-
 ## See also
 
-<div class="dont-index">
-
-`pf_street_unit()`
-
-</div>
-
-</div>
-
-</div>
+[`pf_street_unit()`](https://nonprofit-open-data-collective.github.io/pfmatch/reference/pf_street_unit.md)

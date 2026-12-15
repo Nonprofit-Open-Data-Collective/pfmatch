@@ -28,6 +28,7 @@ cb3c78ff0f1a9546, restricted to organization recipients."></head><body>
     <li><a class="dropdown-item" href="../articles/clustering-by-address.html">Clustering recipients by address</a></li>
     <li><a class="dropdown-item" href="../articles/adjudicating-maybe.html">Adjudicating the MAYBE tier</a></li>
     <li><a class="dropdown-item" href="../articles/outside-the-bmf.html">What lives outside the BMF</a></li>
+    <li><a class="dropdown-item" href="../articles/identifying-people.html">Identifying people in the recipient list</a></li>
     <li><a class="dropdown-item" href="../articles/matching-dictionaries.html">Choosing a matching dictionary</a></li>
     <li><a class="dropdown-item" href="../articles/yes-tier-dictionary.html">Matching against your own YES tier</a></li>
   </ul></li>
@@ -68,7 +69,7 @@ Drawn from the 50,000-case triangulation run over population
 
     <div class="section level2">
     <h2 id="format">Format<a class="anchor" aria-label="anchor" href="#format"></a></h2>
-    <p>A data frame with 5,410 rows and 57 columns. <code>a_*</code> is the anchor —
+    <p>A data frame with 5,410 rows and 58 columns. <code>a_*</code> is the anchor —
 the best-scoring <code>YES</code> rendering at the address. <code>b_*</code> is the candidate
 that came back <code>MAYBE</code>.</p><dl><dt><code>pair_id</code>, <code>group_id</code>, <code>addr_key</code></dt>
 <dd><p>Identifiers. <code>addr_key</code> is the
@@ -96,14 +97,27 @@ filed, and as normalized.</p></dd>
 <dd><p>The rest of the address, filed and
 derived.</p></dd>
 
-<dt><code>a_ein</code>, <code>a_bmf</code></dt>
-<dd><p>The anchor's matched EIN and the BMF name behind
-it. <code>b_ein</code> is the candidate's own EIN where it has one.</p></dd>
+<dt><code>a_ein</code>, <code>b_ein</code>, <code>a_bmf</code></dt>
+<dd><p>The EIN each side matched, and the BMF
+name behind the anchor's. Both EINs are populated on every row.</p></dd>
 
-<dt><code>a_score</code>, <code>b_score</code>, <code>a_pass</code>, <code>b_pass</code></dt>
-<dd><p>Score and winning pass for
-each side. <code>a_pass_rank</code> and <code>b_pass_rank</code> grade the pass: 6 for an
-exact name + ZIP5 hit down to 1 for an unblocked token sweep.</p></dd>
+<dt><code>a_status</code>, <code>b_status</code></dt>
+<dd><p>The tier each side was assigned: <code>YES</code> on
+every anchor and <code>MAYBE</code> on every candidate, which is what the pair is
+drawn to be. Carried so that framing can be checked rather than assumed.</p></dd>
+
+<dt><code>a_score</code>, <code>b_score</code>, <code>a_pass</code>, <code>b_pass</code>, <code>a_pass_rank</code>,
+<code>b_pass_rank</code></dt>
+<dd><p>Score and winning pass for each side. The ranks grade the
+pass by strength: 6 for an exact name + ZIP5 hit down to 1 for an
+unblocked token sweep, and <strong>0 for a pass the strength table does not
+rank</strong> — the stage-4 recovery passes, or no pass at all. 0 on 22 anchors
+and 82 candidates, so a comparison of ranks must not read 0 as weakest.</p></dd>
+
+<dt><code>unit_evidence</code></dt>
+<dd><p>How the two sides' suite identifiers stand:
+<code>absent</code> (5,254), <code>one_sided</code> (121), <code>agree</code> (26) or <code>conflict</code> (9). A
+tie-breaker, and deliberately not part of any flag count.</p></dd>
 
 <dt><code>a_grants</code>, <code>b_grants</code></dt>
 <dd><p>Grant rows behind each identity.</p></dd>

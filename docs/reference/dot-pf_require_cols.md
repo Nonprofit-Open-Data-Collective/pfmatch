@@ -1,43 +1,23 @@
-<div id="main" class="col-md-9" role="main">
-
 # Stop unless the required grant columns resolve in some schema
-
-<div class="ref-description section level2">
 
 Stop unless the required grant columns resolve in some schema
 
-</div>
-
-<div class="section level2">
-
 ## Usage
-
-<div class="sourceCode">
 
 ``` r
 .pf_require_cols(g, cols, what = "this operation")
 ```
 
-</div>
-
-</div>
-
-<div class="section level2">
-
 ## Arguments
 
--   g:
+- g:
 
-    A grant frame.
+  A grant frame.
 
--   cols:
+- cols:
 
-    Column names in either schema.
+  Column names in either schema.
 
--   what:
+- what:
 
-    Context for the error message.
-
-</div>
-
-</div>
+  Context for the error message.

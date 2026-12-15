@@ -1,8 +1,4 @@
-<div id="main" class="col-md-9" role="main">
-
 # Refuse a reference bundle built by a different normalizer
-
-<div class="ref-description section level2">
 
 Checkpoints have carried a normalizer stamp since `.pf_run_stamp()`, but
 a *fresh* run against a stale `REF-augmented.rds` had nothing to catch
@@ -10,47 +6,30 @@ it. This closes that gap, on the same principle: recomputing wastes
 time, reusing a mismatched key produces a result that looks correct and
 is not.
 
-</div>
-
-<div class="section level2">
-
 ## Usage
-
-<div class="sourceCode">
 
 ``` r
 pf_check_reference(ref, action = c("auto", "stop", "warn", "ignore"))
 ```
 
-</div>
-
-</div>
-
-<div class="section level2">
-
 ## Arguments
 
--   ref:
+- ref:
 
-    A bundle from `pf_build_reference()`, a matchdb tier from
-    `pf_reference()`, or a bare reference frame.
+  A bundle from
+  [`pf_build_reference()`](https://nonprofit-open-data-collective.github.io/pfmatch/reference/pf_build_reference.md),
+  a matchdb tier from
+  [`pf_reference()`](https://nonprofit-open-data-collective.github.io/pfmatch/reference/pf_reference.md),
+  or a bare reference frame.
 
--   action:
+- action:
 
-    `"auto"` (default: stop on a mismatch, warn on a missing stamp), or
-    force `"stop"`, `"warn"` or `"ignore"`.
-
-</div>
-
-<div class="section level2">
+  `"auto"` (default: stop on a mismatch, warn on a missing stamp), or
+  force `"stop"`, `"warn"` or `"ignore"`.
 
 ## Value
 
 `ref`, invisibly.
-
-</div>
-
-<div class="section level2">
 
 ## Details
 
@@ -63,12 +42,10 @@ Checkpoints stop in both cases because recomputing one is cheap; this is
 the same principle applied to a much more expensive artifact.
 
 The signature is read from either place a reference records it:
-`normalizer` on a bundle from `pf_build_reference()`, or
-`stamp$normalize_signature` on a matchdb tier fetched by
-`pf_reference()`. Reading only the first would report a stamped matchdb
-tier as unstamped and downgrade a real mismatch to a warning — and a
-warning nobody can act on is worse than no check.
-
-</div>
-
-</div>
+`normalizer` on a bundle from
+[`pf_build_reference()`](https://nonprofit-open-data-collective.github.io/pfmatch/reference/pf_build_reference.md),
+or `stamp$normalize_signature` on a matchdb tier fetched by
+[`pf_reference()`](https://nonprofit-open-data-collective.github.io/pfmatch/reference/pf_reference.md).
+Reading only the first would report a stamped matchdb tier as unstamped
+and downgrade a real mismatch to a warning — and a warning nobody can
+act on is worse than no check.

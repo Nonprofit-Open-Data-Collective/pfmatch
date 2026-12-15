@@ -26,6 +26,7 @@ the elapsed time of the match itself."></head><body>
     <li><a class="dropdown-item" href="../articles/clustering-by-address.html">Clustering recipients by address</a></li>
     <li><a class="dropdown-item" href="../articles/adjudicating-maybe.html">Adjudicating the MAYBE tier</a></li>
     <li><a class="dropdown-item" href="../articles/outside-the-bmf.html">What lives outside the BMF</a></li>
+    <li><a class="dropdown-item" href="../articles/identifying-people.html">Identifying people in the recipient list</a></li>
     <li><a class="dropdown-item" href="../articles/matching-dictionaries.html">Choosing a matching dictionary</a></li>
     <li><a class="dropdown-item" href="../articles/yes-tier-dictionary.html">Matching against your own YES tier</a></li>
   </ul></li>
@@ -105,6 +106,17 @@ it costs a pass over both frames, so it is <code>FALSE</code> by default.</p></d
 
 <dt id="arg-verbose">verbose<a class="anchor" aria-label="anchor" href="#arg-verbose"></a></dt>
 <dd><p>Print the per-stage cascade report.</p></dd>
+
+
+<dt id="arg-check-reference">check_reference<a class="anchor" aria-label="anchor" href="#arg-check-reference"></a></dt>
+<dd><p>How hard to insist that the reference is usable, from
+<code><a href="pf_check_reference.html">pf_check_reference()</a></code> and <code><a href="pf_check_schema.html">pf_check_schema()</a></code>. <code>"auto"</code> (the default)
+stops on a bundle stamped by a different normalizer and warns on an
+unstamped one, and in every mode but <code>"ignore"</code> refuses the call when a
+pass blocks on a column the reference does not have. Note that <code>recover</code>
+is <code>FALSE</code> here by default, so the stage-4 keys are not repaired in
+flight: with recovery passes in <code>passes</code> their absence is fatal rather
+than a warning.</p></dd>
 
 </dl></div>
     <div class="section level2">

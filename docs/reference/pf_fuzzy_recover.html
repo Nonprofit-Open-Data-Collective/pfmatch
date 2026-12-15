@@ -28,6 +28,7 @@ tiering over that union."></head><body>
     <li><a class="dropdown-item" href="../articles/clustering-by-address.html">Clustering recipients by address</a></li>
     <li><a class="dropdown-item" href="../articles/adjudicating-maybe.html">Adjudicating the MAYBE tier</a></li>
     <li><a class="dropdown-item" href="../articles/outside-the-bmf.html">What lives outside the BMF</a></li>
+    <li><a class="dropdown-item" href="../articles/identifying-people.html">Identifying people in the recipient list</a></li>
     <li><a class="dropdown-item" href="../articles/matching-dictionaries.html">Choosing a matching dictionary</a></li>
     <li><a class="dropdown-item" href="../articles/yes-tier-dictionary.html">Matching against your own YES tier</a></li>
   </ul></li>
@@ -71,6 +72,7 @@ tiering over that union.</p>
 <span>  block <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"zip5"</span>, <span class="st">"city_state"</span><span class="op">)</span>,</span>
 <span>  skip_personal <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  max_pool <span class="op">=</span> <span class="fl">20000L</span>,</span>
+<span>  method <span class="op">=</span> <span class="st">"hier"</span>,</span>
 <span>  verbose <span class="op">=</span> <span class="cn">TRUE</span></span>
 <span><span class="op">)</span></span></code></pre></div>
     </div>
@@ -91,6 +93,14 @@ attribute intact.</p></dd>
 <dt id="arg-cutoff-top-k-block-skip-personal-max-pool">cutoff, top_k, block, skip_personal, max_pool<a class="anchor" aria-label="anchor" href="#arg-cutoff-top-k-block-skip-personal-max-pool"></a></dt>
 <dd><p>Passed to
 <code><a href="pf_fuzzy_candidates.html">pf_fuzzy_candidates()</a></code>.</p></dd>
+
+
+<dt id="arg-method">method<a class="anchor" aria-label="anchor" href="#arg-method"></a></dt>
+<dd><p>Scoring method, which must be the one the run used –
+<code><a href="pf_match_grants.html">pf_match_grants()</a></code> does not record it on the object, so it cannot be read
+back off <code>m</code>. Scoring the fuzzy pairs under a different method than the
+pairs they are unioned with would make the comparison meaningless, and
+nothing would report it.</p></dd>
 
 
 <dt id="arg-verbose">verbose<a class="anchor" aria-label="anchor" href="#arg-verbose"></a></dt>

@@ -1,19 +1,11 @@
-<div id="main" class="col-md-9" role="main">
-
 # Recover unresolved grants against a grant-side dictionary
 
-<div class="ref-description section level2">
-
 Runs the cascade over the rows a BMF run could not clear, against a
-dictionary from `pf_grant_dictionary()`, and applies an acceptance rule.
-
-</div>
-
-<div class="section level2">
+dictionary from
+[`pf_grant_dictionary()`](https://nonprofit-open-data-collective.github.io/pfmatch/reference/pf_grant_dictionary.md),
+and applies an acceptance rule.
 
 ## Usage
-
-<div class="sourceCode">
 
 ``` r
 pf_recover_from_dictionary(
@@ -26,42 +18,36 @@ pf_recover_from_dictionary(
 )
 ```
 
-</div>
-
-</div>
-
-<div class="section level2">
-
 ## Arguments
 
--   status:
+- status:
 
-    Status frame from `pf_run_batches()` or `pf_match_grants()`,
-    carrying `grant_id`, `status` and `ein`.
+  Status frame from
+  [`pf_run_batches()`](https://nonprofit-open-data-collective.github.io/pfmatch/reference/pf_run_batches.md)
+  or
+  [`pf_match_grants()`](https://nonprofit-open-data-collective.github.io/pfmatch/reference/pf_match_grants.md),
+  carrying `grant_id`, `status` and `ein`.
 
--   dict:
+- dict:
 
-    A bundle from `pf_grant_dictionary()`.
+  A bundle from
+  [`pf_grant_dictionary()`](https://nonprofit-open-data-collective.github.io/pfmatch/reference/pf_grant_dictionary.md).
 
--   recipients:
+- recipients:
 
-    The prepared recipient frame the run was matched from.
+  The prepared recipient frame the run was matched from.
 
--   accept:
+- accept:
 
-    `"agree"`, `"all"` or `"none"`.
+  `"agree"`, `"all"` or `"none"`.
 
--   passes:
+- passes:
 
-    Pass list for the dictionary run.
+  Pass list for the dictionary run.
 
--   verbose:
+- verbose:
 
-    Print the recovery counts.
-
-</div>
-
-<div class="section level2">
+  Print the recovery counts.
 
 ## Value
 
@@ -69,10 +55,6 @@ pf_recover_from_dictionary(
 added, `status` and `ein` updated on accepted rows, and `recovered`
 flagging them. The non-accepted dictionary YES rows are on the `queue`
 attribute; `attr(, "counts")` carries the tally.
-
-</div>
-
-<div class="section level2">
 
 ## The acceptance rule
 
@@ -86,18 +68,6 @@ frame. `accept = "all"` promotes every dictionary YES and is for
 measurement, not production; `accept = "none"` annotates and promotes
 nothing.
 
-</div>
-
-<div class="section level2">
-
 ## See also
 
-<div class="dont-index">
-
-`pf_grant_dictionary()`
-
-</div>
-
-</div>
-
-</div>
+[`pf_grant_dictionary()`](https://nonprofit-open-data-collective.github.io/pfmatch/reference/pf_grant_dictionary.md)

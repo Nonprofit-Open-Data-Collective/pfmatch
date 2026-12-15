@@ -1,20 +1,11 @@
-<div id="main" class="col-md-9" role="main">
-
 # Run the grant-recipient match
 
-<div class="ref-description section level2">
-
 Splits the prepared grants into in-scope and out-of-sample (see
-`pf_oos_details()`), runs the cascade on the in-scope side only, and
-reports the elapsed time of the match itself.
-
-</div>
-
-<div class="section level2">
+[`pf_oos_details()`](https://nonprofit-open-data-collective.github.io/pfmatch/reference/pf_oos_details.md)),
+runs the cascade on the in-scope side only, and reports the elapsed time
+of the match itself.
 
 ## Usage
-
-<div class="sourceCode">
 
 ``` r
 pf_match_grants(
@@ -29,66 +20,69 @@ pf_match_grants(
 )
 ```
 
-</div>
-
-</div>
-
-<div class="section level2">
-
 ## Arguments
 
--   grants:
+- grants:
 
-    A prepared frame from `pf_prepare_grants()`.
+  A prepared frame from
+  [`pf_prepare_grants()`](https://nonprofit-open-data-collective.github.io/pfmatch/reference/pf_prepare_grants.md).
 
--   ref:
+- ref:
 
-    A reference bundle from `pf_build_reference()`, or a normalized
-    `np_reference`.
+  A reference bundle from
+  [`pf_build_reference()`](https://nonprofit-open-data-collective.github.io/pfmatch/reference/pf_build_reference.md),
+  or a normalized `np_reference`.
 
--   config:
+- config:
 
-    An `npmatch::np_config()`.
+  An
+  [`npmatch::np_config()`](https://nonprofit-open-data-collective.github.io/npmatch/reference/np_config.html).
 
--   method:
+- method:
 
-    Scoring method passed to `npmatch::np_score()`.
+  Scoring method passed to
+  [`npmatch::np_score()`](https://nonprofit-open-data-collective.github.io/npmatch/reference/np_score.html).
 
--   passes:
+- passes:
 
-    Blocking passes; defaults to `pf_default_passes()`.
+  Blocking passes; defaults to
+  [`pf_default_passes()`](https://nonprofit-open-data-collective.github.io/pfmatch/reference/pf_default_passes.md).
 
--   recover:
+- recover:
 
-    Add the stage-4 acronym and prefix blocking keys to both sides
-    before matching. Required by `pf_recovery_passes()`; harmless
-    otherwise, but it costs a pass over both frames, so it is `FALSE` by
-    default.
+  Add the stage-4 acronym and prefix blocking keys to both sides before
+  matching. Required by
+  [`pf_recovery_passes()`](https://nonprofit-open-data-collective.github.io/pfmatch/reference/pf_recovery_passes.md);
+  harmless otherwise, but it costs a pass over both frames, so it is
+  `FALSE` by default.
 
--   verbose:
+- verbose:
 
-    Print the per-stage cascade report.
+  Print the per-stage cascade report.
 
-</div>
+- check_reference:
 
-<div class="section level2">
+  How hard to insist that the reference is usable, from
+  [`pf_check_reference()`](https://nonprofit-open-data-collective.github.io/pfmatch/reference/pf_check_reference.md)
+  and
+  [`pf_check_schema()`](https://nonprofit-open-data-collective.github.io/pfmatch/reference/pf_check_schema.md).
+  `"auto"` (the default) stops on a bundle stamped by a different
+  normalizer and warns on an unstamped one, and in every mode but
+  `"ignore"` refuses the call when a pass blocks on a column the
+  reference does not have. Note that `recover` is `FALSE` here by
+  default, so the stage-4 keys are not repaired in flight: with recovery
+  passes in `passes` their absence is fatal rather than a warning.
 
 ## Value
 
 A `pf_match` object: the `np_tiered` result plus the in-scope /
 out-of-scope split, the per-stage table, and timings.
 
-</div>
-
-<div class="section level2">
-
 ## Details
 
 The timing covers the cascade only — blocking, comparison, scoring,
 veto, selection, tiering. Reading and normalizing the BMF, and preparing
-the grant extract, are excluded (do them once via `pf_build_reference()`
-/ `pf_prepare_grants()`).
-
-</div>
-
-</div>
+the grant extract, are excluded (do them once via
+[`pf_build_reference()`](https://nonprofit-open-data-collective.github.io/pfmatch/reference/pf_build_reference.md)
+/
+[`pf_prepare_grants()`](https://nonprofit-open-data-collective.github.io/pfmatch/reference/pf_prepare_grants.md)).

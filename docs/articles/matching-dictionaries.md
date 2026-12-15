@@ -1,5 +1,3 @@
-<div id="main" class="col-md-9" role="main">
-
 # Choosing a matching dictionary
 
 Four things can serve as the database a grant is matched against, and
@@ -20,19 +18,15 @@ tier** is YES / MAYBE / NO, the cascade’s verdict on one grant. A
 as a dictionary” means the first kind: the grants a run already
 resolved, turned into a reference for the grants it did not.
 
-<div class="section level2">
-
 ## 1. What each one is made of
 
-| dictionary                | rows      | organisations             | name variants                    | address variants            |
-|:--------------------------|:----------|:--------------------------|:---------------------------------|:----------------------------|
-| BMF active                | 1,924,822 | 1.92M EINs                | legal                            | BMF mailing                 |
-| BMF augmented             | 3,880,431 | 3.69M EINs                | legal + Schedule I alias         | alias address, BMF fallback |
-| matchdb active-observed   | 2,890,597 | bmf_active layer          | legal, dba, observed (2+ filers) | mailing + observed          |
-| matchdb unified-observed  | 5,136,818 | bmf_active + bmf_inactive | legal, dba, observed (2+ filers) | mailing + observed          |
-| YES-tier grant dictionary | 88,750    | 31,722 EINs               | filer-written, as written        | filer-written, as written   |
-
-<div class="section level3">
+| dictionary | rows | organisations | name variants | address variants |
+|:---|:---|:---|:---|:---|
+| BMF active | 1,924,822 | 1.92M EINs | legal | BMF mailing |
+| BMF augmented | 3,880,431 | 3.69M EINs | legal + Schedule I alias | alias address, BMF fallback |
+| matchdb active-observed | 2,890,597 | bmf_active layer | legal, dba, observed (2+ filers) | mailing + observed |
+| matchdb unified-observed | 5,136,818 | bmf_active + bmf_inactive | legal, dba, observed (2+ filers) | mailing + observed |
+| YES-tier grant dictionary | 88,750 | 31,722 EINs | filer-written, as written | filer-written, as written |
 
 ### The BMF, active only
 
@@ -47,10 +41,6 @@ the name a foundation’s grants officer wrote on a cheque stub.
 `THE ARC`, `USO` and `THE YARD` are the same organisations as their
 registered legal names and resemble them not at all.
 
-</div>
-
-<div class="section level3">
-
 ### The BMF, augmented
 
 `REF-augmented.rds`, which pfmatch builds for itself in two steps.
@@ -61,12 +51,13 @@ merged, terminated). A grantee that dissolved in 2014 is still a grantee
 in a 2013 filing.
 
 **Form 990 Schedule I aliases** — about 193,000 extra rows, appended by
-`pf_bmf_augment()`. Schedule I Part II is where a non-PF 990 filer lists
-the organisations it paid, by name, address and EIN: the same speech act
-as 990-PF Part XIV, so the names are drawn from the same distribution as
-the queries. Built by `dev/build-schedi-db.R` from the NCCS e-file v2_2
-extracts, 2009–2024: 8,986,064 grant rows, 93.2% carrying a well-formed
-EIN, collapsing to 2,454,949 distinct `(ein, name, city, state, zip5)`
+[`pf_bmf_augment()`](https://nonprofit-open-data-collective.github.io/pfmatch/reference/pf_bmf_augment.md).
+Schedule I Part II is where a non-PF 990 filer lists the organisations
+it paid, by name, address and EIN: the same speech act as 990-PF Part
+XIV, so the names are drawn from the same distribution as the queries.
+Built by `dev/build-schedi-db.R` from the NCCS e-file v2_2 extracts,
+2009–2024: 8,986,064 grant rows, 93.2% carrying a well-formed EIN,
+collapsing to 2,454,949 distinct `(ein, name, city, state, zip5)`
 aliases over 794,209 EINs — roughly 41% of the BMF, and the 41% that
 receives grants. Only aliases corroborated by two or more independent
 filers, and mapping to exactly one EIN, reach the reference. The address
@@ -77,11 +68,11 @@ source.
 is which.** Four arms on the 1k benchmark (`dev/VARIANT-CLASS-AB.md`)
 decompose the published gain:
 
-| step                                   | what it adds                               | Δ YES | Δ MAYBE |
-|:---------------------------------------|:-------------------------------------------|:------|:--------|
-| monthly active → unified               | adds 1.76M inactive-EIN rows               | −5    | +102    |
-| unified → + Schedule I aliases         | adds 193k alias rows                       | +199  | −67     |
-| aliases, promotion gated to legal rows | disables the rare-name floor on alias rows | −2    | −6      |
+| step | what it adds | Δ YES | Δ MAYBE |
+|:---|:---|:---|:---|
+| monthly active → unified | adds 1.76M inactive-EIN rows | −5 | +102 |
+| unified → + Schedule I aliases | adds 193k alias rows | +199 | −67 |
+| aliases, promotion gated to legal rows | disables the rare-name floor on alias rows | −2 | −6 |
 
 The inactive tranche is 1.76M of the 1.96M rows added and moves the YES
 tier *backwards*: a larger reference pushes more names past the
@@ -90,10 +81,6 @@ promotion that had been carrying them. The aliases carry the entire gain
 — 467 of 3,015 accepted matches are won on an alias row. Reference
 growth is not fungible, and a row budget would have rated these two
 identically.
-
-</div>
-
-<div class="section level3">
 
 ### matchdb, `active-observed` and `unified-observed`
 
@@ -105,10 +92,10 @@ organisations are in (`bmf_active`, `bmf_inactive`, `filer_only`,
 `approved_only`, `irs527`), a **variant class** says how many ways each
 may be spelled (`legal`, `dba`, `observed`, `former`, `division`).
 
-| tier               | layers                        | names                                   | addresses         |
-|--------------------|-------------------------------|-----------------------------------------|-------------------|
-| `active-observed`  | `bmf_active`                  | legal, dba, observed (2+ corroborators) | mailing, observed |
-| `unified-observed` | `bmf_active` + `bmf_inactive` | the same                                | the same          |
+| tier | layers | names | addresses |
+|----|----|----|----|
+| `active-observed` | `bmf_active` | legal, dba, observed (2+ corroborators) | mailing, observed |
+| `unified-observed` | `bmf_active` + `bmf_inactive` | the same | the same |
 
 So `unified-observed` is matchdb’s equivalent of the augmented BMF, and
 `active-observed` is the same thing with the inactive tranche left out —
@@ -131,15 +118,12 @@ first-class row, Schedule R related-entity names, and former names
 superseded by a later vintage. The clear-rate gap in §2 is partly the
 spec and partly simply a newer, wider source.
 
-</div>
-
-<div class="section level3">
-
 ### The YES tier of your own run
 
-`pf_grant_dictionary()`. Not an external register at all: the grants a
-completed run already resolved, keyed by the name and address **as the
-filer wrote them**, pointing at the EIN the cascade settled on.
+[`pf_grant_dictionary()`](https://nonprofit-open-data-collective.github.io/pfmatch/reference/pf_grant_dictionary.md).
+Not an external register at all: the grants a completed run already
+resolved, keyed by the name and address **as the filer wrote them**,
+pointing at the EIN the cascade settled on.
 
 Measured here on the 50,000-case triangulation run: 369,260 cleared
 grant rows collapse to 88,750 distinct `(rendering, address, EIN)`
@@ -175,12 +159,6 @@ organisation’s EIN to another’s grants.
 propagates the pipeline’s own decisions, errors included. That is what
 the `accept` argument is for, and §4 is about nothing else.
 
-</div>
-
-</div>
-
-<div class="section level2">
-
 ## 2. What each one is worth
 
 Three arms, one session, one population — 4,903 grants from the
@@ -188,11 +166,11 @@ Three arms, one session, one population — 4,903 grants from the
 (`dev/BENCH-MD-REFERENCE.log`, 2026-10-23). Load and match timings are
 from the same runs.
 
-| arm                      | rows      | load    | match    | identities | clear rate | YES+MAYBE |
-|:-------------------------|:----------|:--------|:---------|:-----------|:-----------|:----------|
-| BMF augmented (local)    | 3,891,187 | 1.3 min | 23.2 min | 4,749      | 61.2%      | 82.6%     |
-| matchdb unified-observed | 5,136,818 | 7.1 min | 28.7 min | 4,757      | 62.4%      | 84.4%     |
-| matchdb active-observed  | 2,890,597 | 3.2 min | 11.5 min | 4,727      | 62.0%      | 81.3%     |
+| arm | rows | load | match | identities | clear rate | YES+MAYBE |
+|:---|:---|:---|:---|:---|:---|:---|
+| BMF augmented (local) | 3,891,187 | 1.3 min | 23.2 min | 4,749 | 61.2% | 82.6% |
+| matchdb unified-observed | 5,136,818 | 7.1 min | 28.7 min | 4,757 | 62.4% | 84.4% |
+| matchdb active-observed | 2,890,597 | 3.2 min | 11.5 min | 4,727 | 62.0% | 81.3% |
 
 **When this was measured, which these figures cannot tell you on their
 own.** The three arms were run on 2026-10-23 under normalizer signature
@@ -251,14 +229,12 @@ arms per-arm instead — 56.90% over 4,687 identities and 62.74% over
 same denominator effect: the active arm finds pairs for 61 fewer
 identities, so dividing by its own count flatters it.
 
-<div class="section level3">
-
 ### The dictionary pass, on top of whichever reference
 
 The dictionary is a supplement and never a replacement, and the
 measurement says so plainly: it reproduces only 794 of the augmented
 BMF’s 2,979 YES rows — 26.7% — because it holds 31,721 EINs against the
-BMF’s \~1.9M organisations.
+BMF’s ~1.9M organisations.
 
 Run through the package API on the benchmark population, the
 recipient-identity unit (4,683 identities), after a full augmented-BMF
@@ -283,26 +259,20 @@ top candidate — recoverable all along, with the margin gate refusing to
 release them. The default, `"agree"`, adopts those and sends the rest to
 a queue.
 
-</div>
-
-</div>
-
-<div class="section level2">
-
 ## 3. What each one costs
 
 Per 1,000 identities, from the §2 arms, and extrapolated to the full
 corpus — 17,253,199 grant rows collapsing to about 4,585,061 identities
 at the measured 3.72× dedup. The dictionary pass runs only on what the
 cascade left unresolved, roughly 37% of identities, so its denominator
-is \~1.70M rather than 4.59M.
+is ~1.70M rather than 4.59M.
 
-| dictionary                          | s / 1,000 identities | full corpus | on 12 shards |
-|:------------------------------------|:---------------------|:------------|:-------------|
-| matchdb active-observed             | 146                  | 186 h       | 15.5 h       |
-| BMF augmented                       | 293                  | 373 h       | 31 h         |
-| matchdb unified-observed            | 362                  | 461 h       | 38.5 h       |
-| YES-tier dictionary (residual only) | 25                   | 12 h        | 1 h          |
+| dictionary | s / 1,000 identities | full corpus | on 12 shards |
+|:---|:---|:---|:---|
+| matchdb active-observed | 146 | 186 h | 15.5 h |
+| BMF augmented | 293 | 373 h | 31 h |
+| matchdb unified-observed | 362 | 461 h | 38.5 h |
+| YES-tier dictionary (residual only) | 25 | 12 h | 1 h |
 
 Two cost lines do not appear in that table and should not be forgotten.
 
@@ -314,14 +284,12 @@ downloaded and needs no local build, but the published parquet is
 of all: **24.4 s to build from 369,260 cleared rows, 63.9 MB on disk,
 0.9 s to read back**.
 
-**The precomputed index is worth \~14×.** Handing `np_cascade()` the
+**The precomputed index is worth ~14×.** Handing `np_cascade()` the
 bundle’s `ref_index` / `name_freq` / `token_idf` takes the same queries
-from \~1,790 s per 1,000 to \~128 s, with identical results. Every
-option here ships them; it is worth knowing that a hand-rolled reference
-frame that does not would forfeit more than every difference in this
-vignette put together.
-
-<div class="section level3">
+from ~1,790 s per 1,000 to ~128 s, with identical results. Every option
+here ships them; it is worth knowing that a hand-rolled reference frame
+that does not would forfeit more than every difference in this vignette
+put together.
 
 ### Every timing here carries one caveat
 
@@ -335,12 +303,6 @@ freshly written reference bundles were syncing off the same disk. Call
 `setDTthreads(0L)` and check for competing processes before timing
 anything.
 
-</div>
-
-</div>
-
-<div class="section level2">
-
 ## 4. The trade, stated in one table
 
 Gains as clear-rate points, scaled to 4,585,061 identities. Times are
@@ -350,8 +312,11 @@ full-corpus single-stream, from §3.
 
 **`active-observed` is the free win.** It is faster than what pfmatch
 has been running and better at the same time, and there is no trade to
-weigh. On that basis it is now what `pf_reference()` and `pf_run()` use
-when no `tier` is given.
+weigh. On that basis it is now what
+[`pf_reference()`](https://nonprofit-open-data-collective.github.io/pfmatch/reference/pf_reference.md)
+and
+[`pf_run()`](https://nonprofit-open-data-collective.github.io/pfmatch/reference/pf_run.md)
+use when no `tier` is given.
 
 **`unified-observed` costs 275 hours for 0.1 point over
 `active-observed`.** Its real use is a different question — resolving
@@ -380,16 +345,12 @@ does not share:
     HEALTH MEDICINE POLICY    -> HEALTH AND MEDICINE POLICY    363143826  == 363143826
 
 That queue lands in work already underway, which is why it is a cost
-rather than a blocker: MAYBE-tier adjudication runs at $0.000674 per
-case for Haiku, so 62,700 cases is about $42. **`accept = "all"` is for
+rather than a blocker: MAYBE-tier adjudication runs at \$0.000674 per
+case for Haiku, so 62,700 cases is about \$42. **`accept = "all"` is for
 measurement only.** Its +2.26 points include 64 uncorroborated claims
 per 4,683 whose precision is unmeasured, from a dictionary this pipeline
 itself labelled, and that unmeasured precision is the entire difference
 between +0.90 and +2.26.
-
-</div>
-
-<div class="section level2">
 
 ## 5. The dictionary does not get better with scale
 
@@ -419,8 +380,8 @@ whole range. The tenth foundation to write `USO` adds nothing.
 
 **The rate saturates at about 1.05 points, reached by half of a single
 run.** But at full scale the query side grows too: roughly 37% of 17.25M
-grant rows go unresolved, so the pass faces \~6.4M candidates rather
-than 1,769, and one point of 17.25M is on the order of 170,000 grants
+grant rows go unresolved, so the pass faces ~6.4M candidates rather than
+1,769, and one point of 17.25M is on the order of 170,000 grants
 recovered. A 3M-case dictionary **is** substantive and it will recover a
 lot of grants. What it will not do is recover a larger *share* than a
 dictionary a tenth its size.
@@ -428,15 +389,10 @@ dictionary a tenth its size.
 The useful corollary: the pass can be developed and tuned against a
 small dictionary without waiting for a full run.
 
-</div>
-
-<div class="section level2">
-
 ## 6. What to run
 
-<div id="cb3" class="sourceCode">
-
 ``` r
+
 # 1. the reference: matchdb's active-observed tier -- now the default tier --
 #    downloaded once, md5-checked and cached
 ref <- pf_reference(source = "matchdb")
@@ -453,8 +409,6 @@ status <- pf_recover_from_dictionary(status, dict, prepared$recipients,
                                      accept = "agree")
 ```
 
-</div>
-
 `pf_reference(source = "auto")` — the default — takes the matchdb tier
 when matchdb is installed and the tier loads, and the local bundle
 otherwise, saying why. One case of “otherwise” is worth anticipating: a
@@ -464,12 +418,9 @@ rather than serve keys that no longer mean what the query keys mean. So
 an npmatch normalizer update falls back to the local bundle until the
 tiers are republished. The arms in §2 were measured under
 `v1-6dcb298522cc5118`; `BASELINE-2026-10C` is `v1-3e7b9f9d59bbb19e`.
-Check with `pf_check_reference()`, which stops on a mismatch and warns
-on an unstamped bundle.
-
-</div>
-
-<div class="section level2">
+Check with
+[`pf_check_reference()`](https://nonprofit-open-data-collective.github.io/pfmatch/reference/pf_check_reference.md),
+which stops on a mismatch and warns on an unstamped bundle.
 
 ## 7. What none of this establishes
 
@@ -501,7 +452,3 @@ the precision figures here are trusted as general.
 **The denominator is contested.** Roughly 37% of the NO residual are
 individual payees that arguably do not belong in it, which would lift
 every clear rate here by about 3 points.
-
-</div>
-
-</div>

@@ -1,21 +1,11 @@
-<div id="main" class="col-md-9" role="main">
-
 # Collapse reference rows the matcher cannot tell apart
-
-<div class="ref-description section level2">
 
 Rows sharing a normalized name, state and ZIP5 are indistinguishable to
 every comparison the cascade makes. Keeping 6,710 of them buys nothing
 and costs the blocking pass 6,710 candidates for every query that hits
 the name.
 
-</div>
-
-<div class="section level2">
-
 ## Usage
-
-<div class="sourceCode">
 
 ``` r
 pf_collapse_reference(
@@ -26,48 +16,36 @@ pf_collapse_reference(
 )
 ```
 
-</div>
-
-</div>
-
-<div class="section level2">
-
 ## Arguments
 
--   ref:
+- ref:
 
-    A bundle from `pf_build_reference()` or a normalized reference.
+  A bundle from
+  [`pf_build_reference()`](https://nonprofit-open-data-collective.github.io/pfmatch/reference/pf_build_reference.md)
+  or a normalized reference.
 
--   by:
+- by:
 
-    Columns defining indistinguishability. The default is the set the
-    cascade actually compares on.
+  Columns defining indistinguishability. The default is the set the
+  cascade actually compares on.
 
--   rebuild:
+- rebuild:
 
-    Recompute `name_freq`, `token_idf` and `ref_index` from the
-    collapsed reference. Leaving this `FALSE` keeps the *pre-collapse*
-    name frequencies, which is a different system: `np_name_freq()`
-    feeds the promotion gate, so a rebuild makes rare-after-collapse
-    names newly eligible.
+  Recompute `name_freq`, `token_idf` and `ref_index` from the collapsed
+  reference. Leaving this `FALSE` keeps the *pre-collapse* name
+  frequencies, which is a different system: `np_name_freq()` feeds the
+  promotion gate, so a rebuild makes rare-after-collapse names newly
+  eligible.
 
--   verbose:
+- verbose:
 
-    Report what was collapsed.
-
-</div>
-
-<div class="section level2">
+  Report what was collapsed.
 
 ## Value
 
 The bundle with `reference` collapsed, plus `members` — one row per
 merged EIN, carrying `rep_ein`, `ein` and `n_identical` — and
 `collapse`, the summary statistics.
-
-</div>
-
-<div class="section level2">
 
 ## Measured, and NOT adopted
 
@@ -89,10 +67,6 @@ assumption that queries distribute like the reference. Grant recipients
 do not: nobody makes grants to 6,710 PEO chapters, so the giant blocks
 are almost never queried and shrinking them saves work nobody was doing.
 
-</div>
-
-<div class="section level2">
-
 ## What it hides
 
 152,825 groups hold more than one EIN, covering 506,014 — 13.0% of the
@@ -110,7 +84,3 @@ the negative result rests on it and because `members` is a usable
 same-name-same-place equivalence table in its own right — which is the
 reference-side duplicate problem of `dev/CLUSTER-FINDINGS.md` §8, and a
 better use for it than blocking.
-
-</div>
-
-</div>

@@ -1,24 +1,22 @@
-<div id="main" class="col-md-9" role="main">
-
 # Stage 1 — read, repair, scope, and collapse to identities
 
-<div class="ref-description section level2">
-
-Wraps `pf_read_grants()` (which itself calls `pf_prepare_grants()`, and
-so `pf_standardize_status()`), then `pf_recover_name_from_street()`,
-`pf_dedup()`, and `pf_recipients()`.
+Wraps
+[`pf_read_grants()`](https://nonprofit-open-data-collective.github.io/pfmatch/reference/pf_read_grants.md)
+(which itself calls
+[`pf_prepare_grants()`](https://nonprofit-open-data-collective.github.io/pfmatch/reference/pf_prepare_grants.md),
+and so
+[`pf_standardize_status()`](https://nonprofit-open-data-collective.github.io/pfmatch/reference/pf_standardize_status.md)),
+then
+[`pf_recover_name_from_street()`](https://nonprofit-open-data-collective.github.io/pfmatch/reference/pf_recover_name_from_street.md),
+[`pf_dedup()`](https://nonprofit-open-data-collective.github.io/pfmatch/reference/pf_dedup.md),
+and
+[`pf_recipients()`](https://nonprofit-open-data-collective.github.io/pfmatch/reference/pf_recipients.md).
 
 Turns the raw GTDC 990-PF "grants paid during year" extract (Part XIV
 Table 3a) into a frame npmatch can consume, and attaches the scope
 decision.
 
-</div>
-
-<div class="section level2">
-
 ## Usage
-
-<div class="sourceCode">
 
 ``` r
 pf_prepare(
@@ -26,42 +24,48 @@ pf_prepare(
   pattern = "grants.*[.]csv$",
   dedup = c("fuzzy", "exact", "none"),
   threshold = 0.92,
-  verbose = TRUE
+  verbose = TRUE,
+  placeholders = TRUE,
+  chain_guard = FALSE
 )
 ```
 
-</div>
-
-</div>
-
-<div class="section level2">
-
 ## Arguments
 
--   grants:
+- grants:
 
-    A directory of grant CSVs, a vector of file paths, or an
-    already-read data frame.
+  A directory of grant CSVs, a vector of file paths, or an already-read
+  data frame.
 
--   pattern:
+- pattern:
 
-    Regex selecting files when `grants` is a directory.
+  Regex selecting files when `grants` is a directory.
 
--   dedup:
+- dedup:
 
-    `"fuzzy"` (default), `"exact"`, or `"none"`.
+  `"fuzzy"` (default), `"exact"`, or `"none"`.
 
--   threshold:
+- threshold:
 
-    Name-similarity threshold for fuzzy clustering.
+  Name-similarity threshold for fuzzy clustering.
 
--   verbose:
+- verbose:
 
-    Print progress.
+  Print progress.
 
-</div>
+- placeholders:
 
-<div class="section level2">
+  Set placeholder rows ("SEE ATTACHED", "VARIOUS INDIVIDUALS", ...) out
+  of scope before matching; see
+  [`pf_detect_placeholders()`](https://nonprofit-open-data-collective.github.io/pfmatch/reference/pf_detect_placeholders.md).
+  On by default.
+
+- chain_guard:
+
+  Passed to
+  [`pf_dedup()`](https://nonprofit-open-data-collective.github.io/pfmatch/reference/pf_dedup.md):
+  hold every cluster member to the cluster's anchor so single linkage
+  cannot chain. Off by default.
 
 ## Value
 
@@ -69,31 +73,25 @@ A list of class `pf_prepared` with `grants` (every row, scoped and
 assigned a `recipient_uid`), `recipients` (one row per identity, in
 scope), and `timing`.
 
-</div>
-
-<div class="section level2">
-
 ## Details
 
 The dedup step is the scale lever, not a nicety: grants repeat heavily,
 and matching distinct recipient identities rather than grant rows
-removes most of the work without removing recall. It also *adds* recall,
-because a match found for any cluster member propagates to all of them.
-
-</div>
-
-<div class="section level2">
+removes most of the work without removing recall. Each cluster is
+matched on one representative, its most common spelling (see
+[`pf_recipients()`](https://nonprofit-open-data-collective.github.io/pfmatch/reference/pf_recipients.md)),
+and that one result propagates to every member.
 
 ## Name fields
 
 The extract carries three recipient-name columns, and the data
 dictionary is explicit about what they are:
 
--   `SIGOCPYRPNAM` — "Name of Grantee — **Person**"
+- `SIGOCPYRPNAM` — "Name of Grantee — **Person**"
 
--   `SIGOCPYRBNBN1` — "Name of Grantee — **Business** Line 1"
+- `SIGOCPYRBNBN1` — "Name of Grantee — **Business** Line 1"
 
--   `SIGOCPYRBNBN2` — "Name of Grantee — **Business** Line 2"
+- `SIGOCPYRBNBN2` — "Name of Grantee — **Business** Line 2"
 
 So `BNBN1` / `BNBN2` are a two-line **wrap of one name**, not a main
 name and a DBA — line 2 exists because line 1 ran out of characters. In
@@ -123,7 +121,3 @@ deliberate reuse rather than a claim that it is a DBA: `np_compare()`
 scores the full name/DBA cross-product and keeps the best, so putting
 the untruncated name there lets a record match on either the truncated
 line-1 form or the complete one, whichever the BMF happens to hold.
-
-</div>
-
-</div>

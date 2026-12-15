@@ -22,6 +22,7 @@
     <li><a class="dropdown-item" href="../articles/clustering-by-address.html">Clustering recipients by address</a></li>
     <li><a class="dropdown-item" href="../articles/adjudicating-maybe.html">Adjudicating the MAYBE tier</a></li>
     <li><a class="dropdown-item" href="../articles/outside-the-bmf.html">What lives outside the BMF</a></li>
+    <li><a class="dropdown-item" href="../articles/identifying-people.html">Identifying people in the recipient list</a></li>
     <li><a class="dropdown-item" href="../articles/matching-dictionaries.html">Choosing a matching dictionary</a></li>
     <li><a class="dropdown-item" href="../articles/yes-tier-dictionary.html">Matching against your own YES tier</a></li>
   </ul></li>
@@ -68,7 +69,9 @@
 <span>  dyad_config <span class="op">=</span> <span class="fu"><a href="pf_dyad_config.html">pf_dyad_config</a></span><span class="op">(</span><span class="op">)</span>,</span>
 <span>  resume <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  verbose <span class="op">=</span> <span class="cn">TRUE</span>,</span>
-<span>  check_reference <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"auto"</span>, <span class="st">"stop"</span>, <span class="st">"warn"</span>, <span class="st">"ignore"</span><span class="op">)</span></span>
+<span>  check_reference <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"auto"</span>, <span class="st">"stop"</span>, <span class="st">"warn"</span>, <span class="st">"ignore"</span><span class="op">)</span>,</span>
+<span>  refine <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  grant_rows <span class="op">=</span> <span class="cn">NULL</span></span>
 <span><span class="op">)</span></span></code></pre></div>
     </div>
 
@@ -122,6 +125,34 @@ settings is an error, not a cache hit; see <em>Checkpoints are stamped</em>.</p>
 <dt id="arg-verbose">verbose<a class="anchor" aria-label="anchor" href="#arg-verbose"></a></dt>
 <dd><p>Per-batch progress.</p></dd>
 
+
+<dt id="arg-check-reference">check_reference<a class="anchor" aria-label="anchor" href="#arg-check-reference"></a></dt>
+<dd><p>How hard to insist that the reference is usable, from
+<code><a href="pf_check_reference.html">pf_check_reference()</a></code> and <code><a href="pf_check_schema.html">pf_check_schema()</a></code>. <code>"auto"</code> (the default)
+stops on a bundle stamped by a different normalizer, warns on an unstamped
+one, and refuses the run outright when a pass blocks on a column the
+reference does not have. <code>"stop"</code> and <code>"warn"</code> force the severity of the
+stamp check; <code>"ignore"</code> skips both checks, which is what the per-batch
+calls to <code><a href="pf_match_grants.html">pf_match_grants()</a></code> pass, since this function has already run
+them once for the whole run.</p></dd>
+
+
+<dt id="arg-refine">refine<a class="anchor" aria-label="anchor" href="#arg-refine"></a></dt>
+<dd><p>Optional <code><a href="pf_refine_config.html">pf_refine_config()</a></code>: the opt-in <code>MAYBE</code>
+refinements, <code><a href="pf_rerank_maybe.html">pf_rerank_maybe()</a></code> then <code><a href="pf_promote_maybe.html">pf_promote_maybe()</a></code>, applied to
+each batch after the dyad collapse. The status gains <code>rerank</code>,
+<code>rerank_from_ein</code>, <code>promote_p</code>, <code>promote_reason</code> and <code>promote_from_ein</code>.
+<code>NULL</code> (the default) runs neither. See <em>Where the refinements run</em>.</p></dd>
+
+
+<dt id="arg-grant-rows">grant_rows<a class="anchor" aria-label="anchor" href="#arg-grant-rows"></a></dt>
+<dd><p>Optional grant rows of the identities in <code>grants</code> (for
+example <code><a href="pf_prepare.html">pf_prepare()</a></code><code>$grants</code>), linked by <code>recipient_id</code> to
+<code>grants$grant_id</code>. Read only by <code>refine</code>: the promote head's group
+features count every grant row of an identity, and re-rank rule E1 checks
+every address it filed under. <code>NULL</code>: the one row per identity in
+<code>grants</code>. <code><a href="pf_link.html">pf_link()</a></code> passes its prepared grant rows.</p></dd>
+
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
@@ -139,13 +170,30 @@ only</strong>, so a per-batch collapse is identical to a whole-file one; batchin
 cannot change the answer.</p>
     </div>
     <div class="section level2">
+    <h2 id="where-the-refinements-run">Where the refinements run<a class="anchor" aria-label="anchor" href="#where-the-refinements-run"></a></h2>
+
+
+<p>With <code>refine</code> set, each batch runs, in order: the cascade,
+<code><a href="pf_drop_self_matches.html">pf_drop_self_matches()</a></code>, <code><a href="pf_dyad_collapse.html">pf_dyad_collapse()</a></code>, <code><a href="pf_rerank_maybe.html">pf_rerank_maybe()</a></code>,
+<code><a href="pf_promote_maybe.html">pf_promote_maybe()</a></code>, <code><a href="pf_status.html">pf_status()</a></code>. Both refinements need the scored pairs,
+so they run in the loop for the same reason the collapse does. The re-rank
+comes first so the promote head judges the re-ranked pick. Only <code>MAYBE</code>
+identities are touched. Everything that does not depend on the batch (the
+BMF, the ORG-TEXT IDF, the prior run's <code>YES</code> picks) is prepared once by
+<code><a href="pf_refine_config.html">pf_refine_config()</a></code>; each batch's own identities are left out of the prior
+run's evidence before it is counted.</p>
+    </div>
+    <div class="section level2">
     <h2 id="checkpoints-are-stamped">Checkpoints are stamped<a class="anchor" aria-label="anchor" href="#checkpoints-are-stamped"></a></h2>
 
 
 <p>Every checkpoint carries a <code>pf_stamp</code> attribute recording what produced it:
 reference size and column set, the normalizer signature, the pass table, the
 <code><a href="https://nonprofit-open-data-collective.github.io/npmatch/reference/np_config.html" class="external-link">npmatch::np_config()</a></code>, <code>method</code>, <code>recover</code>, <code>self_guard</code>, and the shape of
-<code>dyads</code> with its <code>dyad_config</code>. On resume the stamp must match this call or
+<code>dyads</code> with its <code>dyad_config</code>, and, when given, the <code>refine</code> settings
+(which steps, edits, mode, threshold, head, and the size of each input table,
+with <code>grant_rows</code>). A run without <code>refine</code> stamps exactly as before it
+existed, so its checkpoints stay valid. On resume the stamp must match this call or
 <code>pf_run_batches()</code> stops.</p>
 <p>This guards a specific silent failure, measured in
 <code>dev/REFIT-1K-FINDINGS.md</code> §3a: calling <code><a href="pf_link.html">pf_link()</a></code> twice on one directory,

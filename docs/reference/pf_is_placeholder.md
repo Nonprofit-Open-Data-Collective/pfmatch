@@ -1,47 +1,35 @@
-<div id="main" class="col-md-9" role="main">
+# Flag grant rows whose recipient is a pointer rather than a name
 
-# Flag grant rows whose recipient is a pointer to an attachment
-
-<div class="ref-description section level2">
-
-Flag grant rows whose recipient is a pointer to an attachment
-
-</div>
-
-<div class="section level2">
+Fires on both the hand-written pattern in
+[`pf_placeholder_pattern()`](https://nonprofit-open-data-collective.github.io/pfmatch/reference/pf_placeholder_pattern.md)
+and peopleparser's `placeholder` class, which disagree in both
+directions; see
+[`vignette("identifying-people")`](https://nonprofit-open-data-collective.github.io/pfmatch/articles/identifying-people.md)
+for the measurement and for the one shape this over-reaches on — a named
+recipient with a pointer appended, as in
+`WEILL CORNELL MEDICAL COLLEGE- SEE ATTACHMENT`.
 
 ## Usage
 
-<div class="sourceCode">
-
 ``` r
-pf_is_placeholder(grants, name_col = "recip_name")
+pf_is_placeholder(grants, name_col = "recip_name", use_model = TRUE)
 ```
-
-</div>
-
-</div>
-
-<div class="section level2">
 
 ## Arguments
 
--   grants:
+- grants:
 
-    A prepared frame from `pf_prepare_grants()`.
+  A prepared frame from
+  [`pf_prepare_grants()`](https://nonprofit-open-data-collective.github.io/pfmatch/reference/pf_prepare_grants.md).
 
--   name_col:
+- name_col:
 
-    Column holding the recipient name.
+  Column holding the recipient name.
 
-</div>
+- use_model:
 
-<div class="section level2">
+  Set `FALSE` for the regular expression alone.
 
 ## Value
 
-A logical vector.
-
-</div>
-
-</div>
+A logical vector, one element per row.

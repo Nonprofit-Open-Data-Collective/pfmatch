@@ -22,6 +22,7 @@
     <li><a class="dropdown-item" href="../articles/clustering-by-address.html">Clustering recipients by address</a></li>
     <li><a class="dropdown-item" href="../articles/adjudicating-maybe.html">Adjudicating the MAYBE tier</a></li>
     <li><a class="dropdown-item" href="../articles/outside-the-bmf.html">What lives outside the BMF</a></li>
+    <li><a class="dropdown-item" href="../articles/identifying-people.html">Identifying people in the recipient list</a></li>
     <li><a class="dropdown-item" href="../articles/matching-dictionaries.html">Choosing a matching dictionary</a></li>
     <li><a class="dropdown-item" href="../articles/yes-tier-dictionary.html">Matching against your own YES tier</a></li>
   </ul></li>
@@ -54,7 +55,7 @@
 
     <div class="section level2">
     <h2 id="ref-usage">Usage<a class="anchor" aria-label="anchor" href="#ref-usage"></a></h2>
-    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">pf_prepare_grants</span><span class="op">(</span><span class="va">grants</span>, id_prefix <span class="op">=</span> <span class="st">"G"</span><span class="op">)</span></span></code></pre></div>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">pf_prepare_grants</span><span class="op">(</span><span class="va">grants</span>, id_prefix <span class="op">=</span> <span class="st">"G"</span>, placeholders <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></code></pre></div>
     </div>
 
     <div class="section level2">
@@ -69,12 +70,55 @@
 <dt id="arg-id-prefix">id_prefix<a class="anchor" aria-label="anchor" href="#arg-id-prefix"></a></dt>
 <dd><p>Prefix for the generated <code>grant_id</code> when the input has none.</p></dd>
 
+
+<dt id="arg-placeholders">placeholders<a class="anchor" aria-label="anchor" href="#arg-placeholders"></a></dt>
+<dd><p>Run <code><a href="pf_detect_placeholders.html">pf_detect_placeholders()</a></code> and set placeholder rows
+out of scope, with <code>oos_reason = "placeholder:&lt;category&gt;"</code>. On by default;
+<code>FALSE</code> restores the earlier scoping, in which they reach the cascade.
+Either way a reference that names a payee is not a placeholder; with the
+detector on, it is matched on the payee (<code>recip_name</code>) and the filed text
+is kept in <code>recip_name_filed</code>.</p></dd>
+
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
     <p>A data frame with the original columns plus the prepared recipient
-name / address fields, the standardized recipient type, and the scope
-decision (<code>in_scope</code>, <code>oos_reason</code>).</p>
+name / address fields, the standardized recipient type, the scope decision
+(<code>in_scope</code>, <code>oos_reason</code>), the placeholder decision (<code>placeholder_rule</code>,
+<code>placeholder_category</code>, <code>placeholder_sink</code>, all <code>NA</code> when the detector is
+off or did not fire), and flags that describe the recipient without
+deciding scope. A recipient is set aside as foreign when its state field
+holds a non-US value, or when the state is blank and the country field
+(<code>PF_15_G_PAID_RECIP_ADDR_CNTR</code>, e-file source) holds a non-US code;
+US territories count as US. The flags:</p><dl><dt><code>looks_personal</code></dt>
+<dd><p>the name reads as a natural person, scored with
+<code><a href="https://nonprofit-open-data-collective.github.io/peopleparser/reference/classify_names.html" class="external-link">peopleparser::classify_names()</a></code>. Never fires on a placeholder.</p></dd>
+
+<dt><code>flag_placeholder</code></dt>
+<dd><p>the name is a pointer to an attachment rather
+than a name — see <code><a href="pf_is_placeholder.html">pf_is_placeholder()</a></code>.</p></dd>
+
+<dt><code>flag_individual</code>, <code>flag_government</code></dt>
+<dd><p>what the <em>filer</em> said the
+recipient was, from the status field.</p></dd>
+
+<dt><code>looks_government</code></dt>
+<dd><p>the whole name has the shape of a unit of
+government ("CITY OF ...", "... SCHOOL DISTRICT", "... POLICE
+DEPARTMENT"). Still matched: 7.9% of such rows matched YES and 49% came
+back MAYBE on TY2021-2024.</p></dd>
+
+<dt><code>flag_foreign_country</code></dt>
+<dd><p>the country field holds a non-US code. Rows
+where it does and the state is blank are already out of scope; the flag
+also marks the contradictory rows that carry a US state code.</p></dd>
+
+
+</dl><p>People are flagged, not set aside, on the same evidence: on TY2021-2024
+only 2.9% of <code>looks_personal</code> rows matched YES, but they held 13.1% of the
+flagged dollars, because the name scorer also fires on organisations with
+short or coined names.
+<code><a href="../articles/identifying-people.html">vignette("identifying-people")</a></code> covers what each one is worth.</p>
     </div>
 
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

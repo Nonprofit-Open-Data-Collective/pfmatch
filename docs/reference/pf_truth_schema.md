@@ -1,36 +1,18 @@
-<div id="main" class="col-md-9" role="main">
-
 # Ground-truth table columns
-
-<div class="ref-description section level2">
 
 The schema `data-dev/PF-TRUTH.csv` is written in by `dev/build-truth.R`.
 
-</div>
-
-<div class="section level2">
-
 ## Usage
-
-<div class="sourceCode">
 
 ``` r
 pf_truth_schema()
+
+pf_truth_levels()
 ```
-
-</div>
-
-</div>
-
-<div class="section level2">
 
 ## Value
 
 A character vector of required column names.
-
-</div>
-
-<div class="section level2">
 
 ## Details
 
@@ -40,6 +22,16 @@ a label saying "the pipeline's choice was right" cannot score a
 different configuration, because a different configuration chooses
 differently.
 
-</div>
+## The levels, and why they are not the verdict levels
 
-</div>
+A truth row answers "what is the right answer for this grant", so its
+verdicts are states of the world: `ORG_FOUND`, three distinct reasons no
+organisation exists, and `UNRESOLVED`.
+[`pf_verdict_levels()`](https://nonprofit-open-data-collective.github.io/pfmatch/reference/pf_verdicts.md)
+answers a different question — what a reviewer concluded from a
+five-candidate packet — so its `MATCH` / `NONE` / `AMBIGUOUS` are
+deliberately not these. Mapping one onto the other is
+[`pf_grade_verdicts()`](https://nonprofit-open-data-collective.github.io/pfmatch/reference/pf_grade_verdicts.md)'s
+job and nothing else's: a round that conflates them scores `NONE` as
+wrong wherever the organisation exists and is simply not among the
+candidates, which was 24 of 82 hard cases.

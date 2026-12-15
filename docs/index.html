@@ -42,6 +42,7 @@
     <li><a class="dropdown-item" href="articles/clustering-by-address.html">Clustering recipients by address</a></li>
     <li><a class="dropdown-item" href="articles/adjudicating-maybe.html">Adjudicating the MAYBE tier</a></li>
     <li><a class="dropdown-item" href="articles/outside-the-bmf.html">What lives outside the BMF</a></li>
+    <li><a class="dropdown-item" href="articles/identifying-people.html">Identifying people in the recipient list</a></li>
     <li><a class="dropdown-item" href="articles/matching-dictionaries.html">Choosing a matching dictionary</a></li>
     <li><a class="dropdown-item" href="articles/yes-tier-dictionary.html">Matching against your own YES tier</a></li>
   </ul>
@@ -137,32 +138,32 @@
 <col width="33%">
 <col width="33%">
 </colgroup>
-<thead><tr class="header">
+<thead><tr>
 <th>stage</th>
 <th>does</th>
 <th>key functions</th>
 </tr></thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td><code><a href="reference/pf_prepare.html">pf_prepare()</a></code></td>
 <td>read grants, repair name-in-street, standardize the recipient-status field, decide scope, collapse to distinct recipient identities</td>
 <td>
 <code><a href="reference/pf_read_grants.html">pf_read_grants()</a></code>, <code><a href="reference/pf_prepare_grants.html">pf_prepare_grants()</a></code>, <code><a href="reference/pf_standardize_status.html">pf_standardize_status()</a></code>, <code><a href="reference/pf_dedup.html">pf_dedup()</a></code>, <code><a href="reference/pf_recipients.html">pf_recipients()</a></code>
 </td>
 </tr>
-<tr class="even">
+<tr>
 <td><code><a href="reference/pf_reference.html">pf_reference()</a></code></td>
 <td>read + normalize the BMF, name frequency, token IDF, blocking index, acronym/prefix keys — cached, and excluded from match timings</td>
 <td><code><a href="reference/pf_build_reference.html">pf_build_reference()</a></code></td>
 </tr>
-<tr class="odd">
+<tr>
 <td><code><a href="reference/pf_link.html">pf_link()</a></code></td>
 <td>the staged blocking cascade in checkpointed batches, self-match guard, then propagate each identity’s result to every grant row</td>
 <td>
 <code><a href="reference/pf_staged_passes.html">pf_staged_passes()</a></code>, <code><a href="reference/pf_recovery_passes.html">pf_recovery_passes()</a></code>, <code><a href="reference/pf_run_batches.html">pf_run_batches()</a></code>, <code><a href="reference/pf_propagate_matches.html">pf_propagate_matches()</a></code>
 </td>
 </tr>
-<tr class="even">
+<tr>
 <td><code><a href="reference/pf_adjudicate.html">pf_adjudicate()</a></code></td>
 <td>candidate sheet with BMF and foundation context, optional purpose tiebreak</td>
 <td>
@@ -188,8 +189,8 @@ dev/             benchmarks, probes, findings                          (not ship
 <h2 id="what-is-specific-to-this-problem">What is specific to this problem<a class="anchor" aria-label="anchor" href="#what-is-specific-to-this-problem"></a>
 </h2>
 <div class="section level3">
-<h3 id="1-rrecipient-typer--standardizing-pf_15_g_paid_recip_stat">1. <code>R/recipient-type.R</code> — standardizing <code>PF_15_G_PAID_RECIP_STAT</code>
-<a class="anchor" aria-label="anchor" href="#1-rrecipient-typer--standardizing-pf_15_g_paid_recip_stat"></a>
+<h3 id="id_1-rrecipient-typer--standardizing-pf_15_g_paid_recip_stat">1. <code>R/recipient-type.R</code> — standardizing <code>PF_15_G_PAID_RECIP_STAT</code>
+<a class="anchor" aria-label="anchor" href="#id_1-rrecipient-typer--standardizing-pf_15_g_paid_recip_stat"></a>
 </h3>
 <p>Column (c) of the grants table asks the filer for the “foundation status of recipient” and the IRS supplies no controlled vocabulary. Across 155,000 sample grants the field carries <strong>~1,400 distinct spellings</strong> of about eight concepts.</p>
 <p><code><a href="reference/pf_standardize_status.html">pf_standardize_status()</a></code> is a rule cascade, not a lookup table, so unseen spellings land in the right bucket. Two normalizations do most of the work:</p>
@@ -201,28 +202,28 @@ dev/             benchmarks, probes, findings                          (not ship
 </ul>
 <p>Order matters: operating foundations are tested before the generic 501(c)(3) rules (an operating foundation <em>is</em> a c3 but is emphatically not a public charity), and government before the bare-<code>PUBLIC</code> fallback (so “PUBLIC UNIVERSITY” does not become a public charity).</p>
 <table class="table">
-<thead><tr class="header">
+<thead><tr>
 <th>level</th>
 <th>share of 155k</th>
 </tr></thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td><code>public_charity</code></td>
 <td>70.5%</td>
 </tr>
-<tr class="even">
+<tr>
 <td><code>other_unknown</code></td>
 <td>20.6%</td>
 </tr>
-<tr class="odd">
+<tr>
 <td><code>nonprofit_other</code></td>
 <td>4.3%</td>
 </tr>
-<tr class="even">
+<tr>
 <td><code>individual</code></td>
 <td>3.6%</td>
 </tr>
-<tr class="odd">
+<tr>
 <td><code>foundation_pf</code></td>
 <td>1.1%</td>
 </tr>
@@ -239,7 +240,7 @@ dev/             benchmarks, probes, findings                          (not ship
 </ul>
 </div>
 <div class="section level3">
-<h3 id="2-rpreparer--recipient-name-and-address">2. <code>R/prepare.R</code> — recipient name and address<a class="anchor" aria-label="anchor" href="#2-rpreparer--recipient-name-and-address"></a>
+<h3 id="id_2-rpreparer--recipient-name-and-address">2. <code>R/prepare.R</code> — recipient name and address<a class="anchor" aria-label="anchor" href="#id_2-rpreparer--recipient-name-and-address"></a>
 </h3>
 <p>The data dictionary settles the name-field question. There are three columns:</p>
 <ul>
@@ -254,28 +255,33 @@ dev/             benchmarks, probes, findings                          (not ship
 <p><code>_NAME_PERS</code> is <strong>not</strong> a usable individual flag: filers routinely put organizations in it (“World Central Kitchen”, “Surfrider Foundation”), which is why scope is decided from <code>PF_15_G_PAID_RECIP_STAT</code> instead.</p>
 <p>Line 2, when present, is one of four things and each is handled separately:</p>
 <table class="table">
-<thead><tr class="header">
+<colgroup>
+<col width="33%">
+<col width="33%">
+<col width="33%">
+</colgroup>
+<thead><tr>
 <th>line 2 is</th>
 <th>n (5k sample)</th>
 <th>handling</th>
 </tr></thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>a genuine continuation</td>
 <td>2,047</td>
 <td>joined onto line 1 as an alternate name</td>
 </tr>
-<tr class="even">
+<tr>
 <td>a duplicate of line 1</td>
 <td>983</td>
 <td>dropped</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>a care-of / attention line</td>
 <td>735</td>
 <td>dropped (address data in a name field)</td>
 </tr>
-<tr class="even">
+<tr>
 <td>an FBO beneficiary</td>
 <td>27</td>
 <td>dropped, trailing <code>FBO</code> stripped from line 1</td>
@@ -287,7 +293,7 @@ dev/             benchmarks, probes, findings                          (not ship
 <p><code>looks_personal</code> is a diagnostic only and never drives scope: a 2-3 token name with no institutional token <em>and</em> a positive person signal (a single-letter initial, or a common given name). It fires on 0.7% of YES matches and 18% of out-of-sample rows, which is the right direction.</p>
 </div>
 <div class="section level3">
-<h3 id="3-rmatchr--the-cascade">3. <code>R/match.R</code> — the cascade<a class="anchor" aria-label="anchor" href="#3-rmatchr--the-cascade"></a>
+<h3 id="id_3-rmatchr--the-cascade">3. <code>R/match.R</code> — the cascade<a class="anchor" aria-label="anchor" href="#id_3-rmatchr--the-cascade"></a>
 </h3>
 <p>Full walkthrough in <strong><code>dev/CASCADE.md</code></strong>: what is compared, the scoring formula, all eleven passes, the vetoes, and how a grant lands in YES / MAYBE / NO. The short version:</p>
 <p><strong>Both sides carry two name slots</strong>, so name similarity is the best of a cross-product — <code>max(name×name, name×dba, dba×name, dba×dba)</code>. The query <code>dba</code> is <code>recip_name_alt</code>, the untruncated line1+line2 form. Address is not one comparison either: seven location signals are emitted and the geo score takes the strongest, never a sum.</p>
@@ -298,42 +304,44 @@ geo   = max( 1.00·zip9,  0.95·street,  0.90·zip5,  0.90·pobox,
 <p>Taking the <code>max</code> means correlated address fields cannot double-count and a wrong city cannot pull down a ZIP-confirmed match. Fuzzy similarities are floored to 0 below <code>jw_threshold</code> (0.85) — reclin2’s <code>threshold=</code> is the Winkler prefix <em>boost</em>, not a cutoff, so unrelated strings otherwise leak ~0.5 into every score.</p>
 <p>Eleven passes run cheapest-first and <strong>a query resolved to YES leaves the pending set</strong>, so expensive passes only see the residue. Stage A (exact, state-blocked) resolves the bulk on a few thousand candidates; stages B–D spend two orders of magnitude more candidates on the tail.</p>
 <p>Tiering is <code>score ≥ 0.78 → YES</code>, <code>≥ 0.65 → MAYBE</code>, else <code>NO</code>, with two demotions from YES to MAYBE: a <strong>margin under 0.05</strong> to the runner-up (an ambiguity brake — something else is nearly as good), and a <strong>soft veto</strong>. The soft vetoes that matter here are <code>affiliate_suffix</code> (candidate ends FOUNDATION / ENDOWMENT / AUXILIARY / BOOSTERS and the query does not) and <code>government_entity</code>.</p>
-<blockquote><p><strong>These thresholds are npmatch defaults, fitted on SAM/USASpending — not on 990-PF data.</strong> What is worth re-tuning, what the current label set can support, and why tier boundaries cannot be tuned on MAYBE-only labels: <code>dev/OPTIMIZATION-PLAN.md</code>.</p></blockquote>
+<blockquote>
+<p><strong>These thresholds are npmatch defaults, fitted on SAM/USASpending — not on 990-PF data.</strong> What is worth re-tuning, what the current label set can support, and why tier boundaries cannot be tuned on MAYBE-only labels: <code>dev/OPTIMIZATION-PLAN.md</code>.</p>
+</blockquote>
 </div>
 <div class="section level3">
-<h3 id="3a-two-pass-configurations">3a. Two pass configurations<a class="anchor" aria-label="anchor" href="#3a-two-pass-configurations"></a>
+<h3 id="id_3a-two-pass-configurations">3a. Two pass configurations<a class="anchor" aria-label="anchor" href="#id_3a-two-pass-configurations"></a>
 </h3>
 <p><strong><code><a href="reference/pf_staged_passes.html">pf_staged_passes()</a></code> is the production cascade</strong> (state-blocked bulk plus a cheap cross-state exact sweep) and <strong><code><a href="reference/pf_default_passes.html">pf_default_passes()</a></code> is the state-free measurement baseline</strong>. On 5,000 grants the staged <code>lean</code> configuration is 1.48x faster, uses 2.0x fewer candidate pairs, and returns 13 <em>more</em> YES matches. See <code>dev/SCALE-PLAN.md</code> for the full comparison.</p>
 <p>The single most efficient pass is <code>A1</code>, which blocks on <strong>name + ZIP5 with no state key</strong>: 1,834 matches from 8,285 candidates. It is also what makes state blocking safe, because it catches the “filer typed the wrong state” cases (right city, right ZIP, wrong two-letter code) without any cross-state sweep.</p>
 <p>The unblocked <em>token</em> sweep is off by default (<code>sweep = "lean"</code>). Measured, it generated 59% of all candidate pairs and produced <strong>zero</strong> additional YES matches — its only product is extra MAYBE candidates. Turn it on with <code>sweep = "full"</code> when filling the adjudication queue matters more than runtime.</p>
 </div>
 <div class="section level3">
-<h3 id="3b-the-state-free-baseline-and-why-it-exists">3b. The state-free baseline and why it exists<a class="anchor" aria-label="anchor" href="#3b-the-state-free-baseline-and-why-it-exists"></a>
+<h3 id="id_3b-the-state-free-baseline-and-why-it-exists">3b. The state-free baseline and why it exists<a class="anchor" aria-label="anchor" href="#id_3b-the-state-free-baseline-and-why-it-exists"></a>
 </h3>
 <p>npmatch’s default cascade blocks every pass on <code>state</code> and only opens up to a cross-state token pass at the end. That is right when query and reference are the same establishment; it is wrong here, because a New York foundation routinely funds a California charity and the address the filer types is whatever was on the check. Every pass in <code><a href="reference/pf_default_passes.html">pf_default_passes()</a></code> is state-free:</p>
 <table class="table">
-<thead><tr class="header">
+<thead><tr>
 <th>pass</th>
 <th>criterion</th>
 </tr></thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td><code>exact-name</code></td>
 <td>name == name, any state</td>
 </tr>
-<tr class="even">
+<tr>
 <td><code>exact-name-dba</code></td>
 <td>name == dba, any state</td>
 </tr>
-<tr class="odd">
+<tr>
 <td><code>exact-dba-name</code></td>
 <td>dba == name, any state</td>
 </tr>
-<tr class="even">
+<tr>
 <td><code>exact-dba-dba</code></td>
 <td>dba == dba, any state</td>
 </tr>
-<tr class="odd">
+<tr>
 <td><code>token-any</code></td>
 <td>shared distinctive token (IDF-pruned), any state</td>
 </tr>
@@ -343,7 +351,7 @@ geo   = max( 1.00·zip9,  0.95·street,  0.90·zip5,  0.90·pobox,
 <p><code><a href="reference/pf_build_reference.html">pf_build_reference()</a></code> does the one-time BMF work (read, normalize, name frequency, token IDF, blocking index) and caches it, so it is excluded from the match timings. <code><a href="reference/pf_match_grants.html">pf_match_grants()</a></code> times <strong>only</strong> the cascade.</p>
 </div>
 <div class="section level3">
-<h3 id="4-rreportr--the-four-way-outcome">4. <code>R/report.R</code> — the four-way outcome<a class="anchor" aria-label="anchor" href="#4-rreportr--the-four-way-outcome"></a>
+<h3 id="id_4-rreportr--the-four-way-outcome">4. <code>R/report.R</code> — the four-way outcome<a class="anchor" aria-label="anchor" href="#id_4-rreportr--the-four-way-outcome"></a>
 </h3>
 <ul>
 <li>
@@ -358,7 +366,7 @@ geo   = max( 1.00·zip9,  0.95·street,  0.90·zip5,  0.90·pobox,
 <p><code><a href="reference/pf_report.html">pf_report()</a></code> prints the outcome split, the outcome x recipient-type crosstab, geographic-agreement diagnostics, the per-pass cascade table, and the runtime; <code><a href="reference/pf_status.html">pf_status()</a></code>, <code><a href="reference/pf_crosstab.html">pf_crosstab()</a></code>, and <code><a href="reference/pf_geo_agreement.html">pf_geo_agreement()</a></code> return the frames.</p>
 </div>
 <div class="section level3">
-<h3 id="5-rdyadsr--ein-dyads">5. <code>R/dyads.R</code> — EIN dyads<a class="anchor" aria-label="anchor" href="#5-rdyadsr--ein-dyads"></a>
+<h3 id="id_5-rdyadsr--ein-dyads">5. <code>R/dyads.R</code> — EIN dyads<a class="anchor" aria-label="anchor" href="#id_5-rdyadsr--ein-dyads"></a>
 </h3>
 <p>A grant reported to <code>EAGLE RANCH</code> may have been paid to <code>EAGLE RANCH FOUNDATION</code>. When both are candidates, the margin brake in §3 fires on a runner-up that is <em>the same body under a second EIN</em> — median margin on affected grants is exactly <strong>0.000</strong>, a grant held back for tying with itself.</p>
 <p><code><a href="reference/pf_build_dyads.html">pf_build_dyads()</a></code> reads Schedule A Part I line 12g and Schedule R Part II disclosures (2009–2024) and classifies each disclosed pair as <code>substitutable</code> or merely <code>related</code>. <code>pf_link(dyads = )</code> then collapses substitutable candidates <em>within one grant’s candidate list</em> before selection and re-runs the tiering: <strong>704 MAYBE grants become YES on the 50k run, with nothing moving into NO.</strong></p>
@@ -375,10 +383,10 @@ geo   = max( 1.00·zip9,  0.95·street,  0.90·zip5,  0.90·pobox,
 <div class="section level2">
 <h2 id="benchmarks-and-development">Benchmarks and development<a class="anchor" aria-label="anchor" href="#benchmarks-and-development"></a>
 </h2>
-<div class="sourceCode" id="cb6"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="va">PF_SET</span><span class="op">=</span>1k <span class="ex">Rscript</span> dev/run-test-match.R      <span class="co"># the five 1,000-row files</span></span>
-<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="va">PF_SET</span><span class="op">=</span>50k <span class="ex">Rscript</span> dev/run-test-match.R</span>
-<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="va">PF_SET</span><span class="op">=</span>100k <span class="ex">Rscript</span> dev/run-test-match.R</span>
-<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="ex">Rscript</span> dev/run-full-file.R                 <span class="co"># checkpointed production run</span></span></code></pre></div>
+<div class="sourceCode" id="cb6"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" tabindex="-1"></a><span class="va">PF_SET</span><span class="op">=</span>1k <span class="ex">Rscript</span> dev/run-test-match.R      <span class="co"># the five 1,000-row files</span></span>
+<span id="cb6-2"><a href="#cb6-2" tabindex="-1"></a><span class="va">PF_SET</span><span class="op">=</span>50k <span class="ex">Rscript</span> dev/run-test-match.R</span>
+<span id="cb6-3"><a href="#cb6-3" tabindex="-1"></a><span class="va">PF_SET</span><span class="op">=</span>100k <span class="ex">Rscript</span> dev/run-test-match.R</span>
+<span id="cb6-4"><a href="#cb6-4" tabindex="-1"></a><span class="ex">Rscript</span> dev/run-full-file.R                 <span class="co"># checkpointed production run</span></span></code></pre></div>
 <p>The first run builds <code>data-dev/BMF-REFERENCE-BUNDLE.rds</code> (~5 min, 1.3 GB) and reuses it thereafter. Set <code>NPMATCH_DIR</code> / <code>PFMATCH_DIR</code> to relocate.</p>
 <p><code>dev/</code> scripts use <code><a href="https://devtools.r-lib.org/reference/load_all.html" class="external-link">devtools::load_all()</a></code> rather than <code><a href="https://nonprofit-open-data-collective.github.io/pfmatch">library(pfmatch)</a></code>, so they can reach internal and unexported functions. They are not part of the package.</p>
 <p>Planning documents: <code>dev/PACKAGE-PLAN.md</code> (what packaging still owes), <code>dev/NPMATCH-PROMOTION-PLAN.md</code> (three modules to move upstream, and one npmatch defect this project found), <code>dev/DICTIONARY-PASS.md</code> (matching grants against cleared grants rather than the BMF — built, measured, and the ordered step list), <code>dev/PLACES-SYNC.md</code> and <code>dev/UNIT-UPSTREAM-SYNC.md</code> (keeping in step with npmatch’s address classes and matchdb’s place tables).</p>
@@ -388,7 +396,7 @@ geo   = max( 1.00·zip9,  0.95·street,  0.90·zip5,  0.90·pobox,
 </h2>
 <p>The current frozen measurement is <code>dev/BASELINE-2026-10C/</code>, taken on the deduplicated v2 population (<code>inputs/efv2_1k_grants_0*.csv</code>, 4,903 grants) under normalizer <code>v1-3e7b9f9d59bbb19e</code>:</p>
 <table class="table">
-<thead><tr class="header">
+<thead><tr>
 <th>reference</th>
 <th align="right">identities</th>
 <th align="right">YES</th>
@@ -397,7 +405,7 @@ geo   = max( 1.00·zip9,  0.95·street,  0.90·zip5,  0.90·pobox,
 <th align="right">clear rate</th>
 </tr></thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>active, 1,924,822 rows</td>
 <td align="right">4,687</td>
 <td align="right">2,667</td>
@@ -405,7 +413,7 @@ geo   = max( 1.00·zip9,  0.95·street,  0.90·zip5,  0.90·pobox,
 <td align="right">1,034</td>
 <td align="right"><strong>56.90%</strong></td>
 </tr>
-<tr class="even">
+<tr>
 <td>augmented, 3,880,431 rows</td>
 <td align="right">4,748</td>
 <td align="right">2,979</td>
@@ -415,11 +423,11 @@ geo   = max( 1.00·zip9,  0.95·street,  0.90·zip5,  0.90·pobox,
 </tr>
 </tbody>
 </table>
-<p><strong>The clear rate is YES over identities.</strong> YES+MAYBE is 77.94% and 84.73%, and is not a clear rate — there is no safe automatic acceptance of the MAYBE tier.</p>
+<p><strong>The clear rate is YES over identities.</strong> YES+MAYBE is 77.94% and 84.73%, and is not a clear rate: the cascade alone cannot accept MAYBE safely. The opt-in promote step (<code><a href="reference/pf_promote_maybe.html">pf_promote_maybe()</a></code>) accepts part of it. On a fresh simple random draw of 400 MAYBE identities it promoted <strong>36.5% at 97.1% precision</strong> (4 wrong of 138 labelled; error up to 6.5% at 95%). See <a href="https://nonprofit-open-data-collective.github.io/pfmatch/articles/adjudicating-maybe.html#a-model-that-accepts-part-of-the-tier">Adjudicating the MAYBE tier</a>.</p>
 <p>Those are the two local BMF bundles. matchdb’s published tiers and the YES-tier grant dictionary are measured against them — on sources, clear rate and wall-clock time — in the <a href="https://nonprofit-open-data-collective.github.io/pfmatch/articles/matching-dictionaries.html">Choosing a matching dictionary</a> article. Short version: <code>active-observed</code> is both faster and about a point better than the augmented BMF, and the dictionary adds roughly a point more on the residue. <code>active-observed</code> is therefore the tier <code><a href="reference/pf_reference.html">pf_reference()</a></code> and <code><a href="reference/pf_run.html">pf_run()</a></code> take when none is named; <code>options(pfmatch.matchdb_tier = ...)</code> changes it for a session.</p>
 <p>Read <code>dev/BASELINE-2026-10C/MANIFEST.md</code> before quoting either: it records what the figures do and do not establish, and the baseline is gated on <code>np_normalize_signature()</code>, so it goes stale when npmatch’s normalizer changes.</p>
 <p>The normalizer did change — npmatch PR #18 — and both references were rebuilt under it, which is why 10C supersedes 10B. It moved the benchmark by <strong>+0.04 and −0.07 points</strong>: four identities changed tier, in opposite directions, across 4,748. The street-key fix behind the rebuild is real (5,134 reference rows were keyed to a truncation) but is 0.13% of the reference and does not show at this sample size.</p>
-<p><strong>This is a clear rate, not an accuracy.</strong> Precision on the YES mass has never been measured, because every ground-truth label this project holds came from a cell the pipeline itself produced. To score a configuration rather than argue about its clear rate, use <code><a href="reference/pf_evaluate.html">pf_evaluate()</a></code> and <code><a href="reference/pf_consistency.html">pf_consistency()</a></code>.</p>
+<p><strong>This is a clear rate, not an accuracy.</strong> Precision on the cascade’s own YES mass has never been measured on a random sample. The labelled sets were drawn from the MAYBE tier, and every ground-truth label this project holds came from a cell the pipeline itself produced. Only the promote step’s precision has been measured on a simple random draw (above). To score a configuration rather than argue about its clear rate, use <code><a href="reference/pf_evaluate.html">pf_evaluate()</a></code> and <code><a href="reference/pf_consistency.html">pf_consistency()</a></code>.</p>
 <p>Three older read-outs are kept as history and should not be quoted as current: <code>dev/BASELINE-2026-10B/</code> (the same population and arms under the previous normalizer, 62.81% augmented), <code>dev/BASELINE-2026-10/</code> (the same measurement on the undeduplicated v1 population, 63.01% augmented) and <code>dev/BENCHMARK-NOTES.md</code> (54.9%, from before state blocking, the apostrophe fix, the augmented reference and the e-file rebuild — it remains useful for its cost and recipient-type breakdowns).</p>
 </div>
 <div class="section level2">

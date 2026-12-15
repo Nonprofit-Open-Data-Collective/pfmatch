@@ -30,6 +30,7 @@ Turns the raw GTDC 990-PF "grants paid during year" extract (Part XIV Table
     <li><a class="dropdown-item" href="../articles/clustering-by-address.html">Clustering recipients by address</a></li>
     <li><a class="dropdown-item" href="../articles/adjudicating-maybe.html">Adjudicating the MAYBE tier</a></li>
     <li><a class="dropdown-item" href="../articles/outside-the-bmf.html">What lives outside the BMF</a></li>
+    <li><a class="dropdown-item" href="../articles/identifying-people.html">Identifying people in the recipient list</a></li>
     <li><a class="dropdown-item" href="../articles/matching-dictionaries.html">Choosing a matching dictionary</a></li>
     <li><a class="dropdown-item" href="../articles/yes-tier-dictionary.html">Matching against your own YES tier</a></li>
   </ul></li>
@@ -71,7 +72,9 @@ Turns the raw GTDC 990-PF "grants paid during year" extract (Part XIV Table
 <span>  pattern <span class="op">=</span> <span class="st">"grants.*[.]csv$"</span>,</span>
 <span>  dedup <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"fuzzy"</span>, <span class="st">"exact"</span>, <span class="st">"none"</span><span class="op">)</span>,</span>
 <span>  threshold <span class="op">=</span> <span class="fl">0.92</span>,</span>
-<span>  verbose <span class="op">=</span> <span class="cn">TRUE</span></span>
+<span>  verbose <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>  placeholders <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>  chain_guard <span class="op">=</span> <span class="cn">FALSE</span></span>
 <span><span class="op">)</span></span></code></pre></div>
     </div>
 
@@ -99,6 +102,17 @@ already-read data frame.</p></dd>
 <dt id="arg-verbose">verbose<a class="anchor" aria-label="anchor" href="#arg-verbose"></a></dt>
 <dd><p>Print progress.</p></dd>
 
+
+<dt id="arg-placeholders">placeholders<a class="anchor" aria-label="anchor" href="#arg-placeholders"></a></dt>
+<dd><p>Set placeholder rows ("SEE ATTACHED", "VARIOUS
+INDIVIDUALS", ...) out of scope before matching; see
+<code><a href="pf_detect_placeholders.html">pf_detect_placeholders()</a></code>. On by default.</p></dd>
+
+
+<dt id="arg-chain-guard">chain_guard<a class="anchor" aria-label="anchor" href="#arg-chain-guard"></a></dt>
+<dd><p>Passed to <code><a href="pf_dedup.html">pf_dedup()</a></code>: hold every cluster member to the
+cluster's anchor so single linkage cannot chain. Off by default.</p></dd>
+
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
@@ -110,8 +124,9 @@ and <code>timing</code>.</p>
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
     <p>The dedup step is the scale lever, not a nicety: grants repeat heavily, and
 matching distinct recipient identities rather than grant rows removes most of
-the work without removing recall. It also <em>adds</em> recall, because a match found
-for any cluster member propagates to all of them.</p>
+the work without removing recall. Each cluster is matched on one
+representative, its most common spelling (see <code><a href="pf_recipients.html">pf_recipients()</a></code>), and that
+one result propagates to every member.</p>
     </div>
     <div class="section level2">
     <h2 id="name-fields">Name fields<a class="anchor" aria-label="anchor" href="#name-fields"></a></h2>

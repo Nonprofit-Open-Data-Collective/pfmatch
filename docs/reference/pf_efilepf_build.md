@@ -1,19 +1,9 @@
-<div id="main" class="col-md-9" role="main">
-
 # Build the rebuilt grant file from the downloaded extracts
 
-<div class="ref-description section level2">
-
-Reads one year at a time and appends, so peak memory is one year (\~2M
+Reads one year at a time and appends, so peak memory is one year (~2M
 rows) rather than the whole 17.5M-row table.
 
-</div>
-
-<div class="section level2">
-
 ## Usage
-
-<div class="sourceCode">
 
 ``` r
 pf_efilepf_build(
@@ -26,52 +16,39 @@ pf_efilepf_build(
 )
 ```
 
-</div>
-
-</div>
-
-<div class="section level2">
-
 ## Arguments
 
--   dir:
+- dir:
 
-    Directory holding the downloaded CSVs.
+  Directory holding the downloaded CSVs.
 
--   out:
+- out:
 
-    Output CSV path.
+  Output CSV path.
 
--   years:
+- years:
 
-    Years to include.
+  Years to include.
 
--   schema:
+- schema:
 
-    `"v2"` for the published concordance990 names and full metadata,
-    `"gtdc"` for the legacy v1 names.
+  `"v2"` for the published concordance990 names and full metadata,
+  `"gtdc"` for the legacy v1 names.
 
--   dedup:
+- dedup:
 
-    Drop superseded and duplicate filings with `pf_efilepf_dedup()`.
-    Requires `schema = "v2"`, since the legacy schema discards the flags
-    the rule needs.
+  Drop superseded and duplicate filings with
+  [`pf_efilepf_dedup()`](https://nonprofit-open-data-collective.github.io/pfmatch/reference/pf_efilepf_dedup.md).
+  Requires `schema = "v2"`, since the legacy schema discards the flags
+  the rule needs.
 
--   verbose:
+- verbose:
 
-    Print progress.
-
-</div>
-
-<div class="section level2">
+  Print progress.
 
 ## Value
 
 A one-row-per-year `data.frame` of counts, invisibly.
-
-</div>
-
-<div class="section level2">
 
 ## Details
 
@@ -81,17 +58,14 @@ because they are free here and the GTDC file had no equivalent:
 extract the row came from (distinct from `TAXYEAR` when a return is
 filed late or amended).
 
-</div>
-
-<div class="section level2">
-
 ## Schema
 
 `schema = "v2"` (the default) keeps the ef2 columns **as published**,
 with their concordance990 v2 names (`PF_15_G_PAID_*`) and the full
 filing metadata. `schema = "gtdc"` reproduces the legacy behaviour:
-rename to the v1 GTDC names via `pf_efilepf_map()` and keep only those
-columns.
+rename to the v1 GTDC names via
+[`pf_efilepf_map()`](https://nonprofit-open-data-collective.github.io/pfmatch/reference/pf_efilepf_map.md)
+and keep only those columns.
 
 The legacy path exists to reproduce artifacts built before the
 migration. It is a **downgrade**: the published files already carry the
@@ -102,7 +76,3 @@ key, and `RETURN_AMENDED_X` / `RETURN_PARTIAL_X`, without which
 superseded filings cannot be identified. Dropping `TABLE_ID` is why a
 content hash once had to be invented for a key the data already
 published.
-
-</div>
-
-</div>

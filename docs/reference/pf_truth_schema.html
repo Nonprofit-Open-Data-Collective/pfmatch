@@ -22,6 +22,7 @@
     <li><a class="dropdown-item" href="../articles/clustering-by-address.html">Clustering recipients by address</a></li>
     <li><a class="dropdown-item" href="../articles/adjudicating-maybe.html">Adjudicating the MAYBE tier</a></li>
     <li><a class="dropdown-item" href="../articles/outside-the-bmf.html">What lives outside the BMF</a></li>
+    <li><a class="dropdown-item" href="../articles/identifying-people.html">Identifying people in the recipient list</a></li>
     <li><a class="dropdown-item" href="../articles/matching-dictionaries.html">Choosing a matching dictionary</a></li>
     <li><a class="dropdown-item" href="../articles/yes-tier-dictionary.html">Matching against your own YES tier</a></li>
   </ul></li>
@@ -54,7 +55,9 @@
 
     <div class="section level2">
     <h2 id="ref-usage">Usage<a class="anchor" aria-label="anchor" href="#ref-usage"></a></h2>
-    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">pf_truth_schema</span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">pf_truth_schema</span><span class="op">(</span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu">pf_truth_levels</span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
     </div>
 
     <div class="section level2">
@@ -67,6 +70,19 @@
 run's pick. That distinction is the whole reason this table exists: a label
 saying "the pipeline's choice was right" cannot score a different
 configuration, because a different configuration chooses differently.</p>
+    </div>
+    <div class="section level2">
+    <h2 id="the-levels-and-why-they-are-not-the-verdict-levels">The levels, and why they are not the verdict levels<a class="anchor" aria-label="anchor" href="#the-levels-and-why-they-are-not-the-verdict-levels"></a></h2>
+
+
+<p>A truth row answers "what is the right answer for this grant", so its
+verdicts are states of the world: <code>ORG_FOUND</code>, three distinct reasons no
+organisation exists, and <code>UNRESOLVED</code>. <code><a href="pf_verdicts.html">pf_verdict_levels()</a></code> answers a
+different question — what a reviewer concluded from a five-candidate packet
+— so its <code>MATCH</code> / <code>NONE</code> / <code>AMBIGUOUS</code> are deliberately not these. Mapping
+one onto the other is <code><a href="pf_grade_verdicts.html">pf_grade_verdicts()</a></code>'s job and nothing else's: a
+round that conflates them scores <code>NONE</code> as wrong wherever the organisation
+exists and is simply not among the candidates, which was 24 of 82 hard cases.</p>
     </div>
 
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

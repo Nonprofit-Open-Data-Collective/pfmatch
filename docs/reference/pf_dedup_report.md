@@ -1,47 +1,24 @@
-<div id="main" class="col-md-9" role="main">
-
 # Report on a dedup run
-
-<div class="ref-description section level2">
 
 Report on a dedup run
 
-</div>
-
-<div class="section level2">
-
 ## Usage
-
-<div class="sourceCode">
 
 ``` r
 pf_dedup_report(grants, n = 15)
 ```
 
-</div>
-
-</div>
-
-<div class="section level2">
-
 ## Arguments
 
--   grants:
+- grants:
 
-    Output of `pf_dedup()`.
+  Output of
+  [`pf_dedup()`](https://nonprofit-open-data-collective.github.io/pfmatch/reference/pf_dedup.md).
 
--   n:
+- n:
 
-    Number of largest clusters to show.
-
-</div>
-
-<div class="section level2">
+  Number of largest clusters to show.
 
 ## Value
 
 Invisibly, the cluster-size table. Prints a summary.
-
-</div>
-
-</div>

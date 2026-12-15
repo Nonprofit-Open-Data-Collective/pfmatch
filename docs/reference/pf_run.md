@@ -1,18 +1,14 @@
-<div id="main" class="col-md-9" role="main">
-
 # Run the whole pipeline
 
-<div class="ref-description section level2">
-
-`pf_prepare()` -> `pf_reference()` -> `pf_link()` -> `pf_report()`.
-
-</div>
-
-<div class="section level2">
+[`pf_prepare()`](https://nonprofit-open-data-collective.github.io/pfmatch/reference/pf_prepare.md)
+-\>
+[`pf_reference()`](https://nonprofit-open-data-collective.github.io/pfmatch/reference/pf_reference.md)
+-\>
+[`pf_link()`](https://nonprofit-open-data-collective.github.io/pfmatch/reference/pf_link.md)
+-\>
+[`pf_report()`](https://nonprofit-open-data-collective.github.io/pfmatch/reference/pf_report.md).
 
 ## Usage
-
-<div class="sourceCode">
 
 ``` r
 pf_run(
@@ -28,58 +24,52 @@ pf_run(
   verbose = TRUE,
   ref_source = c("auto", "matchdb", "local"),
   tier = getOption("pfmatch.matchdb_tier", "active-observed"),
+  placeholders = TRUE,
   ...
 )
 ```
 
-</div>
-
-</div>
-
-<div class="section level2">
-
 ## Arguments
 
--   grants, pattern, dedup:
+- grants, pattern, dedup, placeholders:
 
-    Passed to `pf_prepare()`.
+  Passed to
+  [`pf_prepare()`](https://nonprofit-open-data-collective.github.io/pfmatch/reference/pf_prepare.md).
 
--   bmf, ref_cache:
+- bmf, ref_cache:
 
-    Passed to `pf_reference()`. With no `bmf`, the reference is the
-    matchdb tier, falling back to the bundle at `ref_cache`.
+  Passed to
+  [`pf_reference()`](https://nonprofit-open-data-collective.github.io/pfmatch/reference/pf_reference.md).
+  With no `bmf`, the reference is the matchdb tier, falling back to the
+  bundle at `ref_cache`.
 
--   dir, batch_size, dyads:
+- dir, batch_size, dyads:
 
-    Passed to `pf_link()`. `dyads` may be a table or a path to a cached
-    one.
+  Passed to
+  [`pf_link()`](https://nonprofit-open-data-collective.github.io/pfmatch/reference/pf_link.md).
+  `dyads` may be a table or a path to a cached one.
 
--   report:
+- report:
 
-    Print the outcome tables when done.
+  Print the outcome tables when done.
 
--   verbose:
+- verbose:
 
-    Print progress.
+  Print progress.
 
--   ref_source, tier:
+- ref_source, tier:
 
-    Passed to `pf_reference()` as `source` and `tier`.
+  Passed to
+  [`pf_reference()`](https://nonprofit-open-data-collective.github.io/pfmatch/reference/pf_reference.md)
+  as `source` and `tier`.
 
--   ...:
+- ...:
 
-    Further arguments to `pf_link()`.
-
-</div>
-
-<div class="section level2">
+  Further arguments to
+  [`pf_link()`](https://nonprofit-open-data-collective.github.io/pfmatch/reference/pf_link.md).
 
 ## Value
 
 A list of class `pf_run` with `grants`, `recipients`, `status`, and
 `timing`. The reference bundle is deliberately **not** returned — it is
-\~1.3 GB and is on disk (at `ref_cache`, or in matchdb's cache).
-
-</div>
-
-</div>
+~1.3 GB and is on disk (at `ref_cache`, or in matchdb's cache).

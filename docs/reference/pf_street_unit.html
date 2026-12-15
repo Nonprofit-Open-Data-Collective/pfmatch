@@ -26,6 +26,7 @@ it in npmatch's canonical street_unit spelling — &quot;STE 400&quot;, &quot;FL
     <li><a class="dropdown-item" href="../articles/clustering-by-address.html">Clustering recipients by address</a></li>
     <li><a class="dropdown-item" href="../articles/adjudicating-maybe.html">Adjudicating the MAYBE tier</a></li>
     <li><a class="dropdown-item" href="../articles/outside-the-bmf.html">What lives outside the BMF</a></li>
+    <li><a class="dropdown-item" href="../articles/identifying-people.html">Identifying people in the recipient list</a></li>
     <li><a class="dropdown-item" href="../articles/matching-dictionaries.html">Choosing a matching dictionary</a></li>
     <li><a class="dropdown-item" href="../articles/yes-tier-dictionary.html">Matching against your own YES tier</a></li>
   </ul></li>
@@ -96,7 +97,7 @@ field, and npmatch's bare-identifier path reads each as a unit id. The
 digit requirement is pfmatch's, and it is why it belongs on the bare path
 only: <code>SUITE B</code> is a real suite with no digit in it.</p></li>
 <li><p><strong>A box number at a box street.</strong> At <code>211 EMMET STREET SOUTH PO BOX</code>, the
-<code>400891</code> on line 2 is a box, not a door. See <code>.PF_BOX_RE</code>.</p></li>
+<code>400891</code> on line 2 is a box, not a door. See <code><a href="https://nonprofit-open-data-collective.github.io/npnormalize/reference/np_tokenize.html" class="external-link">npnormalize::np_has_box()</a></code>.</p></li>
 </ul></div>
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>

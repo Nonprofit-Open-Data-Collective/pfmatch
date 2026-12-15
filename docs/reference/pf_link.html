@@ -26,6 +26,7 @@ resolved for its identity cluster. Out-of-scope rows are marked OOS."></head><bo
     <li><a class="dropdown-item" href="../articles/clustering-by-address.html">Clustering recipients by address</a></li>
     <li><a class="dropdown-item" href="../articles/adjudicating-maybe.html">Adjudicating the MAYBE tier</a></li>
     <li><a class="dropdown-item" href="../articles/outside-the-bmf.html">What lives outside the BMF</a></li>
+    <li><a class="dropdown-item" href="../articles/identifying-people.html">Identifying people in the recipient list</a></li>
     <li><a class="dropdown-item" href="../articles/matching-dictionaries.html">Choosing a matching dictionary</a></li>
     <li><a class="dropdown-item" href="../articles/yes-tier-dictionary.html">Matching against your own YES tier</a></li>
   </ul></li>
@@ -71,7 +72,12 @@ resolved for its identity cluster. Out-of-scope rows are marked <code>OOS</code>
 <span>  dyads <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  dyad_config <span class="op">=</span> <span class="fu"><a href="pf_dyad_config.html">pf_dyad_config</a></span><span class="op">(</span><span class="op">)</span>,</span>
 <span>  resume <span class="op">=</span> <span class="cn">TRUE</span>,</span>
-<span>  verbose <span class="op">=</span> <span class="cn">TRUE</span></span>
+<span>  verbose <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>  variant_screen <span class="op">=</span> <span class="cn">FALSE</span>,</span>
+<span>  variant_scope <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"unresolved"</span>, <span class="st">"all"</span><span class="op">)</span>,</span>
+<span>  sibling_guard <span class="op">=</span> <span class="cn">FALSE</span>,</span>
+<span>  not_exempt_guard <span class="op">=</span> <span class="cn">FALSE</span>,</span>
+<span>  refine <span class="op">=</span> <span class="cn">NULL</span></span>
 <span><span class="op">)</span></span></code></pre></div>
     </div>
 
@@ -119,11 +125,65 @@ stamped</em>.</p></dd>
 <dt id="arg-verbose">verbose<a class="anchor" aria-label="anchor" href="#arg-verbose"></a></dt>
 <dd><p>Print progress.</p></dd>
 
+
+<dt id="arg-variant-screen">variant_screen<a class="anchor" aria-label="anchor" href="#arg-variant-screen"></a></dt>
+<dd><p>Also run the exact-name passes on every other distinct
+spelling of each multi-variant cluster, and fold what they resolve into
+the identity's result; see <code><a href="pf_screen_variants.html">pf_screen_variants()</a></code>. Off by default.</p></dd>
+
+
+<dt id="arg-variant-scope">variant_scope<a class="anchor" aria-label="anchor" href="#arg-variant-scope"></a></dt>
+<dd><p><code>"unresolved"</code> screens identities that ended <code>NO</code> or
+<code>MAYBE</code>; <code>"all"</code> also audits <code>YES</code> identities. Passed to
+<code><a href="pf_screen_variants.html">pf_screen_variants()</a></code> as <code>scope</code>.</p></dd>
+
+
+<dt id="arg-sibling-guard">sibling_guard<a class="anchor" aria-label="anchor" href="#arg-sibling-guard"></a></dt>
+<dd><p>Turn a <code>YES</code> whose BMF name is the query plus a sibling
+marker (<code>STAFF ASSOCIATION</code>, <code>ALUMNI</code>, <code>AUXILIARY</code>, ...) into <code>MAYBE</code>; see
+<code><a href="pf_sibling_guard.html">pf_sibling_guard()</a></code>. Off by default.</p></dd>
+
+
+<dt id="arg-not-exempt-guard">not_exempt_guard<a class="anchor" aria-label="anchor" href="#arg-not-exempt-guard"></a></dt>
+<dd><p>Move a <code>MAYBE</code> whose name reads as a public school
+or a person care of a school to <code>NO</code>, recording why in <code>route</code>; see
+<code><a href="pf_not_exempt_guard.html">pf_not_exempt_guard()</a></code>. <code>FALSE</code> (the default) is off, <code>TRUE</code> uses that
+function's default kinds, and a character vector names the
+<code><a href="pf_recipient_kind.html">pf_recipient_kind()</a></code> kinds to act on. Runs after the sibling guard.</p></dd>
+
+
+<dt id="arg-refine">refine<a class="anchor" aria-label="anchor" href="#arg-refine"></a></dt>
+<dd><p>Optional <code><a href="pf_refine_config.html">pf_refine_config()</a></code>: re-rank and/or promote the
+<code>MAYBE</code> identities inside each batch, with <code>prepared$grants</code> as their
+grant rows; see <code><a href="pf_run_batches.html">pf_run_batches()</a></code>. <code>NULL</code> (the default) is off.</p></dd>
+
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
     <p>A list of class <code>pf_linked</code> with identity-level <code>status</code>, row-level
 <code>grants</code>, and <code>timing</code>.</p>
+    </div>
+    <div class="section level2">
+    <h2 id="order-of-the-optional-steps">Order of the optional steps<a class="anchor" aria-label="anchor" href="#order-of-the-optional-steps"></a></h2>
+
+
+<p>Inside each batch (<code><a href="pf_run_batches.html">pf_run_batches()</a></code>): cascade, <code><a href="pf_drop_self_matches.html">pf_drop_self_matches()</a></code>,
+<code><a href="pf_dyad_collapse.html">pf_dyad_collapse()</a></code> (<code>dyads</code>), <code><a href="pf_rerank_maybe.html">pf_rerank_maybe()</a></code> then
+<code><a href="pf_promote_maybe.html">pf_promote_maybe()</a></code> (<code>refine</code>), <code><a href="pf_status.html">pf_status()</a></code>. Then, over the whole
+status frame: <code><a href="pf_screen_variants.html">pf_screen_variants()</a></code> (<code>variant_screen</code>),
+<code><a href="pf_sibling_guard.html">pf_sibling_guard()</a></code> (<code>sibling_guard</code>), <code><a href="pf_not_exempt_guard.html">pf_not_exempt_guard()</a></code>
+(<code>not_exempt_guard</code>), and propagation to grant rows. So the not-exempt
+guard sees the promote head's output: a <code>MAYBE</code> the head left alone can
+still go to <code>NO</code>, while one it promoted is now <code>YES</code> and is not touched.</p>
+    </div>
+    <div class="section level2">
+    <h2 id="the-refinement-frame">The refinement frame<a class="anchor" aria-label="anchor" href="#the-refinement-frame"></a></h2>
+
+
+<p><code>refine</code>'s <code>frame</code> is a <em>prior</em> run (an earlier <code>pf_link()</code> result). Its
+<code>YES</code> picks are the address anchors and funder lookups both refinements
+read, and they have to cover the whole file, which the batch in progress
+cannot provide. See <code><a href="pf_refine_config.html">pf_refine_config()</a></code>.</p>
     </div>
 
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

@@ -1,54 +1,31 @@
-<div id="main" class="col-md-9" role="main">
-
 # Validate a grant file
-
-<div class="ref-description section level2">
 
 Checks schema consistency, key uniqueness, deduplication status and
 column coverage, and reports what it finds rather than guessing at a
 repair.
 
-</div>
-
-<div class="section level2">
-
 ## Usage
-
-<div class="sourceCode">
 
 ``` r
 pf_validate_grants(grants, strict = FALSE, verbose = TRUE)
 ```
 
-</div>
-
-</div>
-
-<div class="section level2">
-
 ## Arguments
 
--   grants:
+- grants:
 
-    A grant frame, or a path passed to `pf_read_grants()`.
+  A grant frame, or a path passed to
+  [`pf_read_grants()`](https://nonprofit-open-data-collective.github.io/pfmatch/reference/pf_read_grants.md).
 
--   strict:
+- strict:
 
-    When `TRUE`, any FAIL raises an error instead of returning.
+  When `TRUE`, any FAIL raises an error instead of returning.
 
--   verbose:
+- verbose:
 
-    Print the report.
-
-</div>
-
-<div class="section level2">
+  Print the report.
 
 ## Value
 
 A `data.frame` of checks, one row per check, with columns `check`,
 `status` (`PASS` / `WARN` / `FAIL` / `INFO`) and `detail`, invisibly.
-
-</div>
-
-</div>

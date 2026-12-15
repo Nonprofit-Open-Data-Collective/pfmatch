@@ -1,19 +1,13 @@
-<div id="main" class="col-md-9" role="main">
-
 # Stage 4 — build the adjudication sheet
 
-<div class="ref-description section level2">
-
-Wraps `pf_bmf_context()`, `pf_candidate_frame()`, and optionally
-`pf_purpose_tiebreak()`. Produces the sheet a human or an LLM reviews.
-
-</div>
-
-<div class="section level2">
+Wraps
+[`pf_bmf_context()`](https://nonprofit-open-data-collective.github.io/pfmatch/reference/pf_bmf_context.md),
+[`pf_candidate_frame()`](https://nonprofit-open-data-collective.github.io/pfmatch/reference/pf_candidate_frame.md),
+and optionally
+[`pf_purpose_tiebreak()`](https://nonprofit-open-data-collective.github.io/pfmatch/reference/pf_purpose_tiebreak.md).
+Produces the sheet a human or an LLM reviews.
 
 ## Usage
-
-<div class="sourceCode">
 
 ``` r
 pf_adjudicate(
@@ -27,54 +21,44 @@ pf_adjudicate(
 )
 ```
 
-</div>
-
-</div>
-
-<div class="section level2">
-
 ## Arguments
 
--   x:
+- x:
 
-    A `pf_match` (from `pf_match_grants()`) or a `pf_linked` batch run.
+  A `pf_match` (from
+  [`pf_match_grants()`](https://nonprofit-open-data-collective.github.io/pfmatch/reference/pf_match_grants.md))
+  or a `pf_linked` batch run.
 
--   bmf:
+- bmf:
 
-    Processed BMF, for candidate and foundation context.
+  Processed BMF, for candidate and foundation context.
 
--   ids:
+- ids:
 
-    Grant ids to include. Defaults to every MAYBE.
+  Grant ids to include. Defaults to every MAYBE.
 
--   k:
+- k:
 
-    Candidates per grant.
+  Candidates per grant.
 
--   tiebreak:
+- tiebreak:
 
-    `FALSE`, `TRUE` for defaults, or a `pf_tiebreak_config()`.
+  `FALSE`, `TRUE` for defaults, or a
+  [`pf_tiebreak_config()`](https://nonprofit-open-data-collective.github.io/pfmatch/reference/pf_tiebreak_config.md).
 
--   org_text:
+- org_text:
 
-    Output of `pf_build_org_text()`; required when `tiebreak` is not
-    `FALSE`.
+  Output of
+  [`pf_build_org_text()`](https://nonprofit-open-data-collective.github.io/pfmatch/reference/pf_build_org_text.md);
+  required when `tiebreak` is not `FALSE`.
 
--   verbose:
+- verbose:
 
-    Print progress.
-
-</div>
-
-<div class="section level2">
+  Print progress.
 
 ## Value
 
 A candidate-level data frame, one row per (grant, candidate).
-
-</div>
-
-<div class="section level2">
 
 ## Details
 
@@ -82,7 +66,3 @@ The tiebreak is **off by default**. It gains 1 grant and loses 0 of the
 6 changes we can check against adjudicated truth, out of 75 it makes on
 a 5,000-grant run — real in direction, unestablished in magnitude. See
 `dev/PURPOSE-MATCH-FINDINGS.md` §10 before switching it on.
-
-</div>
-
-</div>

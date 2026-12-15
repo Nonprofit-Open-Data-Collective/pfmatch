@@ -22,6 +22,7 @@
     <li><a class="dropdown-item" href="../articles/clustering-by-address.html">Clustering recipients by address</a></li>
     <li><a class="dropdown-item" href="../articles/adjudicating-maybe.html">Adjudicating the MAYBE tier</a></li>
     <li><a class="dropdown-item" href="../articles/outside-the-bmf.html">What lives outside the BMF</a></li>
+    <li><a class="dropdown-item" href="../articles/identifying-people.html">Identifying people in the recipient list</a></li>
     <li><a class="dropdown-item" href="../articles/matching-dictionaries.html">Choosing a matching dictionary</a></li>
     <li><a class="dropdown-item" href="../articles/yes-tier-dictionary.html">Matching against your own YES tier</a></li>
   </ul></li>
@@ -59,7 +60,15 @@
 
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
-    <p>A single regular expression, matched case-insensitively.</p>
+    <p>A single regular expression, matched against an upper-cased name.</p>
+    </div>
+    <div class="section level2">
+    <h2 id="why-misc-is-spelled-out">Why <code>MISC</code> is spelled out<a class="anchor" aria-label="anchor" href="#why-misc-is-spelled-out"></a></h2>
+
+
+<p><code>^MISC</code> was the pattern until 2026-11-24, and it matched <code>MISCARRIAGE ABORTION HOTLINE</code> — a real organisation with an EIN, discarded as a pointer.
+<code>^MISC\\b</code> alone would fix that but drops <code>MISCELLEANOUS</code>, a filer's
+misspelling that is a genuine pointer, so both branches are needed.</p>
     </div>
 
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

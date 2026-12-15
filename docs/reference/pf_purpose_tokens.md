@@ -1,18 +1,8 @@
-<div id="main" class="col-md-9" role="main">
-
 # Tokenize purpose or organization text
-
-<div class="ref-description section level2">
 
 Tokenize purpose or organization text
 
-</div>
-
-<div class="section level2">
-
 ## Usage
-
-<div class="sourceCode">
 
 ``` r
 pf_purpose_tokens(
@@ -23,38 +13,25 @@ pf_purpose_tokens(
 )
 ```
 
-</div>
-
-</div>
-
-<div class="section level2">
-
 ## Arguments
 
--   x:
+- x:
 
-    Character vector.
+  Character vector.
 
--   unique_only:
+- unique_only:
 
-    Drop repeats within a document.
+  Drop repeats within a document.
 
--   stopwords:
+- stopwords:
 
-    Vocabulary to remove; defaults to `pf_purpose_stopwords()`.
+  Vocabulary to remove; defaults to
+  [`pf_purpose_stopwords()`](https://nonprofit-open-data-collective.github.io/pfmatch/reference/pf_purpose_stopwords.md).
 
--   min_nchar:
+- min_nchar:
 
-    Shortest token to keep.
-
-</div>
-
-<div class="section level2">
+  Shortest token to keep.
 
 ## Value
 
 A list of character vectors.
-
-</div>
-
-</div>

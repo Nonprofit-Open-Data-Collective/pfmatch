@@ -1,56 +1,32 @@
-<div id="main" class="col-md-9" role="main">
-
 # Parse the secondary-unit line into a comparable identifier
-
-<div class="ref-description section level2">
 
 Extracts the unit from a raw `PF_15_G_PAID_RECIP_ADDR_L2` value and
 returns it as `type` plus `id`, or `""` for both when the line does not
 hold a unit.
 
-</div>
-
-<div class="section level2">
-
 ## Usage
-
-<div class="sourceCode">
 
 ``` r
 pf_parse_unit(x, street = NULL)
 ```
 
-</div>
-
-</div>
-
-<div class="section level2">
-
 ## Arguments
 
--   x:
+- x:
 
-    Character vector of raw address line 2 values.
+  Character vector of raw address line 2 values.
 
--   street:
+- street:
 
-    Optional street line, same length as `x`. When it names a PO box, a
-    *bare* identifier in `x` is rejected: at a box address the digits on
-    line 2 are a box or account number, not a door.
-    `211 EMMET STREET SOUTH PO BOX` with `400891` on line 2 is the case.
-    A value carrying an explicit designator is still read as a unit.
-
-</div>
-
-<div class="section level2">
+  Optional street line, same length as `x`. When it names a PO box, a
+  *bare* identifier in `x` is rejected: at a box address the digits on
+  line 2 are a box or account number, not a door.
+  `211 EMMET STREET SOUTH PO BOX` with `400891` on line 2 is the case. A
+  value carrying an explicit designator is still read as a unit.
 
 ## Value
 
 A data frame with `type` and `id`, one row per input.
-
-</div>
-
-<div class="section level2">
 
 ## Details
 
@@ -67,18 +43,6 @@ compares equal to a room-level unit with the same `id`, since a filer
 writing `Suite 206` and one writing `206` at the same street mean the
 same door.
 
-</div>
-
-<div class="section level2">
-
 ## See also
 
-<div class="dont-index">
-
-`pf_unit_evidence()`
-
-</div>
-
-</div>
-
-</div>
+[`pf_unit_evidence()`](https://nonprofit-open-data-collective.github.io/pfmatch/reference/pf_unit_evidence.md)

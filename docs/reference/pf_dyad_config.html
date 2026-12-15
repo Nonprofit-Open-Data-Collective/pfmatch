@@ -22,6 +22,7 @@
     <li><a class="dropdown-item" href="../articles/clustering-by-address.html">Clustering recipients by address</a></li>
     <li><a class="dropdown-item" href="../articles/adjudicating-maybe.html">Adjudicating the MAYBE tier</a></li>
     <li><a class="dropdown-item" href="../articles/outside-the-bmf.html">What lives outside the BMF</a></li>
+    <li><a class="dropdown-item" href="../articles/identifying-people.html">Identifying people in the recipient list</a></li>
     <li><a class="dropdown-item" href="../articles/matching-dictionaries.html">Choosing a matching dictionary</a></li>
     <li><a class="dropdown-item" href="../articles/yes-tier-dictionary.html">Matching against your own YES tier</a></li>
   </ul></li>
@@ -88,6 +89,13 @@ drops are reported by <code><a href="pf_dyad_collapse.html">pf_dyad_collapse()</
 measurement but see <a href="pf_dyads.html">pf_dyads</a> for why it should not be shipped.</p></dd>
 
 
+<dt id="arg-policy">policy<a class="anchor" aria-label="anchor" href="#arg-policy"></a></dt>
+<dd><p>Which member to report when a dyad is collapsed: one of
+<code>"query"</code> (the default), <code>"operating"</code>, <code>"arm"</code> or <code>"top"</code>. See
+<em>Which member a policy reports</em> below for what each one does and what it
+costs.</p></dd>
+
+
 <dt id="arg-keep-soft-veto">keep_soft_veto<a class="anchor" aria-label="anchor" href="#arg-keep-soft-veto"></a></dt>
 <dd><p>Carry a soft veto from a merged-away member onto the
 surviving representative, so the grant stays in review. A soft veto is
@@ -104,6 +112,36 @@ them on a rule validated at 60% on 15 cases.</p></dd>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
     <p>A list.</p>
+    </div>
+    <div class="section level2">
+    <h2 id="which-member-a-policy-reports">Which member a policy reports<a class="anchor" aria-label="anchor" href="#which-member-a-policy-reports"></a></h2>
+
+
+<dl><dt><code>"query"</code></dt>
+<dd><p><strong>Default.</strong> Follow the grant record's own name: report
+the arm when the recorded recipient name carries a support marker, the
+operating entity when it does not. The funder wrote a name down, and it
+is evidence on <em>every</em> case rather than on the 15 that were adjudicated.</p></dd>
+
+<dt><code>"operating"</code></dt>
+<dd><p>Always the non-arm member. This was the previous
+default and it <strong>contradicts the source document on 134 of the 155</strong>
+collapsed grants whose recorded name carries a support marker (86%) –
+reporting <code>CRAIG HOSPITAL</code> for a grant written as <code>CRAIG HOSPITAL FOUNDATION</code>.</p></dd>
+
+<dt><code>"arm"</code></dt>
+<dd><p>Always the support arm. The mirror error: it reports an arm
+on 41% of grants whose recorded name has no marker at all.</p></dd>
+
+<dt><code>"top"</code></dt>
+<dd><p>Whatever the cascade ranked first. Promotes least, because
+it keeps the arm and inherits the <code>affiliate_suffix</code> soft veto – see
+<em>Why the policies differ</em>.</p></dd>
+
+
+</dl><p>On 15 adjudicated arm pairs the flat operating rule scored 60% against the
+cascade's 27%; that 60% has a 32-84% interval and is not settled.
+<code><a href="pf_arm_order.html">pf_arm_order()</a></code> implements the purpose-conditional alternative.</p>
     </div>
     <div class="section level2">
     <h2 id="why-the-policies-differ">Why the policies differ<a class="anchor" aria-label="anchor" href="#why-the-policies-differ"></a></h2>

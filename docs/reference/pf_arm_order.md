@@ -1,21 +1,11 @@
-<div id="main" class="col-md-9" role="main">
-
 # Order the members of an operating/arm cluster
-
-<div class="ref-description section level2">
 
 Returns the two EINs in best-guess order. The default policy is
 **operating entity first**, switching to the arm when the grant purpose
 names a restricted gift — a scholarship, an endowment, a capital
 campaign — because those are legally the arm's job.
 
-</div>
-
-<div class="section level2">
-
 ## Usage
-
-<div class="sourceCode">
 
 ``` r
 pf_arm_order(
@@ -26,42 +16,31 @@ pf_arm_order(
 )
 ```
 
-</div>
-
-</div>
-
-<div class="section level2">
-
 ## Arguments
 
--   cluster:
+- cluster:
 
-    Output of `pf_cluster_arms()`.
+  Output of
+  [`pf_cluster_arms()`](https://nonprofit-open-data-collective.github.io/pfmatch/reference/pf_cluster_arms.md).
 
--   purpose:
+- purpose:
 
-    Character vector of grant purposes, aligned to `cluster` rows.
+  Character vector of grant purposes, aligned to `cluster` rows.
 
--   policy:
+- policy:
 
-    `"purpose"` (default) or `"operating"` for the flat rule.
+  `"purpose"` (default) or `"operating"` for the flat rule.
 
--   sa_status:
+- sa_status:
 
-    Optional output of `pf_schedule_a_status()`. When given, any arm
-    ticking Schedule A line 5 is ordered first regardless of purpose.
-
-</div>
-
-<div class="section level2">
+  Optional output of
+  [`pf_schedule_a_status()`](https://nonprofit-open-data-collective.github.io/pfmatch/reference/pf_schedule_a_status.md).
+  When given, any arm ticking Schedule A line 5 is ordered first
+  regardless of purpose.
 
 ## Value
 
 `cluster` with `first_ein`, `second_ein` and `order_reason` added.
-
-</div>
-
-<div class="section level2">
 
 ## What is and is not established
 
@@ -75,7 +54,3 @@ is a large improvement. The 60-versus-67 gap is one case wide and
 settles nothing — only one adjudicated case had a restricted-gift
 purpose. Do not read the conditional rule as validated; it is the
 hypothesis a larger labelling round should test.
-
-</div>
-
-</div>

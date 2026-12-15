@@ -1,5 +1,3 @@
-<div id="main" class="col-md-9" role="main">
-
 # What lives outside the BMF
 
 An automated cascade either finds a grant recipient in the IRS Business
@@ -17,8 +15,6 @@ like `SEE SCHEDULE ATTACHED`. Only 33 are organisations the file should
 list and the cascade missed. The honest floor — real bodies with no
 exemption of their own — is 6.
 
-<div class="section level2">
-
 ## The tier this is about
 
 | status | identities | share of 4,903 | meaning                               |
@@ -28,40 +24,34 @@ exemption of their own — is 6.
 | NO     |        845 | 17.23%         | nothing surfaced, or all of it vetoed |
 | OOS    |         35 | 0.71%          | flagged out of sample before matching |
 
-<div class="section level3">
-
 ### 845, not 725
 
-The published baseline reports **725** NO. `pf_status()` reports
-**845**, and the gap is the interesting part.
+The published baseline reports **725** NO.
+[`pf_status()`](https://nonprofit-open-data-collective.github.io/pfmatch/reference/pf_status.md)
+reports **845**, and the gap is the interesting part.
 
-| shape                                       | identities | in the baseline’s denominator |
-|:--------------------------------------------|-----------:|:------------------------------|
-| retrieved something, scored below the floor |        725 | yes                           |
-| no blocking pass produced any pair at all   |        120 | **no**                        |
+| shape | identities | in the baseline’s denominator |
+|:---|---:|:---|
+| retrieved something, scored below the floor | 725 | yes |
+| no blocking pass produced any pair at all | 120 | **no** |
 
-`pf_status()` runs over every identity in the file. The tiered result
-runs only over identities that got at least one scored candidate. 120
-in-scope identities never reached the result frame because no blocking
-pass produced any pair at all — and so the baseline’s denominator of
-4,748 **excludes the cases retrieval failed on hardest**.
+[`pf_status()`](https://nonprofit-open-data-collective.github.io/pfmatch/reference/pf_status.md)
+runs over every identity in the file. The tiered result runs only over
+identities that got at least one scored candidate. 120 in-scope
+identities never reached the result frame because no blocking pass
+produced any pair at all — and so the baseline’s denominator of 4,748
+**excludes the cases retrieval failed on hardest**.
 
-| denominator  |    n | what                                            | YES alone  |
-|:-------------|-----:|:------------------------------------------------|:-----------|
-| result frame | 4748 | identities with at least one scored candidate   | 62.74%     |
-| in scope     | 4868 | every identity the cascade should have resolved | **61.20%** |
-| whole file   | 4903 | every identity in the population file           | 60.76%     |
+| denominator | n | what | YES alone |
+|:---|---:|:---|:---|
+| result frame | 4748 | identities with at least one scored candidate | 62.74% |
+| in scope | 4868 | every identity the cascade should have resolved | **61.20%** |
+| whole file | 4903 | every identity in the population file | 60.76% |
 
 On the in-scope denominator the same run is 61.20%, not 62.74%. That is
 not a defect in the arm; it is a statement about which figure answers
 which question. A match rate cannot drop the grants its retrieval step
 never reached. Everything below is reported against 4,868.
-
-</div>
-
-</div>
-
-<div class="section level2">
 
 ## Why there is no *no-search* arm
 
@@ -81,8 +71,6 @@ strategy was benchmarked because none applied. That was two claims in
 one sentence and only the first holds. A cheaper *model* with search
 applies perfectly well; it had simply not been run.
 
-<div class="section level3">
-
 ### It was run, and it reproduces the findings
 
 Haiku 5.5 on the same 100 cases, through the same case renderer and the
@@ -91,8 +79,8 @@ the two arms cannot drift apart in anything but the model.
 
 | arm       | recoverable | share | ci               | token cost / 100 | searches |
 |:----------|:------------|:------|:-----------------|:-----------------|:---------|
-| Opus 5.5  | 33 of 91    | 36.3% | \[27.1%, 46.5%\] | $6.69            | 319      |
-| Haiku 5.5 | 30 of 91    | 33.0% | \[24.2%, 43.1%\] | **$1.31**        | 436      |
+| Opus 5.5  | 33 of 91    | 36.3% | \[27.1%, 46.5%\] | \$6.69           | 319      |
+| Haiku 5.5 | 30 of 91    | 33.0% | \[24.2%, 43.1%\] | **\$1.31**       | 436      |
 
 The overlap is near-total: **30 found by both arms, 3 by Opus only, none
 by Haiku only.** All three Opus-only cases are `SALVATION ARMY`, where
@@ -121,21 +109,17 @@ is worth more than either run alone.
 
 So the breakdowns below do not rest on the expensive model.
 
-</div>
-
-<div class="section level3">
-
 ### The saving is 5x, not 40x
 
-Haiku 5.5 lists at $0.10/$0.50 per MTok against Opus 5.5’s $4/$20, which
-invites an expectation of a 40-fold saving. The measured ratio is
+Haiku 5.5 lists at \$0.10/\$0.50 per MTok against Opus 5.5’s \$4/\$20,
+which invites an expectation of a 40-fold saving. The measured ratio is
 **5.1x**, for two reasons that only show up once the run is instrumented
 for them.
 
-Haiku prices a request by its *whole prompt*, stepping to $0.50/$2.50
+Haiku prices a request by its *whole prompt*, stepping to \$0.50/\$2.50
 above 100K tokens, and **22 of the 100 cases crossed that step** — which
 is what a web-search turn does. Banking the run’s totals against the
-cheap rate would have reported about $0.46 and understated by nearly
+cheap rate would have reported about \$0.46 and understated by nearly
 three times. Second, the cheap arm ran **37% more searches**, and
 searches are billed per use and are in neither figure.
 
@@ -143,16 +127,16 @@ And once those per-use searches are counted, the 5.1x does not survive
 multiplication either. Projected over the whole tier
 (`dev/adjudicate-18-layer-costs.R`):
 
-| arm                | tokens  | searches  | search bill | total       |
-|:-------------------|:--------|:----------|:------------|:------------|
-| Haiku 5.5 + search | $10,420 | 3,499,795 | $34,998     | **$45,418** |
-| Opus 5.5 + search  | $53,213 | 2,545,306 | $25,453     | **$78,666** |
+| arm                | tokens   | searches  | search bill | total        |
+|:-------------------|:---------|:----------|:------------|:-------------|
+| Haiku 5.5 + search | \$10,420 | 3,499,795 | \$34,998    | **\$45,418** |
+| Opus 5.5 + search  | \$53,213 | 2,545,306 | \$25,453    | **\$78,666** |
 
 Search is **77% of the cheap arm’s bill and 32% of the expensive
 one’s**, because the cheap arm ran more of them. On the full invoice the
 expensive model costs **1.73x**, not 5.1x, and over the tier the model
-choice is worth about $33,000 against a search budget worth about
-$35,000.
+choice is worth about \$33,000 against a search budget worth about
+\$35,000.
 
 So the cost lever on this tier is `max_uses`, not the model. The cheap
 model is still the one to use — 33.0% against 36.3% recovered, and the
@@ -162,12 +146,6 @@ that shrinks by a factor of three when the bill is added up.
 `dev/DEVELOPMENT-PLAN.md` §“Phase 4b” works through the layer choice for
 both tiers.
 
-</div>
-
-</div>
-
-<div class="section level2">
-
 ## What a reviewer is given
 
 The filed record — name, street, city, state, ZIP, stated purpose,
@@ -175,10 +153,10 @@ amount, tax year, and the foundation’s own recipient-status text, all
 uncontrolled filer free text. The filing foundation, as context. And
 then one of two things:
 
--   **no candidate retrieved** (12 of the 100 cases): nothing to show,
-    the reviewer works from the filed record alone
--   **the rejected near-misses, with their scores** (88 cases): the
-    records the cascade found and declined
+- **no candidate retrieved** (12 of the 100 cases): nothing to show, the
+  reviewer works from the filed record alone
+- **the rejected near-misses, with their scores** (88 cases): the
+  records the cascade found and declined
 
 The near-misses are shown deliberately. In the prior hand audit the
 correct record had *already been offered* in most recoverable cases, so
@@ -195,10 +173,6 @@ As it happened, **all 34 EINs in the estimation stratum were web-sourced
 and none was read off a candidate row**, so the guard had nothing to
 exclude. That was not guaranteed; it is why it was built.
 
-</div>
-
-<div class="section level2">
-
 ## How much of the tier is recoverable
 
 |                                  | n            | share     | 95% Wilson       |
@@ -206,7 +180,7 @@ exclude. That was not guaranteed; it is why it was built.
 | an EIN was established at all    | 34 of 91     | 37.4%     |                  |
 | and that EIN is in the reference | **33 of 91** | **36.3%** | \[27.1%, 46.5%\] |
 
-That projects to **\~306 of the 845** NO identities, \[229, 393\].
+That projects to **~306 of the 845** NO identities, \[229, 393\].
 
 “Recoverable” here means: the investigation established an EIN from an
 outside source, and that EIN is in the reference. It is a mechanical
@@ -214,8 +188,6 @@ set-membership test — the model never saw the reference and was told so.
 It is **not** a verified match: an EIN can be in the reference and still
 belong to the wrong organisation. The head-to-head below is the only
 check on that.
-
-<div class="section level3">
 
 ### Is the right EIN already in the reference?
 
@@ -237,12 +209,6 @@ earlier audit found 21 of 21 on a narrower population; this confirms it
 on the production tier at nearly double the n. Widening the reference
 will not shrink this residual, because the reference already contains
 it.
-
-</div>
-
-</div>
-
-<div class="section level2">
 
 ## Why the cascade missed them
 
@@ -301,10 +267,6 @@ forced through: loosening there buys wrong EINs.
 The two call for opposite fixes, which is why reporting them as one
 “name resolution” number would be useless.
 
-</div>
-
-<div class="section level2">
-
 ## The one failure no reviewer can fix, and the cheapest fix in the package
 
 Pursuing those three cases turned out to answer a larger question than
@@ -314,15 +276,13 @@ the one it was asked.
 present — present in the block the cheapest pass in the whole cascade
 already looks at:
 
-| filed name              | the reference row, at the filed ZIP5                       | similarity |
-|:------------------------|:-----------------------------------------------------------|:-----------|
-| `THE WESMINSTER SCHOOL` | `THE WESTMINSTER SCHOOLS` 58-0566206, ATLANTA GA 30327     | 0.941      |
-| `COCORDIA UNIVERSITY`   | `CONCORDIA UNIVERSITY` 39-0833608, Mequon WI 53097         | 0.924      |
-| `THE PASSONISTS`        | `PASSIONIST MISSIONARIES INC` 22-2092362, JAMAICA NY 11432 | 0.857      |
+| filed name | the reference row, at the filed ZIP5 | similarity |
+|:---|:---|:---|
+| `THE WESMINSTER SCHOOL` | `THE WESTMINSTER SCHOOLS` 58-0566206, ATLANTA GA 30327 | 0.941 |
+| `COCORDIA UNIVERSITY` | `CONCORDIA UNIVERSITY` 39-0833608, Mequon WI 53097 | 0.924 |
+| `THE PASSONISTS` | `PASSIONIST MISSIONARIES INC` 22-2092362, JAMAICA NY 11432 | 0.857 |
 
 Pass A1 blocks on name plus ZIP5 and misses each of them by one letter.
-
-<div class="section level3">
 
 ### Why no adjudication pass can help, at any price
 
@@ -337,21 +297,19 @@ Both search arms did recover them, because search goes outside the
 packet. But paying a model to search the web for a missing letter is an
 expensive answer to a question string distance answers for nothing.
 
-</div>
-
-<div class="section level3">
-
 ### Jaro-Winkler inside a ZIP5 block
 
-`pf_fuzzy_candidates()` scores the filed `name_key` against the
-reference rows sharing its ZIP5, falling back to city plus state where
-that block is empty, and emits the best few above a cutoff. Blocking
-first is what makes it free: the pools are small — median 505 reference
-rows on this sample, largest 2,930 — and one pool takes microseconds
-against the 223,151 candidates pass B2 generates on 5,000 grants.
+[`pf_fuzzy_candidates()`](https://nonprofit-open-data-collective.github.io/pfmatch/reference/pf_fuzzy_candidates.md)
+scores the filed `name_key` against the reference rows sharing its ZIP5,
+falling back to city plus state where that block is empty, and emits the
+best few above a cutoff. Blocking first is what makes it free: the pools
+are small — median 505 reference rows on this sample, largest 2,930 —
+and one pool takes microseconds against the 223,151 candidates pass B2
+generates on 5,000 grants.
 
-It does not reimplement any decision. `npmatch::np_block()` returns
-nothing but a frame of row indices, which `np_compare()` accepts
+It does not reimplement any decision.
+[`npmatch::np_block()`](https://nonprofit-open-data-collective.github.io/npmatch/reference/np_block.html)
+returns nothing but a frame of row indices, which `np_compare()` accepts
 directly, so the pairs go through the same comparator, selector and
 tiering as every exact pass and a fuzzy pair clears the same bar.
 
@@ -373,20 +331,16 @@ So lowering the cutoff moves that case from “never retrieved” to
 reviewer and countable in the diagnostics — but it is not a recovery,
 and no cutoff makes it one.
 
-</div>
-
-<div class="section level3">
-
 ### The cutoff is set from the collision, not from the recall
 
 Scoring all 91 cases against their ZIP5 pools gives both halves of the
 trade-off at once:
 
-| cutoff             | recovered of the 33 the BMF holds | false offers in the 57 it does not | margin to the nearest personal name |
-|:-------------------|:----------------------------------|:-----------------------------------|:------------------------------------|
-| 0.95               | 3                                 | 0                                  | 0.096                               |
-| **0.90** (default) | **6**                             | **0**                              | **0.046**                           |
-| 0.85               | 11                                | 0                                  | **-0.004**                          |
+| cutoff | recovered of the 33 the BMF holds | false offers in the 57 it does not | margin to the nearest personal name |
+|:---|:---|:---|:---|
+| 0.95 | 3 | 0 | 0.096 |
+| **0.90** (default) | **6** | **0** | **0.046** |
+| 0.85 | 11 | 0 | **-0.004** |
 
 The default is **0.90**, and the reason is the right-hand column rather
 than the left. The highest similarity any individual’s name reaches is
@@ -432,10 +386,6 @@ The zero in that column is the filter working, not an absence of
 near-collisions, which is one more reason the pass does its own
 filtering rather than trusting a threshold.
 
-</div>
-
-<div class="section level3">
-
 ### What it is not limited to
 
 It runs on the **residual**, which is every identity that has not
@@ -448,13 +398,10 @@ holds.
 
 The YES set is protected by construction rather than by a threshold — an
 identity that has cleared is not in the residual, no pair is added to
-it, and its selection cannot move. `pf_fuzzy_recover()` asserts that
-instead of trusting it, and `dev/adjudicate-16-fuzzy-regress.R`
-re-checks it independently.
-
-</div>
-
-<div class="section level3">
+it, and its selection cannot move.
+[`pf_fuzzy_recover()`](https://nonprofit-open-data-collective.github.io/pfmatch/reference/pf_fuzzy_recover.md)
+asserts that instead of trusting it, and
+`dev/adjudicate-16-fuzzy-regress.R` re-checks it independently.
 
 ### What it does to a full run
 
@@ -462,11 +409,11 @@ These 91 cases cannot say what the pass does to everything else, because
 it was designed on them. The regression runs the production
 configuration end to end over all 4,868 in-scope identities:
 
-| cutoff             | fuzzy pairs | identities to YES | of which had no candidate before | YES identities broken |
-|:-------------------|:------------|:------------------|:---------------------------------|:----------------------|
-| 0.95               | 2,150       | 7                 | 1                                | **0**                 |
-| **0.90** (default) | **2,650**   | **24**            | **3**                            | **0**                 |
-| 0.85               | 3,755       | 25                | 3                                | **0**                 |
+| cutoff | fuzzy pairs | identities to YES | of which had no candidate before | YES identities broken |
+|:---|:---|:---|:---|:---|
+| 0.95 | 2,150 | 7 | 1 | **0** |
+| **0.90** (default) | **2,650** | **24** | **3** | **0** |
+| 0.85 | 3,755 | 25 | 3 | **0** |
 
 **+0.49 points** of clear rate at the default, for about 9% of the match
 time it supplements — and no identity that had cleared YES moved at any
@@ -485,16 +432,12 @@ invisible in a clear-rate delta.
 > That run uses the matchdb `active-observed` tier (6.67M rows), not the
 > augmented reference the rest of this article is measured on (3.88M).
 > Every cached bundle predates an npmatch reinstall and
-> `pf_check_reference()` correctly refuses them, so the reference was
-> rebuilt from the current default tier rather than silently matching
-> against stale keys. Its tier counts are therefore **not** comparable
-> to the 62.74% quoted elsewhere here; what they measure is what the
-> pass does to a full run on the reference the pipeline now uses by
-> default.
-
-</div>
-
-<div class="section level3">
+> [`pf_check_reference()`](https://nonprofit-open-data-collective.github.io/pfmatch/reference/pf_check_reference.md)
+> correctly refuses them, so the reference was rebuilt from the current
+> default tier rather than silently matching against stale keys. Its
+> tier counts are therefore **not** comparable to the 62.74% quoted
+> elsewhere here; what they measure is what the pass does to a full run
+> on the reference the pipeline now uses by default.
 
 ### The one case that argues against it
 
@@ -512,10 +455,6 @@ having guessed. One contradiction out of three is not a rate, but it is
 the right shape of warning, and it wants checking by hand before the
 pass is leaned on at scale.
 
-</div>
-
-<div class="section level3">
-
 ### What it does not replace
 
 It reaches 3 of the 33 — the typo class, and nothing else. The other 30
@@ -525,37 +464,29 @@ under any character metric and no cutoff helps. Those still need a
 reviewer or a model with search. What the pass removes is the subset
 that never needed either.
 
-</div>
-
-</div>
-
-<div class="section level2">
-
 ## What lives outside the BMF, and why
 
-| entity_class       |   n | share | \~of 845 |
-|:-------------------|----:|:------|---------:|
-| INDIVIDUAL         |  39 | 42.9% |      362 |
-| NONPROFIT          |  27 | 29.7% |      251 |
-| FOREIGN            |   5 | 5.5%  |       46 |
-| GOVERNMENT         |   5 | 5.5%  |       46 |
-| GROUP_SUBORDINATE  |   5 | 5.5%  |       46 |
-| AGGREGATE          |   3 | 3.3%  |       28 |
-| CHURCH             |   3 | 3.3%  |       28 |
-| PROGRAM_OR_EVENT   |   2 | 2.2%  |       19 |
-| FISCALLY_SPONSORED |   1 | 1.1%  |        9 |
-| FOR_PROFIT         |   1 | 1.1%  |        9 |
+| entity_class       |   n | share | ~of 845 |
+|:-------------------|----:|:------|--------:|
+| INDIVIDUAL         |  39 | 42.9% |     362 |
+| NONPROFIT          |  27 | 29.7% |     251 |
+| FOREIGN            |   5 | 5.5%  |      46 |
+| GOVERNMENT         |   5 | 5.5%  |      46 |
+| GROUP_SUBORDINATE  |   5 | 5.5%  |      46 |
+| AGGREGATE          |   3 | 3.3%  |      28 |
+| CHURCH             |   3 | 3.3%  |      28 |
+| PROGRAM_OR_EVENT   |   2 | 2.2%  |      19 |
+| FISCALLY_SPONSORED |   1 | 1.1%  |       9 |
+| FOR_PROFIT         |   1 | 1.1%  |       9 |
 
 Rolled up by whether a record should exist at all:
 
-|                                             | n        | share     | 95% Wilson       |
-|:--------------------------------------------|:---------|:----------|:-----------------|
+|  | n | share | 95% Wilson |
+|:---|:---|:---|:---|
 | not an organisation the BMF could ever hold | 53 of 91 | **58.2%** | \[48.0%, 67.8%\] |
-| a real body the BMF should list             | 33 of 91 | **36.3%** | \[27.1%, 46.5%\] |
-| a real body with no exemption of its own    | 6 of 91  | 6.6%      | \[3.1%, 13.6%\]  |
-| could not be identified at all              | 0 of 91  | 0.0%      |                  |
-
-<div class="section level3">
+| a real body the BMF should list | 33 of 91 | **36.3%** | \[27.1%, 46.5%\] |
+| a real body with no exemption of its own | 6 of 91 | 6.6% | \[3.1%, 13.6%\] |
+| could not be identified at all | 0 of 91 | 0.0% |  |
 
 ### Not an organisation (58.2%)
 
@@ -585,9 +516,14 @@ not organisations at all are affirmatively coded `public_charity` by the
 filed status field, which is why that field cannot be trusted on its
 own.
 
-</div>
-
-<div class="section level3">
+> **Acted on, 2026-11-24.** The given-name list did not get longer; it
+> was removed. `looks_personal` now scores the name with
+> [`peopleparser::classify_names()`](https://nonprofit-open-data-collective.github.io/peopleparser/reference/classify_names.html)
+> and flags it below an `org_score` of 0.05. Measured against the filed
+> status on 100,000 grants, recall on declared individuals goes from
+> 30.7% to 73.7% while the flag rate on declared public charities falls
+> from 0.9% to 0.4%. The table above records the old rule, and the
+> figures either side of it were computed under it.
 
 ### A real body with no exemption of its own (6.6%)
 
@@ -600,20 +536,12 @@ matching recovers these.
 At 6.6% this is **much smaller** than the prior audit’s 12-in-100
 estimate for the same category. The floor is a few percent, not a tenth.
 
-</div>
-
-<div class="section level3">
-
 ### Could not be identified at all (0%)
 
 Search identified something in every one of the 91 cases. The prior
 audit, which searched 46 of its 67 adjudicated cases, had 10 “no such
 organisation traceable”. With search applied to every case that category
 disappears.
-
-</div>
-
-<div class="section level3">
 
 ### Why `entity_class` and `bmf_expectation` are separate fields
 
@@ -626,12 +554,6 @@ Collapsing “what the entity is” into “should a record exist” would have
 scored that case wrong whichever way it collapsed. A Scout troop is a
 subordinate and is not listed; a Salvation Army area command is a
 subordinate and is. They are different questions.
-
-</div>
-
-</div>
-
-<div class="section level2">
 
 ## Does a human agree?
 
@@ -660,8 +582,6 @@ the human’s “geography unclear” verdict to *recoverable*. All three are
 churches. Dropping that hedge gives 87.5% and kappa 0.795 — the figure
 above keeps the conservative reading.
 
-<div class="section level3">
-
 ### The one class they diverge on is the reassuring part
 
 37.5% on “could not be identified” looks alarming until the cases are
@@ -685,10 +605,6 @@ arm](https://nonprofit-open-data-collective.github.io/pfmatch/articles/adjudicat
 showed, where confidence rose while accuracy fell. Here confidence is
 worth routing on.
 
-</div>
-
-<div class="section level3">
-
 ### On the EIN itself, which needs no vocabulary mapping
 
 Both sides name an EIN on 24 cases and give **the same nine digits on 23
@@ -705,10 +621,6 @@ The human named one where the model declined:
 called it government, and that EIN is the one human EIN *not* in the
 reference. The model was right to refuse it.
 
-</div>
-
-<div class="section level3">
-
 ### Both sides land in the same place
 
 |       | recoverable, of the same 63 |
@@ -723,12 +635,6 @@ reference. The model was right to refuse it.
 
 Neither side found a single genuine coverage gap.
 
-</div>
-
-</div>
-
-<div class="section level2">
-
 ## Where that leaves the match rate
 
 | numerator                          | on 4,868 in scope |
@@ -739,7 +645,7 @@ Neither side found a single genuine coverage gap.
 | YES + cleared MAYBE + recovered NO | **83.40%**        |
 
 Recovering the NO tier is worth **+6.29 points**. But dropping the
-payees that are not organisations the file could ever hold — \~492
+payees that are not organisations the file could ever hold — ~492
 identities, taking the denominator from 4,868 to 4,376 — moves YES alone
 from 61.20% to **68.08%**, a gain of **+6.88 points**, while matching
 precisely nothing.
@@ -749,47 +655,39 @@ two is a matching improvement; the other is a statement about which
 grants were ever answerable. Both should be reported, and neither should
 be quietly folded into a headline.
 
-</div>
-
-<div class="section level2">
-
 ## What this does not establish
 
--   **Recoverability is not accuracy.** 36.3% of the tier has an EIN
-    that exists in the reference. Whether it is the *correct* EIN rests
-    on the head-to-head above and on the model’s own confidence, not on
-    the set-membership test.
--   **The taxonomy is a model’s judgement.** The mechanical parts — is
-    the EIN in the reference, was it ever offered, what did it score —
-    are not. The split between them is deliberate and the two should not
-    be quoted with equal confidence.
--   **One adjudicator on each side.** The human labels come from a
-    single pass with no blind second review, and the model ran once at
-    one effort level. Neither is a consensus.
--   **`UNCERTAIN` was barely used.** One case of 100. A reviewer that
-    almost never declines is either very well calibrated or is resolving
-    ambiguity it should be surfacing; 100 cases cannot separate those.
--   **The 120 never-scored identities are 12 cases in this sample.**
-    Their composition is reported with everything else, but a 12-case
-    subset supports no claim of its own.
--   **Search cost is not in the token figure.** $0.0669 per case in
-    tokens for Opus and $0.0131 for Haiku, plus 3.2 and 4.4 web searches
-    per case billed separately. No ratio to the MAYBE arms is quoted:
-    those were computed on that experiment’s own runs, some logged
-    before the cache-write accounting was corrected.
--   **Two models agreeing is not two models being right.** The arms
-    match on 31 of 31 EINs and on the single reference absence, which is
-    evidence against independent error, not against *shared* error. Both
-    were given the same instructions and both read the same web.
--   **The misspelling class is three cases.** The fix below is validated
-    on 3 of 91, and what carries it is the mechanism — every blocking
-    pass is exact equality — not the sample size. Its 0.90 cutoff is set
-    from 91 cases and 38 personal names, which is enough to see the
-    collision and not enough to price it precisely.
-
-</div>
-
-<div class="section level2">
+- **Recoverability is not accuracy.** 36.3% of the tier has an EIN that
+  exists in the reference. Whether it is the *correct* EIN rests on the
+  head-to-head above and on the model’s own confidence, not on the
+  set-membership test.
+- **The taxonomy is a model’s judgement.** The mechanical parts — is the
+  EIN in the reference, was it ever offered, what did it score — are
+  not. The split between them is deliberate and the two should not be
+  quoted with equal confidence.
+- **One adjudicator on each side.** The human labels come from a single
+  pass with no blind second review, and the model ran once at one effort
+  level. Neither is a consensus.
+- **`UNCERTAIN` was barely used.** One case of 100. A reviewer that
+  almost never declines is either very well calibrated or is resolving
+  ambiguity it should be surfacing; 100 cases cannot separate those.
+- **The 120 never-scored identities are 12 cases in this sample.** Their
+  composition is reported with everything else, but a 12-case subset
+  supports no claim of its own.
+- **Search cost is not in the token figure.** \$0.0669 per case in
+  tokens for Opus and \$0.0131 for Haiku, plus 3.2 and 4.4 web searches
+  per case billed separately. No ratio to the MAYBE arms is quoted:
+  those were computed on that experiment’s own runs, some logged before
+  the cache-write accounting was corrected.
+- **Two models agreeing is not two models being right.** The arms match
+  on 31 of 31 EINs and on the single reference absence, which is
+  evidence against independent error, not against *shared* error. Both
+  were given the same instructions and both read the same web.
+- **The misspelling class is three cases.** The fix below is validated
+  on 3 of 91, and what carries it is the mechanism — every blocking pass
+  is exact equality — not the sample size. Its 0.90 cutoff is set from
+  91 cases and 38 personal names, which is enough to see the collision
+  and not enough to price it precisely.
 
 ## Reproducing
 
@@ -819,7 +717,3 @@ collected verdicts keyed to different case text.
 Design, full read-out and the taxonomy definitions are in
 `dev/NO-TIER-EXPERIMENT.md`; the reviewer’s instructions are
 `dev/LLM-NO-INSTRUCTIONS.md`.
-
-</div>
-
-</div>

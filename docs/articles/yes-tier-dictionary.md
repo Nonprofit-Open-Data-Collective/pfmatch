@@ -1,5 +1,3 @@
-<div id="main" class="col-md-9" role="main">
-
 # Matching against your own YES tier
 
 A completed run has resolved hundreds of thousands of grants. The
@@ -14,19 +12,18 @@ contain. This article covers what the mechanism is, where in the
 workflow it runs, what it is worth, and what its measured precision is –
 which, for half the recoveries, is still unknown.
 
-`vignette("matching-dictionaries")` puts this pass beside the
-alternatives it competes with – the active BMF, the augmented BMF, and
-matchdb’s published tiers – and is the article to read when choosing
-*which* database to run against. This one is about the YES tier alone.
-
-<div class="section level2">
+[`vignette("matching-dictionaries")`](https://nonprofit-open-data-collective.github.io/pfmatch/articles/matching-dictionaries.md)
+puts this pass beside the alternatives it competes with – the active
+BMF, the augmented BMF, and matchdb’s published tiers – and is the
+article to read when choosing *which* database to run against. This one
+is about the YES tier alone.
 
 ## 1. Two things the question could mean
 
-| reading                              | keyed on                                                   | built by                                   | verdict                                                |
-|:-------------------------------------|:-----------------------------------------------------------|:-------------------------------------------|:-------------------------------------------------------|
-| The BMF rows of the EINs you cleared | the BMF’s registered legal name and mailing address        | subsetting the production reference bundle | a diagnostic: it can only remove competitors           |
-| The grant renderings you cleared     | the recipient name and address **as the filer wrote them** | `pf_grant_dictionary()`                    | the one that ships: it adds keys the BMF does not have |
+| reading | keyed on | built by | verdict |
+|:---|:---|:---|:---|
+| The BMF rows of the EINs you cleared | the BMF’s registered legal name and mailing address | subsetting the production reference bundle | a diagnostic: it can only remove competitors |
+| The grant renderings you cleared | the recipient name and address **as the filer wrote them** | [`pf_grant_dictionary()`](https://nonprofit-open-data-collective.github.io/pfmatch/reference/pf_grant_dictionary.md) | the one that ships: it adds keys the BMF does not have |
 
 Both were measured, and the difference between them is the whole result.
 The first can only ever *remove competitors* – every row in it is
@@ -42,10 +39,6 @@ A note on the word *tier*, which this project overloads. A **match
 tier** is YES / MAYBE / NO, the cascade’s verdict on one grant. A
 **matchdb tier** is a published, pre-compiled reference. “The YES tier
 as a dictionary” means the first kind.
-
-</div>
-
-<div class="section level2">
 
 ## 2. The subset reference, and what a subset can do
 
@@ -64,6 +57,7 @@ Re-matching the benchmark’s own 4,748 in-scope rows against it:
 | NO (725)       | 565          | 2     | 3     | 155 |
 
 Full-reference tier (rows) against mini-reference tier (columns)
+{.table}
 
 **The result worth having is 35 MAYBE to YES**, and in 17 of them
 (48.6%) the subset clears to the same EIN the full reference already
@@ -86,18 +80,18 @@ name frequencies and candidate sets, not just the candidate pool.
 **Running it over fresh grants measures coverage, not accuracy.** 50,000
 fresh grant rows against the same 9,253-row subset:
 
-|                                                    |                            |
-|:---------------------------------------------------|:---------------------------|
-| fresh grant rows matched                           | 50,000                     |
-| identities                                         | 40,977                     |
-| YES                                                | 1,546 (3.77%)              |
-| MAYBE                                              | 734 (1.79%)                |
-| NO                                                 | 38,697 (94.44%)            |
-| time                                               | 6.2 min (0.009 s/identity) |
-| precision control: 400 mini-YES re-matched in full |                            |
-| … full reference also YES, same EIN                | 352 (88.0%)                |
-| … full reference clears a different EIN            | 16                         |
-| … full reference does not clear at all             | 32                         |
+|  |  |
+|:---|:---|
+| fresh grant rows matched | 50,000 |
+| identities | 40,977 |
+| YES | 1,546 (3.77%) |
+| MAYBE | 734 (1.79%) |
+| NO | 38,697 (94.44%) |
+| time | 6.2 min (0.009 s/identity) |
+| precision control: 400 mini-YES re-matched in full |  |
+| … full reference also YES, same EIN | 352 (88.0%) |
+| … full reference clears a different EIN | 16 |
+| … full reference does not clear at all | 32 |
 
 So 3.77% of fresh identities go to one of these 2,813 organisations –
 about 29x enrichment over uniform, since 2,813 is 0.13% of roughly 2.19M
@@ -111,10 +105,6 @@ organisations already resolved, not new organisations**. A subset
 reference cannot discover an EIN it does not contain. The finding worth
 keeping is the 17 competition-blocked cases, and the way to pursue those
 is the reference-side duplicate work, not a bigger batch.
-
-</div>
-
-<div class="section level2">
 
 ## 3. The mechanism that ships: a grant-side dictionary
 
@@ -155,28 +145,23 @@ grant rendering against similarity to the BMF name:
 | USO       | 0.789         | 0.000 |
 | THE ARC   | 0.927         | 0.423 |
 
-<div class="section level3">
-
 ### The key must include the address
 
 Keying on the name alone does not work, and the margin is not close:
 
-| key              | distinct keys | carrying \>1 EIN | worst                           |
-|:-----------------|:--------------|:-----------------|:--------------------------------|
-| bare name key    | 63,310        | 727 (1.15%)      | `HABITAT FOR HUMANITY`, 39 EINs |
-| (name key, ZIP5) | 66,425        | 0 (0.00%)        | none                            |
+| key | distinct keys | carrying \>1 EIN | worst |
+|:---|:---|:---|:---|
+| bare name key | 63,310 | 727 (1.15%) | `HABITAT FOR HUMANITY`, 39 EINs |
+| (name key, ZIP5) | 66,425 | 0 (0.00%) | none |
 
 `RONALD MCDONALD HOUSE` carries 31 EINs on a bare name key and
 `BIG BROTHERS BIG SISTERS` 29. Adding ZIP5 takes the ambiguity to zero.
-`pf_grant_dictionary()` still drops any `(name_key, zip5)` that resolves
-to more than one EIN rather than guessing, and reports the count in the
-`ambiguous_dropped` attribute – real data never trips it, but a silent
-collision there would attach one organisation’s EIN to another’s grants,
-which is the one failure this must not have.
-
-</div>
-
-<div class="section level3">
+[`pf_grant_dictionary()`](https://nonprofit-open-data-collective.github.io/pfmatch/reference/pf_grant_dictionary.md)
+still drops any `(name_key, zip5)` that resolves to more than one EIN
+rather than guessing, and reports the count in the `ambiguous_dropped`
+attribute – real data never trips it, but a silent collision there would
+attach one organisation’s EIN to another’s grants, which is the one
+failure this must not have.
 
 ### What it costs to build
 
@@ -195,17 +180,12 @@ full scale the pass is roughly 12 hours single-stream against roughly
 186 hours for the cascade it supplements. Its real cost is not compute;
 it is the queue in section 6.
 
-</div>
-
-</div>
-
-<div class="section level2">
-
 ## 4. Where it runs in the workflow
 
 **After the cascade, on what the cascade could not clear, and never
-instead of it.** `pf_recover_from_dictionary()` enforces that by only
-ever retrying rows whose status is not `YES`.
+instead of it.**
+[`pf_recover_from_dictionary()`](https://nonprofit-open-data-collective.github.io/pfmatch/reference/pf_recover_from_dictionary.md)
+enforces that by only ever retrying rows whose status is not `YES`.
 
     pf_prepare()        read, standardize, resolve the two-line name
       pf_dedup()        collapse grant rows to recipient identities
@@ -222,9 +202,8 @@ ever retrying rows whose status is not `YES`.
 
 In code, after a run:
 
-<div id="cb2" class="sourceCode">
-
 ``` r
+
 run  <- pf_run(grants, dir = "data-dev/batches")
 
 # 1. the dictionary, from this run's own YES tier. A list carrying $grants is
@@ -245,8 +224,6 @@ attr(out, "counts")   # retried / dict_yes / agreeing / accepted
 attr(out, "queue")    # the uncorroborated claims, for adjudication
 ```
 
-</div>
-
 Three details of placement are deliberate.
 
 **It is a supplement, not a reference.** A dictionary from one run holds
@@ -266,14 +243,11 @@ token IDF over the dictionary itself; passing a reference bundle borrows
 its tables instead. The argument exists so the two effects are never
 confounded.
 
-It is **not yet wired into `pf_run()`**. The step on record is to add it
-as an optional stage after the cascade, off by default, with the queue
-surfaced beside the MAYBE sheet rather than merged into it; until then
-it is an explicit call, as above.
-
-</div>
-
-<div class="section level2">
+It is **not yet wired into
+[`pf_run()`](https://nonprofit-open-data-collective.github.io/pfmatch/reference/pf_run.md)**.
+The step on record is to add it as an optional stage after the cascade,
+off by default, with the queue surfaced beside the MAYBE sheet rather
+than merged into it; until then it is an explicit call, as above.
 
 ## 5. What it is worth
 
@@ -302,10 +276,6 @@ anyway is the absolute count at scale. Roughly 37% of 17.25M grant rows
 go unresolved, so one point of clear rate is on the order of **170,000
 grants** – a large number from a rate that does not move.
 
-</div>
-
-<div class="section level2">
-
 ## 6. The acceptance rule, and why there is one
 
 **Every EIN in the dictionary came from this pipeline.** Resolving
@@ -313,14 +283,13 @@ against it propagates the pipeline’s own decisions, errors included, so
 it is a recall device whose precision is *inherited* rather than
 established. That is what `accept` is for.
 
--   `"agree"` (default) promotes a row only where the dictionary’s EIN
-    is the one the BMF run already held as its own top candidate. `NA`
-    counts as a disagreement, not an agreement: a row the BMF could not
-    name a candidate for has nothing to corroborate the dictionary.
--   `"all"` promotes every dictionary YES. For measurement, not
-    production – its precision is the unknown that separates +0.90 from
-    +2.26.
--   `"none"` annotates and promotes nothing.
+- `"agree"` (default) promotes a row only where the dictionary’s EIN is
+  the one the BMF run already held as its own top candidate. `NA` counts
+  as a disagreement, not an agreement: a row the BMF could not name a
+  candidate for has nothing to corroborate the dictionary.
+- `"all"` promotes every dictionary YES. For measurement, not production
+  – its precision is the unknown that separates +0.90 from +2.26.
+- `"none"` annotates and promotes nothing.
 
 The disagreements are not a new failure mode. They concentrate in the
 known affiliate problem – an organisation against its own foundation or
@@ -333,11 +302,8 @@ opening a new front.
 Adjudicating one queue is the open step that matters: 64 uncorroborated
 claims per 4,748 rows are the only way to turn an inherited precision
 into a measured one. The route is the same adjudication the MAYBE tier
-uses, described in `vignette("adjudicating-maybe")`.
-
-</div>
-
-<div class="section level2">
+uses, described in
+[`vignette("adjudicating-maybe")`](https://nonprofit-open-data-collective.github.io/pfmatch/articles/adjudicating-maybe.md).
 
 ## 7. It does not get better with scale – in rate terms
 
@@ -369,10 +335,6 @@ not for the percentage. And because the rate saturates so early, the
 pass can be developed and tuned against a small dictionary without
 waiting for a full run.
 
-</div>
-
-<div class="section level2">
-
 ## 8. What none of this establishes
 
 **The precision of `accept = "all"`.** Unknown, and it is exactly the
@@ -395,15 +357,10 @@ disagreement rate by seed.
 **That the 3.77% coverage figure in section 2 is accuracy.** It is not;
 88% of it survives contest.
 
-</div>
-
-<div class="section level2">
-
 ## Reproducing
 
-<div id="cb3" class="sourceCode">
-
 ``` r
+
 # the subset-reference arms of section 2
 #   PFMATCH_DIR=. PF_EXP_ARM=R Rscript dev/experiment-head-reference.R
 #   PFMATCH_DIR=. PF_EXP_ARM=C Rscript dev/experiment-head-reference.R
@@ -414,9 +371,3 @@ disagreement rate by seed.
 # the scaling curve of section 7
 #   Rscript dev/experiment-dictionary-curve.R
 ```
-
-</div>
-
-</div>
-
-</div>

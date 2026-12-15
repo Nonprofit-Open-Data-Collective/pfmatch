@@ -1,20 +1,10 @@
-<div id="main" class="col-md-9" role="main">
-
 # Fetch the 990-PF grants-paid extracts via panel990
 
-<div class="ref-description section level2">
-
 Downloads the published ef2 tables for the requested years. Supersedes
-`pf_efilepf_download()`, which built the S3 URL from a release pinned
-inside this package.
-
-</div>
-
-<div class="section level2">
+[`pf_efilepf_download()`](https://nonprofit-open-data-collective.github.io/pfmatch/reference/pf_efilepf_download.md),
+which built the S3 URL from a release pinned inside this package.
 
 ## Usage
-
-<div class="sourceCode">
 
 ``` r
 pf_efilepf_fetch(
@@ -26,44 +16,33 @@ pf_efilepf_fetch(
 )
 ```
 
-</div>
-
-</div>
-
-<div class="section level2">
-
 ## Arguments
 
--   years:
+- years:
 
-    Tax years to fetch. Defaults to `pf_efilepf_years()`.
+  Tax years to fetch. Defaults to
+  [`pf_efilepf_years()`](https://nonprofit-open-data-collective.github.io/pfmatch/reference/pf_efilepf.md).
 
--   dir:
+- dir:
 
-    Destination directory. Defaults to `pf_efilepf_dir()`.
+  Destination directory. Defaults to
+  [`pf_efilepf_dir()`](https://nonprofit-open-data-collective.github.io/pfmatch/reference/pf_efilepf.md).
 
--   version:
+- version:
 
-    Published release such as `"v3_1"`. `NULL` (default) takes
-    panel990's current default, which is the point of delegating.
+  Published release such as `"v3_1"`. `NULL` (default) takes panel990's
+  current default, which is the point of delegating.
 
--   format:
+- format:
 
-    `"parquet"` (panel990's default) or `"csv"`.
+  `"parquet"` (panel990's default) or `"csv"`.
 
--   verbose:
+- verbose:
 
-    Print progress.
-
-</div>
-
-<div class="section level2">
+  Print progress.
 
 ## Value
 
-Whatever `panel990::download_tables()` returns, invisibly: a frame
-describing what was fetched.
-
-</div>
-
-</div>
+Whatever
+[`panel990::download_tables()`](https://nonprofit-open-data-collective.github.io/panel990/reference/download_tables.html)
+returns, invisibly: a frame describing what was fetched.

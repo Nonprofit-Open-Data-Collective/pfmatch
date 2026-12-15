@@ -1,21 +1,11 @@
-<div id="main" class="col-md-9" role="main">
-
 # Attach an external mission table
-
-<div class="ref-description section level2">
 
 Joins mission text onto a frame by EIN. Supply any table with an EIN
 column and a mission-text column — e.g. an e-file Form 990 Part III
 extract. Where several filings exist per EIN the most recent tax year is
 kept.
 
-</div>
-
-<div class="section level2">
-
 ## Usage
-
-<div class="sourceCode">
 
 ``` r
 pf_attach_missions(
@@ -29,42 +19,28 @@ pf_attach_missions(
 )
 ```
 
-</div>
-
-</div>
-
-<div class="section level2">
-
 ## Arguments
 
--   x:
+- x:
 
-    A data frame with an EIN column.
+  A data frame with an EIN column.
 
--   missions:
+- missions:
 
-    A data frame with EIN, mission text, and optionally a year.
+  A data frame with EIN, mission text, and optionally a year.
 
--   ein_col, mission_col, year_col:
+- ein_col, mission_col, year_col:
 
-    Column names in `missions`.
+  Column names in `missions`.
 
--   on:
+- on:
 
-    The EIN column in `x`.
+  The EIN column in `x`.
 
--   into:
+- into:
 
-    Name of the mission column added to `x`.
-
-</div>
-
-<div class="section level2">
+  Name of the mission column added to `x`.
 
 ## Value
 
 `x` with the mission column added.
-
-</div>
-
-</div>

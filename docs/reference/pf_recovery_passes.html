@@ -26,6 +26,7 @@ queries are left rather than by the size of the reference."></head><body>
     <li><a class="dropdown-item" href="../articles/clustering-by-address.html">Clustering recipients by address</a></li>
     <li><a class="dropdown-item" href="../articles/adjudicating-maybe.html">Adjudicating the MAYBE tier</a></li>
     <li><a class="dropdown-item" href="../articles/outside-the-bmf.html">What lives outside the BMF</a></li>
+    <li><a class="dropdown-item" href="../articles/identifying-people.html">Identifying people in the recipient list</a></li>
     <li><a class="dropdown-item" href="../articles/matching-dictionaries.html">Choosing a matching dictionary</a></li>
     <li><a class="dropdown-item" href="../articles/yes-tier-dictionary.html">Matching against your own YES tier</a></li>
   </ul></li>
@@ -60,7 +61,12 @@ queries are left rather than by the size of the reference.</p>
 
     <div class="section level2">
     <h2 id="ref-usage">Usage<a class="anchor" aria-label="anchor" href="#ref-usage"></a></h2>
-    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">pf_recovery_passes</span><span class="op">(</span>state <span class="op">=</span> <span class="cn">TRUE</span>, max_ref_freq <span class="op">=</span> <span class="fl">5000</span>, min_pair_idf <span class="op">=</span> <span class="fl">8</span><span class="op">)</span></span></code></pre></div>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">pf_recovery_passes</span><span class="op">(</span></span>
+<span>  state <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>  max_ref_freq <span class="op">=</span> <span class="fl">5000</span>,</span>
+<span>  min_pair_idf <span class="op">=</span> <span class="fl">8</span>,</span>
+<span>  address <span class="op">=</span> <span class="cn">FALSE</span></span>
+<span><span class="op">)</span></span></code></pre></div>
     </div>
 
     <div class="section level2">
@@ -74,6 +80,16 @@ queries are left rather than by the size of the reference.</p>
 
 <dt id="arg-max-ref-freq-min-pair-idf">max_ref_freq, min_pair_idf<a class="anchor" aria-label="anchor" href="#arg-max-ref-freq-min-pair-idf"></a></dt>
 <dd><p>Token pruning for the acronym pass.</p></dd>
+
+
+<dt id="arg-address">address<a class="anchor" aria-label="anchor" href="#arg-address"></a></dt>
+<dd><p>Add pass D3-address: block on house number + ZIP5
+(<code>addr_key</code> from <code><a href="pf_add_recovery_keys.html">pf_add_recovery_keys()</a></code>), with no name key at all. Off by
+default. In the model lab it retrieved the right EIN for 47 of 78 matchable
+identities that no name-keyed pass found (<code>data-dev/model-lab/12-retrieval/</code>),
+but a lone address EIN is right only about two times in three, so a pick
+this pass alone reached is capped at MAYBE by <code><a href="pf_match_grants.html">pf_match_grants()</a></code> and
+decided downstream.</p></dd>
 
 </dl></div>
     <div class="section level2">

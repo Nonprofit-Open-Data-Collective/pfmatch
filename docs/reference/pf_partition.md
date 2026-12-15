@@ -1,8 +1,4 @@
-<div id="main" class="col-md-9" role="main">
-
 # Partition the reference by state, and run the cascade over the partition
-
-<div class="ref-description section level2">
 
 A shard's peak memory tracks the size of the reference it holds, and
 nothing else moved it — not thread count, not batch size, not collecting
@@ -27,13 +23,7 @@ resolved. The candidate sets are then unioned and **selected and tiered
 once** — which is what `np_cascade()` does internally, and the reason a
 query's runner-up margin is still computed across all of its candidates.
 
-</div>
-
-<div class="section level2">
-
 ## Usage
-
-<div class="sourceCode">
 
 ``` r
 pf_partition_reference(
@@ -57,58 +47,61 @@ pf_run_partitioned(
 )
 ```
 
-</div>
-
-</div>
-
-<div class="section level2">
-
 ## Arguments
 
--   ref:
+- ref:
 
-    The unpartitioned bundle, for the cross-state phase.
+  The unpartitioned bundle, for the cross-state phase.
 
--   states:
+- states:
 
-    Which states to build. Defaults to every state present.
+  Which states to build. Defaults to every state present.
 
--   min_rows:
+- min_rows:
 
-    States with fewer rows than this are merged into a single `"_SMALL"`
-    shard, so the territories do not each pay a process.
+  States with fewer rows than this are merged into a single `"_SMALL"`
+  shard, so the territories do not each pay a process.
 
--   verbose:
+- token_cols:
 
-    Per-shard progress.
+  Columns to build a per-shard inverted index over. One index per
+  column, because the token passes do not all block on the same string:
+  `B1`/`B2` tokenize `name_key` while `D1-acronym` tokenizes
+  `name_acro`, and an index built on one cannot serve the other. The
+  first is the default the returned bundle's `ref_index` points at; the
+  rest are reachable through `ref_index_by`. Document-frequency totals
+  are taken over the whole corpus rather than the shard, since a token's
+  rarity is a property of the reference, not of the slice it happens to
+  be counted in.
 
--   query:
+- verbose:
 
-    A normalized `np_query`.
+  Per-shard progress.
 
--   shards:
+- query:
 
-    Names of the available shards.
+  A normalized `np_query`.
 
--   grants:
+- shards:
 
-    A prepared frame from `pf_prepare_grants()`.
+  Names of the available shards.
 
--   part:
+- grants:
 
-    A `pf_partition_reference()` result.
+  A prepared frame from
+  [`pf_prepare_grants()`](https://nonprofit-open-data-collective.github.io/pfmatch/reference/pf_prepare_grants.md).
 
--   config, method:
+- part:
 
-    Passed to the cascade.
+  A `pf_partition_reference()` result.
 
--   passes:
+- config, method:
 
-    Full pass list; split internally into state-local and cross-state.
+  Passed to the cascade.
 
-</div>
+- passes:
 
-<div class="section level2">
+  Full pass list; split internally into state-local and cross-state.
 
 ## Value
 
@@ -120,10 +113,6 @@ A character vector of shard labels, one per query row.
 
 A `pf_match`, the same class the monolithic path returns.
 
-</div>
-
-<div class="section level2">
-
 ## Why nine of eleven passes partition
 
 Seven passes block on `state` outright, and `A1-name-zip5` and
@@ -133,10 +122,6 @@ other 89% of the reference buys nothing. The two that genuinely cross
 state lines — `C1-name-any` and `C2-dba-any` — are also the cheapest in
 the cascade, 6,284 and 176 candidates against `B2-token-concat`'s
 71,105.
-
-</div>
-
-<div class="section level2">
 
 ## The two things that make a slice behave like the whole
 
@@ -157,7 +142,3 @@ passes on what remains changes what is pending when `C1`/`C2` run,
 relative to the monolithic order where they sit between `B2` and `D1`.
 That is a real difference and it is why `pf_run_partitioned()` is
 validated on tier agreement rather than assumed identical.
-
-</div>
-
-</div>

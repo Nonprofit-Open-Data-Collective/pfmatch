@@ -1,8 +1,4 @@
-<div id="main" class="col-md-9" role="main">
-
 # Collapse substitutable candidates before selection
-
-<div class="ref-description section level2">
 
 For every grant whose tie band holds two or more candidates joined by a
 disclosed dyad, merges them into one and re-picks by `config$policy`
@@ -11,13 +7,7 @@ NO thresholds keep their meaning; what changes is which member of a
 merged pair is reported and how many distinct bodies remain in
 contention.
 
-</div>
-
-<div class="section level2">
-
 ## Usage
-
-<div class="sourceCode">
 
 ``` r
 pf_dyad_collapse(
@@ -29,39 +19,33 @@ pf_dyad_collapse(
 )
 ```
 
-</div>
-
-</div>
-
-<div class="section level2">
-
 ## Arguments
 
--   x:
+- x:
 
-    A `pf_match` from `pf_match_grants()`.
+  A `pf_match` from
+  [`pf_match_grants()`](https://nonprofit-open-data-collective.github.io/pfmatch/reference/pf_match_grants.md).
 
--   dyads:
+- dyads:
 
-    Output of `pf_build_dyads()`.
+  Output of
+  [`pf_build_dyads()`](https://nonprofit-open-data-collective.github.io/pfmatch/reference/pf_build_dyads.md).
 
--   config:
+- config:
 
-    Output of `pf_dyad_config()`.
+  Output of
+  [`pf_dyad_config()`](https://nonprofit-open-data-collective.github.io/pfmatch/reference/pf_dyad_config.md).
 
--   np_config:
+- np_config:
 
-    The `npmatch` config used to re-select. Defaults to the one stored
-    on `x`, falling back to `npmatch::np_config()`.
+  The `npmatch` config used to re-select. Defaults to the one stored on
+  `x`, falling back to
+  [`npmatch::np_config()`](https://nonprofit-open-data-collective.github.io/npmatch/reference/np_config.html).
 
--   rescore:
+- rescore:
 
-    Re-run selection and tiering on the reduced pair set. See *Collapse
-    before selection*.
-
-</div>
-
-<div class="section level2">
+  Re-run selection and tiering on the reduced pair set. See *Collapse
+  before selection*.
 
 ## Value
 
@@ -76,10 +60,6 @@ only fills in when the collapse changed the pick; `dyad_alt_ein` is the
 member merged away and fills in on every merge. A rollup keyed on the
 reported EIN needs the second one.
 
-</div>
-
-<div class="section level2">
-
 ## Details
 
 Grouping is resolved **within one grant's candidate list only**. A dyad
@@ -88,10 +68,6 @@ third EIN that is not a candidate here does nothing. That restriction is
 what keeps this from becoming the 67,000-EIN transitive closure
 described in
 [pf_dyads](https://nonprofit-open-data-collective.github.io/pfmatch/reference/pf_dyads.md).
-
-</div>
-
-<div class="section level2">
 
 ## Collapse before selection, not after
 
@@ -102,7 +78,3 @@ whenever the margin to the runner-up is below `min_margin`, and when the
 runner-up is the same body that demotion is spurious. Rewriting the pick
 after the fact leaves the tier where it was and measures nothing.
 `rescore = FALSE` keeps the old post-hoc behaviour for comparison.
-
-</div>
-
-</div>

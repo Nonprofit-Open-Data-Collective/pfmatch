@@ -28,6 +28,7 @@ than grant rows removes work without removing recall."></head><body>
     <li><a class="dropdown-item" href="../articles/clustering-by-address.html">Clustering recipients by address</a></li>
     <li><a class="dropdown-item" href="../articles/adjudicating-maybe.html">Adjudicating the MAYBE tier</a></li>
     <li><a class="dropdown-item" href="../articles/outside-the-bmf.html">What lives outside the BMF</a></li>
+    <li><a class="dropdown-item" href="../articles/identifying-people.html">Identifying people in the recipient list</a></li>
     <li><a class="dropdown-item" href="../articles/matching-dictionaries.html">Choosing a matching dictionary</a></li>
     <li><a class="dropdown-item" href="../articles/yes-tier-dictionary.html">Matching against your own YES tier</a></li>
   </ul></li>
@@ -64,10 +65,14 @@ than grant rows removes work without removing recall.</p>
 
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
-    <p>It also buys recall outright. Because a cluster is one organization by
-construction, a match found for any member <strong>propagates to every member</strong>: a
-truncated, misspelled, or acronymic variant inherits the EIN resolved for an
-easier variant sitting in the same cluster. See <code><a href="pf_propagate_matches.html">pf_propagate_matches()</a></code>.</p>
+    <p>It can also buy recall, but only as far as the matching step lets it. The
+cascade runs on <strong>one representative row per cluster</strong> (<code><a href="pf_recipients.html">pf_recipients()</a></code>),
+and <code><a href="pf_propagate_matches.html">pf_propagate_matches()</a></code> copies that one result to every member. A
+truncated, misspelled or acronymic variant therefore inherits an EIN only
+when the representative resolves. A poor representative takes every member
+down with it, and the variants it merged contribute nothing. The variants
+are tried in their own right only when <code><a href="pf_link.html">pf_link()</a></code> runs with
+<code>variant_screen = TRUE</code>. See <code>dev/REPRESENTATIVE-NAME-NOTE.md</code>.</p>
     </div>
     <div class="section level2">
     <h2 id="two-levels">Two levels<a class="anchor" aria-label="anchor" href="#two-levels"></a></h2>

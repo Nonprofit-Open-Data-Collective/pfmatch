@@ -1,8 +1,4 @@
-<div id="main" class="col-md-9" role="main">
-
 # Load the extracts into DuckDB and reduce them to an alias table
-
-<div class="ref-description section level2">
 
 Three tables are created. `grants_raw` is the union of the yearly CSVs
 (`union_by_name`, because the pre-2019 files predate the
@@ -10,13 +6,7 @@ Three tables are created. `grants_raw` is the union of the yearly CSVs
 `alias` is the payload: one row per distinct
 `(ein, name_norm, city, state, zip5)` with `n_obs` and `n_filers`.
 
-</div>
-
-<div class="section level2">
-
 ## Usage
-
-<div class="sourceCode">
 
 ``` r
 pf_schedi_build(
@@ -27,41 +17,27 @@ pf_schedi_build(
 )
 ```
 
-</div>
-
-</div>
-
-<div class="section level2">
-
 ## Arguments
 
--   dir:
+- dir:
 
-    Directory holding the CSVs.
+  Directory holding the CSVs.
 
--   db:
+- db:
 
-    Path to the DuckDB file.
+  Path to the DuckDB file.
 
--   rebuild:
+- rebuild:
 
-    Reload even if `grants_raw` already exists.
+  Reload even if `grants_raw` already exists.
 
--   threads:
+- threads:
 
-    DuckDB thread count.
-
-</div>
-
-<div class="section level2">
+  DuckDB thread count.
 
 ## Value
 
 `db`, invisibly.
-
-</div>
-
-<div class="section level2">
 
 ## Details
 
@@ -69,7 +45,3 @@ pf_schedi_build(
 *independent* observations, so it separates a real alias from one
 filer's typo. See the precision table in
 [pf_schedi](https://nonprofit-open-data-collective.github.io/pfmatch/reference/pf_schedi.md).
-
-</div>
-
-</div>

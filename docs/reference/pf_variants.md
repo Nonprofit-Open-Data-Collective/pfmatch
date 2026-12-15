@@ -1,138 +1,130 @@
-<div id="main" class="col-md-9" role="main">
-
 # Name and address variants that survive normalization
-
-<div class="ref-description section level2">
 
 5,410 pairs of recipient renderings filed at the same street and ZIP,
 one of which the cascade resolved (`YES`) and one of which it did not
 (`MAYBE`). Drawn from the 50,000-case triangulation run over population
 `cb3c78ff0f1a9546`, restricted to organization recipients.
 
-</div>
-
-<div class="section level2">
-
 ## Usage
-
-<div class="sourceCode">
 
 ``` r
 pf_variants
 ```
 
-</div>
-
-</div>
-
-<div class="section level2">
-
 ## Format
 
-A data frame with 5,410 rows and 57 columns. `a_*` is the anchor — the
+A data frame with 5,410 rows and 58 columns. `a_*` is the anchor — the
 best-scoring `YES` rendering at the address. `b_*` is the candidate that
 came back `MAYBE`.
 
--   `pair_id`, `group_id`, `addr_key`:
+- `pair_id`, `group_id`, `addr_key`:
 
-    Identifiers. `addr_key` is the uppercased-alphanumeric street plus
-    ZIP5 that defines the group.
+  Identifiers. `addr_key` is the uppercased-alphanumeric street plus
+  ZIP5 that defines the group.
 
--   `curated`:
+- `curated`:
 
-    `TRUE` for 155 exemplars, up to six per `name_class` x `addr_class`
-    cell, chosen deterministically by anchor score. Use these for
-    examples and tests; use the full table for regression.
+  `TRUE` for 155 exemplars, up to six per `name_class` x `addr_class`
+  cell, chosen deterministically by anchor score. Use these for examples
+  and tests; use the full table for regression.
 
--   `a_name`, `b_name`:
+- `a_name`, `b_name`:
 
-    The names as filed.
+  The names as filed.
 
--   `a_name_key`, `b_name_key`, `a_dba_key`, `b_dba_key`:
+- `a_name_key`, `b_name_key`, `a_dba_key`, `b_dba_key`:
 
-    The normalized keys the cascade blocks on, from `np_normalize()`.
+  The normalized keys the cascade blocks on, from `np_normalize()`.
 
--   `a_street`, `b_street`, `a_street_key`, `b_street_key`:
+- `a_street`, `b_street`, `a_street_key`, `b_street_key`:
 
-    Street as filed, and as normalized.
+  Street as filed, and as normalized.
 
--   `a_unit`, `b_unit`, `a_city`, `b_city`, `a_state`, `b_state`,
-    `a_zip`, `b_zip`, `a_zip5`, `b_zip5`:
+- `a_unit`, `b_unit`, `a_city`, `b_city`, `a_state`, `b_state`, `a_zip`,
+  `b_zip`, `a_zip5`, `b_zip5`:
 
-    The rest of the address, filed and derived.
+  The rest of the address, filed and derived.
 
--   `a_ein`, `a_bmf`:
+- `a_ein`, `b_ein`, `a_bmf`:
 
-    The anchor's matched EIN and the BMF name behind it. `b_ein` is the
-    candidate's own EIN where it has one.
+  The EIN each side matched, and the BMF name behind the anchor's. Both
+  EINs are populated on every row.
 
--   `a_score`, `b_score`, `a_pass`, `b_pass`:
+- `a_status`, `b_status`:
 
-    Score and winning pass for each side. `a_pass_rank` and
-    `b_pass_rank` grade the pass: 6 for an exact name + ZIP5 hit down to
-    1 for an unblocked token sweep.
+  The tier each side was assigned: `YES` on every anchor and `MAYBE` on
+  every candidate, which is what the pair is drawn to be. Carried so
+  that framing can be checked rather than assumed.
 
--   `a_grants`, `b_grants`:
+- `a_score`, `b_score`, `a_pass`, `b_pass`, `a_pass_rank`,
+  `b_pass_rank`:
 
-    Grant rows behind each identity.
+  Score and winning pass for each side. The ranks grade the pass by
+  strength: 6 for an exact name + ZIP5 hit down to 1 for an unblocked
+  token sweep, and **0 for a pass the strength table does not rank** —
+  the stage-4 recovery passes, or no pass at all. 0 on 22 anchors and 82
+  candidates, so a comparison of ranks must not read 0 as weakest.
 
--   `name_class`:
+- `unit_evidence`:
 
-    What separates the names: `identical normalized`,
-    `spacing or punctuation`, `leading THE`, `corporate suffix`,
-    `and vs ampersand`, `abbreviation`, `truncation`,
-    `token added or dropped`, `typo`, `partial token overlap`, or
-    `different name`. `and vs ampersand` is empty in this build:
-    `np_normalize()` resolves `&` to `AND` upstream, so what survives is
-    an ampersand that was *deleted* rather than spelled out, which lands
-    in `spacing or punctuation`.
+  How the two sides' suite identifiers stand: `absent` (5,254),
+  `one_sided` (121), `agree` (26) or `conflict` (9). A tie-breaker, and
+  deliberately not part of any flag count.
 
--   `addr_class`:
+- `a_grants`, `b_grants`:
 
-    What separates the addresses: `identical`, `zip4 differs`,
-    `city differs`, `unit differs`, `street spelling`, or
-    `state differs`.
+  Grant rows behind each identity.
 
--   `name_lev`, `name_jaccard`, `shared_distinctive`, `is_initialism`:
+- `name_class`:
 
-    Edit distance, token Jaccard, count of shared tokens that are not
-    generic org words, and whether one name is an initialism of the
-    other.
+  What separates the names: `identical normalized`,
+  `spacing or punctuation`, `leading THE`, `corporate suffix`,
+  `and vs ampersand`, `abbreviation`, `truncation`,
+  `token added or dropped`, `typo`, `partial token overlap`, or
+  `different name`. `and vs ampersand` is empty in this build:
+  `np_normalize()` resolves `&` to `AND` upstream, so what survives is
+  an ampersand that was *deleted* rather than spelled out, which lands
+  in `spacing or punctuation`.
 
--   `street_differs`, `unit_differs`, `city_differs`, `zip4_differs`,
-    `state_differs`:
+- `addr_class`:
 
-    Whether the filed text differs, before normalizing.
+  What separates the addresses: `identical`, `zip4 differs`,
+  `city differs`, `unit differs`, `street spelling`, or `state differs`.
 
--   `name_key_equal`, `street_key_equal`, `zip5_equal`:
+- `name_lev`, `name_jaccard`, `shared_distinctive`, `is_initialism`:
 
-    Whether the normalized keys agree. Pair `street_differs` with
-    `street_key_equal` to see what the street normalizer is buying.
+  Edit distance, token Jaccard, count of shared tokens that are not
+  generic org words, and whether one name is an initialism of the other.
 
--   `blocking_intact`:
+- `street_differs`, `unit_differs`, `city_differs`, `zip4_differs`,
+  `state_differs`:
 
-    `TRUE` when ZIP5 agrees and the state does not disagree, so every
-    blocked pass could still fire. `FALSE` on 20 rows.
+  Whether the filed text differs, before normalizing.
 
--   `b_outscores_a`:
+- `name_key_equal`, `street_key_equal`, `zip5_equal`:
 
-    `TRUE` on 726 rows where the candidate's own match beat the
-    anchor's, by score or by a stronger pass. On these the silver label
-    is running against the system's own evidence and should be read
-    before it is trusted.
+  Whether the normalized keys agree. Pair `street_differs` with
+  `street_key_equal` to see what the street normalizer is buying.
 
--   `n_names_at_addr`:
+- `blocking_intact`:
 
-    Distinct renderings at the address.
+  `TRUE` when ZIP5 agrees and the state does not disagree, so every
+  blocked pass could still fire. `FALSE` on 20 rows.
 
--   `expected_same_org`, `label_basis`, `label_confidence`:
+- `b_outscores_a`:
 
-    The label, and how it was arrived at. See "What it does not
-    contain".
+  `TRUE` on 726 rows where the candidate's own match beat the anchor's,
+  by score or by a stronger pass. On these the silver label is running
+  against the system's own evidence and should be read before it is
+  trusted.
 
-</div>
+- `n_names_at_addr`:
 
-<div class="section level2">
+  Distinct renderings at the address.
+
+- `expected_same_org`, `label_basis`, `label_confidence`:
+
+  The label, and how it was arrived at. See "What it does not contain".
 
 ## Source
 
@@ -141,25 +133,18 @@ deduplicated e-file corpus (`efilepf_v3_1`, 17,253,199 rows). The
 `normalizer` attribute records the `np_normalize_signature()` the keys
 were computed under; if it no longer matches, the keys are stale.
 
-</div>
-
-<div class="section level2">
-
 ## Why these pairs are the interesting ones
 
 Every pair here is a difference that **survived** normalization.
 [np_normalize()](https://nonprofit-open-data-collective.github.io/npmatch/reference/reexports.html)
 already strips a leading `THE`, rewrites `&` to `AND`, expands `FDN` to
-`FOUNDATION` and contracts USPS street suffixes, and `pf_dedup()` then
-collapses renderings that share an identity key. So nothing in this
+`FOUNDATION` and contracts USPS street suffixes, and
+[`pf_dedup()`](https://nonprofit-open-data-collective.github.io/pfmatch/reference/pf_dedup.md)
+then collapses renderings that share an identity key. So nothing in this
 table differs only in a way the pipeline already handles: these are the
 cases that reached the comparator and split. That makes the table a
 regression corpus. Tighten the normalizer and specific documented pairs
 should move; the pairs recorded as already closed should stay closed.
-
-</div>
-
-<div class="section level2">
 
 ## What it does not contain
 
@@ -178,18 +163,6 @@ waiting for a human.
 Pairs where either side is a person rather than an organization are
 excluded, so the table carries no individual's name or home address.
 
-</div>
-
-<div class="section level2">
-
 ## See also
 
-<div class="dont-index">
-
-`vignette("name-and-address-variants", package = "pfmatch")`
-
-</div>
-
-</div>
-
-</div>
+[`vignette("name-and-address-variants", package = "pfmatch")`](https://nonprofit-open-data-collective.github.io/pfmatch/articles/name-and-address-variants.md)

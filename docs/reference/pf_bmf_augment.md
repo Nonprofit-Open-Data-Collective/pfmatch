@@ -1,21 +1,11 @@
-<div id="main" class="col-md-9" role="main">
-
 # Append Schedule I alias rows to the BMF
-
-<div class="ref-description section level2">
 
 Emits one extra reference row per `(ein, alias name)` that the BMF does
 not already carry, copying every other field — NTEE, subsection,
 foundation code, filing requirement — from that EIN's own BMF row, so
 the augmented file is a drop-in for the plain one.
 
-</div>
-
-<div class="section level2">
-
 ## Usage
-
-<div class="sourceCode">
 
 ``` r
 pf_bmf_augment(
@@ -29,39 +19,30 @@ pf_bmf_augment(
 )
 ```
 
-</div>
-
-</div>
-
-<div class="section level2">
-
 ## Arguments
 
--   bmf:
+- bmf:
 
-    The BMF: a path or a data frame. Works with either the active file
-    or the unified (active + inactive) one — the unified file attaches
-    8.4 points more of the alias table (64.8% of alias EINs vs 56.4%).
+  The BMF: a path or a data frame. Works with either the active file or
+  the unified (active + inactive) one — the unified file attaches 8.4
+  points more of the alias table (64.8% of alias EINs vs 56.4%).
 
--   alias:
+- alias:
 
-    Output of `pf_schedi_alias()`.
+  Output of
+  [`pf_schedi_alias()`](https://nonprofit-open-data-collective.github.io/pfmatch/reference/pf_schedi_alias.md).
 
--   address:
+- address:
 
-    `"alias"` or `"bmf"`.
+  `"alias"` or `"bmf"`.
 
--   name_col, display_col, ein_col:
+- name_col, display_col, ein_col:
 
-    BMF column names.
+  BMF column names.
 
--   verbose:
+- verbose:
 
-    Print the difference report.
-
-</div>
-
-<div class="section level2">
+  Print the difference report.
 
 ## Value
 
@@ -69,16 +50,8 @@ The BMF with alias rows appended and three provenance columns:
 `row_source` (`"bmf"` / `"schedi"`), `alias_n_filers`,
 `alias_last_year`.
 
-</div>
-
-<div class="section level2">
-
 ## Details
 
 Only the **name** varies by default. The alias address is used because
 that is how grantmakers write it, which is the premise of the whole
 source; pass `address = "bmf"` to keep the BMF's own address instead.
-
-</div>
-
-</div>

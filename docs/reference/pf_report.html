@@ -24,6 +24,7 @@ lands in, and crosstabs it against the standardized recipient type."></head><bod
     <li><a class="dropdown-item" href="../articles/clustering-by-address.html">Clustering recipients by address</a></li>
     <li><a class="dropdown-item" href="../articles/adjudicating-maybe.html">Adjudicating the MAYBE tier</a></li>
     <li><a class="dropdown-item" href="../articles/outside-the-bmf.html">What lives outside the BMF</a></li>
+    <li><a class="dropdown-item" href="../articles/identifying-people.html">Identifying people in the recipient list</a></li>
     <li><a class="dropdown-item" href="../articles/matching-dictionaries.html">Choosing a matching dictionary</a></li>
     <li><a class="dropdown-item" href="../articles/yes-tier-dictionary.html">Matching against your own YES tier</a></li>
   </ul></li>
@@ -92,6 +93,29 @@ near-tie with the runner-up, or a soft veto)</p></li>
 contains (a natural person, a government unit, a foreign organization), so
 there is nothing to find and the grant is not counted as a miss</p></li>
 </ul></div>
+    <div class="section level2">
+    <h2 id="two-conventions-for-no-candidate-">Two conventions for "no candidate"<a class="anchor" aria-label="anchor" href="#two-conventions-for-no-candidate-"></a></h2>
+
+
+<p><code>NO</code> is the one level that covers two populations at once: an identity no
+candidate ever surfaced for, and an identity whose best candidate scored
+below the review floor. Both are reported as <code>NO</code> because a per-grant
+outcome frame has to account for every grant, and from a reader's position
+the distinction is not the point — nothing was accepted either way.</p>
+<p>The result frame underneath (<code>x$result</code>) does not work that way. It holds a
+row only for identities a scored pair was found for, so an identity with no
+pair anywhere is <code>NO</code> here and simply absent there; an out-of-scope grant is
+<code>OOS</code> here and, never having entered the cascade, absent there too. Neither
+convention is wrong. Each is the right shape for what it is for.</p>
+<p>The hazard is in comparing across them. A count of <code>NO</code> from <code><a href="pf_status.html">pf_status()</a></code>
+and a count of absences from the result frame are not the same quantity, and
+a before/after comparison that reads one side from each will charge the
+difference between the conventions to whatever it is measuring — a
+regression check written that way once reported 159 identities moved where
+28 had. So a comparison has to read one convention on both sides, and say
+which. <code><a href="pf_result_tiers.html">pf_result_tiers()</a></code> exists so that choosing the result-frame
+convention can be done on purpose and read at the call site.</p>
+    </div>
 
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside></div>

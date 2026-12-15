@@ -1,8 +1,4 @@
-<div id="main" class="col-md-9" role="main">
-
 # pfmatch
-
-<div class="section level1">
 
 Matching **990-PF grant recipients** (Form 990-PF Part XIV Table 3a,
 “grants paid during the year”) to the **IRS Business Master File** to
@@ -14,13 +10,10 @@ normalization, blocking, comparison, hierarchical scoring, the veto
 layer, and YES / MAYBE / NO tiering are all used unchanged. This package
 holds only what is specific to the 990-PF grant context.
 
-<div class="section level2">
-
 ## Install
 
-<div id="cb1" class="sourceCode">
-
 ``` r
+
 # npmatch first — pfmatch Imports it
 install.packages("../npmatch", repos = NULL, type = "source")
 install.packages(".",          repos = NULL, type = "source")
@@ -30,12 +23,6 @@ remotes::install_github("Nonprofit-Open-Data-Collective/panel990")
 remotes::install_github("Nonprofit-Open-Data-Collective/concordance990")
 ```
 
-</div>
-
-</div>
-
-<div class="section level2">
-
 ## The data source
 
 Grants come from the **NCCS e-file (ef2) release**, retrieved through
@@ -43,9 +30,8 @@ Grants come from the **NCCS e-file (ef2) release**, retrieved through
 which owns release resolution and defaults to the current published
 version and to parquet:
 
-<div id="cb2" class="sourceCode">
-
 ``` r
+
 pf_efilepf_fetch(years = 2015:2025)       # panel990 picks the release
 pf_efilepf_build(out = "inputs/grants.csv")   # schema = "v2", dedup = TRUE
 pf_source_provenance()
@@ -55,18 +41,15 @@ pf_source_provenance()
 #> $concordance_version "2.0.3"
 ```
 
-</div>
-
 Column names are the **concordance990 v2** research variables
 (`PF_15_G_PAID_RECIP_NAME_ORG_L1`, `ORG_EIN`, …), documented in the
 [990-PF data
 dictionary](https://nonprofit-open-data-collective.github.io/concordance990/articles/data-dictionary-990pf.html).
-`pf_concordance_vars()` reads them from the installed concordance rather
-than hardcoding them, and warns if pfmatch expects a name the
-concordance has renamed — so a dictionary change surfaces as a warning
-instead of a column that silently reads as all-missing.
-
-<div class="section level3">
+[`pf_concordance_vars()`](https://nonprofit-open-data-collective.github.io/pfmatch/reference/pf_concordance_vars.md)
+reads them from the installed concordance rather than hardcoding them,
+and warns if pfmatch expects a name the concordance has renamed — so a
+dictionary change surfaces as a warning instead of a column that
+silently reads as all-missing.
 
 ### A note on the earlier source
 
@@ -76,18 +59,16 @@ columns carry the concordance990 **v1** names (`SIGOCPYRPNAM`,
 also truncated at the recent end — 2024 is under-represented roughly
 tenfold and 2025 is absent — so it is kept only in `inputs/archive-gt/`
 for reproducing pre-migration artifacts, never for measurement.
-`pf_read_grants()` refuses to concatenate the two vintages.
+[`pf_read_grants()`](https://nonprofit-open-data-collective.github.io/pfmatch/reference/pf_read_grants.md)
+refuses to concatenate the two vintages.
 
 Readers accept either naming through an internal resolver, so files
 built before the migration still work; new code should use the v2 names.
 
-</div>
-
-<div class="section level3">
-
 ### Duplicate and superseded filings
 
-`pf_efilepf_build()` deduplicates by default. The unit is
+[`pf_efilepf_build()`](https://nonprofit-open-data-collective.github.io/pfmatch/reference/pf_efilepf_build.md)
+deduplicates by default. The unit is
 `(EIN2, TAX_YEAR, group flag, partial flag)` — a filing can only
 supersede another covering the same reporting context — and within a
 context identical filings collapse, an amended filing supersedes the
@@ -98,12 +79,12 @@ On the 17,560,767-row corpus that removes 307,568 rows (**1.75%**)
 across 9,882 of 977,677 filings, leaving 5 contexts flagged for review.
 Two properties are deliberate and tested:
 
--   a **short-period** return is never dropped for sharing a tax year
-    with a full-year one — they cover different periods, and in 97 of
-    310 such pairs the partial return reports *more* grants
--   the dedup unit is **not** keyed on the tax period, because in 18
-    units an amendment corrected the period dates; keying on it would
-    stop the amendment superseding its original
+- a **short-period** return is never dropped for sharing a tax year with
+  a full-year one — they cover different periods, and in 97 of 310 such
+  pairs the partial return reports *more* grants
+- the dedup unit is **not** keyed on the tax period, because in 18 units
+  an amendment corrected the period dates; keying on it would stop the
+  amendment superseding its original
 
 990-PF filers do not file group returns (`RETURN_GROUP_X` is `FALSE` on
 every row), but the flag stays in the key so the behaviour holds if that
@@ -113,19 +94,12 @@ Rows are addressed by `OBJECTID | TABLE_ID`, the published ef2 row key —
 `OBJECTID` identifies the filing, `TABLE_ID` counts rows within it.
 Verified unique across all 17.5M rows.
 
-</div>
-
-</div>
-
-<div class="section level2">
-
 ## Use
 
 Four stages, or one call:
 
-<div id="cb3" class="sourceCode">
-
 ``` r
+
 library(pfmatch)
 
 res <- pf_run(grants = "inputs", bmf = ".../bmf_2026_01_processed.csv")
@@ -137,21 +111,18 @@ lnk  <- pf_link(prep, ref, batch_size = 25000)     # cascade -> self-guard -> pr
 adj  <- pf_adjudicate(lnk, bmf)                    # the review sheet
 ```
 
-</div>
+| stage | does | key functions |
+|----|----|----|
+| [`pf_prepare()`](https://nonprofit-open-data-collective.github.io/pfmatch/reference/pf_prepare.md) | read grants, repair name-in-street, standardize the recipient-status field, decide scope, collapse to distinct recipient identities | [`pf_read_grants()`](https://nonprofit-open-data-collective.github.io/pfmatch/reference/pf_read_grants.md), [`pf_prepare_grants()`](https://nonprofit-open-data-collective.github.io/pfmatch/reference/pf_prepare_grants.md), [`pf_standardize_status()`](https://nonprofit-open-data-collective.github.io/pfmatch/reference/pf_standardize_status.md), [`pf_dedup()`](https://nonprofit-open-data-collective.github.io/pfmatch/reference/pf_dedup.md), [`pf_recipients()`](https://nonprofit-open-data-collective.github.io/pfmatch/reference/pf_recipients.md) |
+| [`pf_reference()`](https://nonprofit-open-data-collective.github.io/pfmatch/reference/pf_reference.md) | read + normalize the BMF, name frequency, token IDF, blocking index, acronym/prefix keys — cached, and excluded from match timings | [`pf_build_reference()`](https://nonprofit-open-data-collective.github.io/pfmatch/reference/pf_build_reference.md) |
+| [`pf_link()`](https://nonprofit-open-data-collective.github.io/pfmatch/reference/pf_link.md) | the staged blocking cascade in checkpointed batches, self-match guard, then propagate each identity’s result to every grant row | [`pf_staged_passes()`](https://nonprofit-open-data-collective.github.io/pfmatch/reference/pf_staged_passes.md), [`pf_recovery_passes()`](https://nonprofit-open-data-collective.github.io/pfmatch/reference/pf_recovery_passes.md), [`pf_run_batches()`](https://nonprofit-open-data-collective.github.io/pfmatch/reference/pf_run_batches.md), [`pf_propagate_matches()`](https://nonprofit-open-data-collective.github.io/pfmatch/reference/pf_propagate_matches.md) |
+| [`pf_adjudicate()`](https://nonprofit-open-data-collective.github.io/pfmatch/reference/pf_adjudicate.md) | candidate sheet with BMF and foundation context, optional purpose tiebreak | [`pf_candidate_frame()`](https://nonprofit-open-data-collective.github.io/pfmatch/reference/pf_candidate_frame.md), [`pf_build_org_text()`](https://nonprofit-open-data-collective.github.io/pfmatch/reference/pf_build_org_text.md), [`pf_purpose_tiebreak()`](https://nonprofit-open-data-collective.github.io/pfmatch/reference/pf_purpose_tiebreak.md) |
 
-| stage             | does                                                                                                                                | key functions                                                                                         |
-|-------------------|-------------------------------------------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------|
-| `pf_prepare()`    | read grants, repair name-in-street, standardize the recipient-status field, decide scope, collapse to distinct recipient identities | `pf_read_grants()`, `pf_prepare_grants()`, `pf_standardize_status()`, `pf_dedup()`, `pf_recipients()` |
-| `pf_reference()`  | read + normalize the BMF, name frequency, token IDF, blocking index, acronym/prefix keys — cached, and excluded from match timings  | `pf_build_reference()`                                                                                |
-| `pf_link()`       | the staged blocking cascade in checkpointed batches, self-match guard, then propagate each identity’s result to every grant row     | `pf_staged_passes()`, `pf_recovery_passes()`, `pf_run_batches()`, `pf_propagate_matches()`            |
-| `pf_adjudicate()` | candidate sheet with BMF and foundation context, optional purpose tiebreak                                                          | `pf_candidate_frame()`, `pf_build_org_text()`, `pf_purpose_tiebreak()`                                |
-
-Results are summarized by `pf_report()`, `pf_status()`, and
-`pf_crosstab()`.
-
-</div>
-
-<div class="section level2">
+Results are summarized by
+[`pf_report()`](https://nonprofit-open-data-collective.github.io/pfmatch/reference/pf_report.md),
+[`pf_status()`](https://nonprofit-open-data-collective.github.io/pfmatch/reference/pf_status.md),
+and
+[`pf_crosstab()`](https://nonprofit-open-data-collective.github.io/pfmatch/reference/pf_crosstab.md).
 
 ## Repository layout
 
@@ -166,31 +137,24 @@ Results are summarized by `pf_report()`, `pf_status()`, and
 holds 600 MB+ of source files and had to give up the name to R’s
 reserved `data/`.
 
-</div>
-
-<div class="section level2">
-
 ## What is specific to this problem
-
-<div class="section level3">
 
 ### 1. `R/recipient-type.R` — standardizing `PF_15_G_PAID_RECIP_STAT`
 
 Column (c) of the grants table asks the filer for the “foundation status
 of recipient” and the IRS supplies no controlled vocabulary. Across
-155,000 sample grants the field carries **\~1,400 distinct spellings**
-of about eight concepts.
+155,000 sample grants the field carries **~1,400 distinct spellings** of
+about eight concepts.
 
-`pf_standardize_status()` is a rule cascade, not a lookup table, so
-unseen spellings land in the right bucket. Two normalizations do most of
-the work:
+[`pf_standardize_status()`](https://nonprofit-open-data-collective.github.io/pfmatch/reference/pf_standardize_status.md)
+is a rule cascade, not a lookup table, so unseen spellings land in the
+right bucket. Two normalizations do most of the work:
 
--   **section collapsing** — `501(c)(3)`, `501C 3`, `501 C 3`, `501c3`
-    all become the single token `501C3`; likewise `509A1`, `170B1A`,
-    `4942J3`.
--   **de-spacing** — every pattern is also matched against a space-free
-    copy of the string, so `PUB CHAR`, `PUBLIC CH`, and
-    `OTHERPUBLICCHARITY` are all caught by one pattern.
+- **section collapsing** — `501(c)(3)`, `501C 3`, `501 C 3`, `501c3` all
+  become the single token `501C3`; likewise `509A1`, `170B1A`, `4942J3`.
+- **de-spacing** — every pattern is also matched against a space-free
+  copy of the string, so `PUB CHAR`, `PUBLIC CH`, and
+  `OTHERPUBLICCHARITY` are all caught by one pattern.
 
 Order matters: operating foundations are tested before the generic
 501(c)(3) rules (an operating foundation *is* a c3 but is emphatically
@@ -214,31 +178,28 @@ A finer `recipient_type_detail` is carried alongside, because
 `other_unknown` mixes cases that behave very differently — `government`
 and `foreign` can never be in the BMF, while `blank` and `unrecognized`
 are usually organizations the filer simply did not code. **Only the
-detail level drives scope** (`pf_oos_details()`).
+detail level drives scope**
+([`pf_oos_details()`](https://nonprofit-open-data-collective.github.io/pfmatch/reference/pf_oos_details.md)).
 
 Two judgment calls worth knowing about:
 
--   **`NC`** is the standard shorthand for a *non-charity* recipient —
-    the filers who spell it out write “NC: NON-EXEMPT”. It says what the
-    recipient is *not*, so it is not promoted to “nonprofit (other)”,
-    but it stays **in scope**: a 501(c)(4) or a taxable entity may still
-    hold a BMF row.
--   **Equivalency determinations** are how a US foundation grants to a
-    foreign org with no IRS ruling, so they are classified `foreign` and
-    held out of the match.
-
-</div>
-
-<div class="section level3">
+- **`NC`** is the standard shorthand for a *non-charity* recipient — the
+  filers who spell it out write “NC: NON-EXEMPT”. It says what the
+  recipient is *not*, so it is not promoted to “nonprofit (other)”, but
+  it stays **in scope**: a 501(c)(4) or a taxable entity may still hold
+  a BMF row.
+- **Equivalency determinations** are how a US foundation grants to a
+  foreign org with no IRS ruling, so they are classified `foreign` and
+  held out of the match.
 
 ### 2. `R/prepare.R` — recipient name and address
 
 The data dictionary settles the name-field question. There are three
 columns:
 
--   `PF_15_G_PAID_RECIP_NAME_PERS` — “Recipient Person Name”
--   `PF_15_G_PAID_RECIP_NAME_ORG_L1` — “…business name line 1”
--   `PF_15_G_PAID_RECIP_NAME_ORG_L2` — “…business name line 2”
+- `PF_15_G_PAID_RECIP_NAME_PERS` — “Recipient Person Name”
+- `PF_15_G_PAID_RECIP_NAME_ORG_L1` — “…business name line 1”
+- `PF_15_G_PAID_RECIP_NAME_ORG_L2` — “…business name line 2”
 
 So The two `_ORG_L1`/`_ORG_L2` columns are a two-line **wrap of one
 name**, not a main name and a DBA — confirming the working assumption.
@@ -252,12 +213,12 @@ which is why scope is decided from `PF_15_G_PAID_RECIP_STAT` instead.
 Line 2, when present, is one of four things and each is handled
 separately:
 
-| line 2 is                  | n (5k sample) | handling                                     |
-|----------------------------|---------------|----------------------------------------------|
-| a genuine continuation     | 2,047         | joined onto line 1 as an alternate name      |
-| a duplicate of line 1      | 983           | dropped                                      |
-| a care-of / attention line | 735           | dropped (address data in a name field)       |
-| an FBO beneficiary         | 27            | dropped, trailing `FBO` stripped from line 1 |
+| line 2 is | n (5k sample) | handling |
+|----|----|----|
+| a genuine continuation | 2,047 | joined onto line 1 as an alternate name |
+| a duplicate of line 1 | 983 | dropped |
+| a care-of / attention line | 735 | dropped (address data in a name field) |
+| an FBO beneficiary | 27 | dropped, trailing `FBO` stripped from line 1 |
 
 The joined continuation is carried in npmatch’s `dba` slot. That is a
 deliberate reuse rather than a claim that it is a DBA: `np_compare()`
@@ -277,10 +238,6 @@ field.
 token name with no institutional token *and* a positive person signal (a
 single-letter initial, or a common given name). It fires on 0.7% of YES
 matches and 18% of out-of-sample rows, which is the right direction.
-
-</div>
-
-<div class="section level3">
 
 ### 3. `R/match.R` — the cascade
 
@@ -303,7 +260,7 @@ Taking the `max` means correlated address fields cannot double-count and
 a wrong city cannot pull down a ZIP-confirmed match. Fuzzy similarities
 are floored to 0 below `jw_threshold` (0.85) — reclin2’s `threshold=` is
 the Winkler prefix *boost*, not a cutoff, so unrelated strings otherwise
-leak \~0.5 into every score.
+leak ~0.5 into every score.
 
 Eleven passes run cheapest-first and **a query resolved to YES leaves
 the pending set**, so expensive passes only see the residue. Stage A
@@ -322,17 +279,15 @@ query does not) and `government_entity`.
 > set can support, and why tier boundaries cannot be tuned on MAYBE-only
 > labels: `dev/OPTIMIZATION-PLAN.md`.
 
-</div>
-
-<div class="section level3">
-
 ### 3a. Two pass configurations
 
-**`pf_staged_passes()` is the production cascade** (state-blocked bulk
-plus a cheap cross-state exact sweep) and **`pf_default_passes()` is the
-state-free measurement baseline**. On 5,000 grants the staged `lean`
-configuration is 1.48x faster, uses 2.0x fewer candidate pairs, and
-returns 13 *more* YES matches. See `dev/SCALE-PLAN.md` for the full
+**[`pf_staged_passes()`](https://nonprofit-open-data-collective.github.io/pfmatch/reference/pf_staged_passes.md)
+is the production cascade** (state-blocked bulk plus a cheap cross-state
+exact sweep) and
+**[`pf_default_passes()`](https://nonprofit-open-data-collective.github.io/pfmatch/reference/pf_default_passes.md)
+is the state-free measurement baseline**. On 5,000 grants the staged
+`lean` configuration is 1.48x faster, uses 2.0x fewer candidate pairs,
+and returns 13 *more* YES matches. See `dev/SCALE-PLAN.md` for the full
 comparison.
 
 The single most efficient pass is `A1`, which blocks on **name + ZIP5
@@ -347,10 +302,6 @@ additional YES matches — its only product is extra MAYBE candidates.
 Turn it on with `sweep = "full"` when filling the adjudication queue
 matters more than runtime.
 
-</div>
-
-<div class="section level3">
-
 ### 3b. The state-free baseline and why it exists
 
 npmatch’s default cascade blocks every pass on `state` and only opens up
@@ -358,7 +309,8 @@ to a cross-state token pass at the end. That is right when query and
 reference are the same establishment; it is wrong here, because a New
 York foundation routinely funds a California charity and the address the
 filer types is whatever was on the check. Every pass in
-`pf_default_passes()` is state-free:
+[`pf_default_passes()`](https://nonprofit-open-data-collective.github.io/pfmatch/reference/pf_default_passes.md)
+is state-free:
 
 | pass             | criterion                                        |
 |------------------|--------------------------------------------------|
@@ -375,33 +327,32 @@ shared distinctive name token, which is a recall device rather than a
 geographic constraint. State is used only downstream, as scoring
 evidence.
 
-`pf_build_reference()` does the one-time BMF work (read, normalize, name
-frequency, token IDF, blocking index) and caches it, so it is excluded
-from the match timings. `pf_match_grants()` times **only** the cascade.
-
-</div>
-
-<div class="section level3">
+[`pf_build_reference()`](https://nonprofit-open-data-collective.github.io/pfmatch/reference/pf_build_reference.md)
+does the one-time BMF work (read, normalize, name frequency, token IDF,
+blocking index) and caches it, so it is excluded from the match timings.
+[`pf_match_grants()`](https://nonprofit-open-data-collective.github.io/pfmatch/reference/pf_match_grants.md)
+times **only** the cascade.
 
 ### 4. `R/report.R` — the four-way outcome
 
--   `YES` — one candidate cleared the auto-accept threshold with a clear
-    lead
--   `MAYBE` — candidates surfaced but need adjudication (below
-    threshold, a near-tie with the runner-up, or a soft veto)
--   `NO` — no candidate surfaced, or the best one scored below the
-    review floor
--   `OOS` — out of sample: a natural person, a government unit, or a
-    foreign organization. Nothing to find, so not counted as a miss.
+- `YES` — one candidate cleared the auto-accept threshold with a clear
+  lead
+- `MAYBE` — candidates surfaced but need adjudication (below threshold,
+  a near-tie with the runner-up, or a soft veto)
+- `NO` — no candidate surfaced, or the best one scored below the review
+  floor
+- `OOS` — out of sample: a natural person, a government unit, or a
+  foreign organization. Nothing to find, so not counted as a miss.
 
-`pf_report()` prints the outcome split, the outcome x recipient-type
-crosstab, geographic-agreement diagnostics, the per-pass cascade table,
-and the runtime; `pf_status()`, `pf_crosstab()`, and
-`pf_geo_agreement()` return the frames.
-
-</div>
-
-<div class="section level3">
+[`pf_report()`](https://nonprofit-open-data-collective.github.io/pfmatch/reference/pf_report.md)
+prints the outcome split, the outcome x recipient-type crosstab,
+geographic-agreement diagnostics, the per-pass cascade table, and the
+runtime;
+[`pf_status()`](https://nonprofit-open-data-collective.github.io/pfmatch/reference/pf_status.md),
+[`pf_crosstab()`](https://nonprofit-open-data-collective.github.io/pfmatch/reference/pf_crosstab.md),
+and
+[`pf_geo_agreement()`](https://nonprofit-open-data-collective.github.io/pfmatch/reference/pf_geo_agreement.md)
+return the frames.
 
 ### 5. `R/dyads.R` — EIN dyads
 
@@ -411,34 +362,27 @@ A grant reported to `EAGLE RANCH` may have been paid to
 median margin on affected grants is exactly **0.000**, a grant held back
 for tying with itself.
 
-`pf_build_dyads()` reads Schedule A Part I line 12g and Schedule R Part
-II disclosures (2009–2024) and classifies each disclosed pair as
-`substitutable` or merely `related`. `pf_link(dyads = )` then collapses
-substitutable candidates *within one grant’s candidate list* before
-selection and re-runs the tiering: **704 MAYBE grants become YES on the
-50k run, with nothing moving into NO.**
+[`pf_build_dyads()`](https://nonprofit-open-data-collective.github.io/pfmatch/reference/pf_build_dyads.md)
+reads Schedule A Part I line 12g and Schedule R Part II disclosures
+(2009–2024) and classifies each disclosed pair as `substitutable` or
+merely `related`. `pf_link(dyads = )` then collapses substitutable
+candidates *within one grant’s candidate list* before selection and
+re-runs the tiering: **704 MAYBE grants become YES on the 50k run, with
+nothing moving into NO.**
 
 Two rules are not negotiable, both learned the hard way:
 
--   **Direct edges only, never a transitive closure.** Connected
-    components over the disclosure graph produce a single component of
-    66,973 EINs across 56 states.
--   **Substitution requires exclusivity.** A bare Schedule A edge gave
-    the *YMCA Retirement Fund* 905 “substitutable” partners — it
-    supports 907 local YMCAs.
+- **Direct edges only, never a transitive closure.** Connected
+  components over the disclosure graph produce a single component of
+  66,973 EINs across 56 states.
+- **Substitution requires exclusivity.** A bare Schedule A edge gave the
+  *YMCA Retirement Fund* 905 “substitutable” partners — it supports 907
+  local YMCAs.
 
 `dev/DYAD-FINDINGS.md` for the evidence, `dev/CLUSTER-FINDINGS.md` for
 the negative result that shaped the design.
 
-</div>
-
-</div>
-
-<div class="section level2">
-
 ## Benchmarks and development
-
-<div id="cb6" class="sourceCode">
 
 ``` bash
 PF_SET=1k Rscript dev/run-test-match.R      # the five 1,000-row files
@@ -447,15 +391,16 @@ PF_SET=100k Rscript dev/run-test-match.R
 Rscript dev/run-full-file.R                 # checkpointed production run
 ```
 
-</div>
-
-The first run builds `data-dev/BMF-REFERENCE-BUNDLE.rds` (\~5 min, 1.3
+The first run builds `data-dev/BMF-REFERENCE-BUNDLE.rds` (~5 min, 1.3
 GB) and reuses it thereafter. Set `NPMATCH_DIR` / `PFMATCH_DIR` to
 relocate.
 
-`dev/` scripts use `devtools::load_all()` rather than
-`library(pfmatch)`, so they can reach internal and unexported functions.
-They are not part of the package.
+`dev/` scripts use
+[`devtools::load_all()`](https://devtools.r-lib.org/reference/load_all.html)
+rather than
+[`library(pfmatch)`](https://nonprofit-open-data-collective.github.io/pfmatch),
+so they can reach internal and unexported functions. They are not part
+of the package.
 
 Planning documents: `dev/PACKAGE-PLAN.md` (what packaging still owes),
 `dev/NPMATCH-PROMOTION-PLAN.md` (three modules to move upstream, and one
@@ -464,10 +409,6 @@ grants against cleared grants rather than the BMF — built, measured, and
 the ordered step list), `dev/PLACES-SYNC.md` and
 `dev/UNIT-UPSTREAM-SYNC.md` (keeping in step with npmatch’s address
 classes and matchdb’s place tables).
-
-</div>
-
-<div class="section level2">
 
 ## Results
 
@@ -481,8 +422,13 @@ grants) under normalizer `v1-3e7b9f9d59bbb19e`:
 | augmented, 3,880,431 rows |      4,748 | 2,979 | 1,044 |   725 | **62.74%** |
 
 **The clear rate is YES over identities.** YES+MAYBE is 77.94% and
-84.73%, and is not a clear rate — there is no safe automatic acceptance
-of the MAYBE tier.
+84.73%, and is not a clear rate: the cascade alone cannot accept MAYBE
+safely. The opt-in promote step
+([`pf_promote_maybe()`](https://nonprofit-open-data-collective.github.io/pfmatch/reference/pf_promote_maybe.md))
+accepts part of it. On a fresh simple random draw of 400 MAYBE
+identities it promoted **36.5% at 97.1% precision** (4 wrong of 138
+labelled; error up to 6.5% at 95%). See [Adjudicating the MAYBE
+tier](https://nonprofit-open-data-collective.github.io/pfmatch/articles/adjudicating-maybe.html#a-model-that-accepts-part-of-the-tier).
 
 Those are the two local BMF bundles. matchdb’s published tiers and the
 YES-tier grant dictionary are measured against them — on sources, clear
@@ -491,26 +437,34 @@ dictionary](https://nonprofit-open-data-collective.github.io/pfmatch/articles/ma
 article. Short version: `active-observed` is both faster and about a
 point better than the augmented BMF, and the dictionary adds roughly a
 point more on the residue. `active-observed` is therefore the tier
-`pf_reference()` and `pf_run()` take when none is named;
-`options(pfmatch.matchdb_tier = ...)` changes it for a session.
+[`pf_reference()`](https://nonprofit-open-data-collective.github.io/pfmatch/reference/pf_reference.md)
+and
+[`pf_run()`](https://nonprofit-open-data-collective.github.io/pfmatch/reference/pf_run.md)
+take when none is named; `options(pfmatch.matchdb_tier = ...)` changes
+it for a session.
 
 Read `dev/BASELINE-2026-10C/MANIFEST.md` before quoting either: it
 records what the figures do and do not establish, and the baseline is
 gated on `np_normalize_signature()`, so it goes stale when npmatch’s
 normalizer changes.
 
-The normalizer did change — npmatch PR #18 — and both references were
+The normalizer did change — npmatch PR \#18 — and both references were
 rebuilt under it, which is why 10C supersedes 10B. It moved the
 benchmark by **+0.04 and −0.07 points**: four identities changed tier,
 in opposite directions, across 4,748. The street-key fix behind the
 rebuild is real (5,134 reference rows were keyed to a truncation) but is
 0.13% of the reference and does not show at this sample size.
 
-**This is a clear rate, not an accuracy.** Precision on the YES mass has
-never been measured, because every ground-truth label this project holds
-came from a cell the pipeline itself produced. To score a configuration
-rather than argue about its clear rate, use `pf_evaluate()` and
-`pf_consistency()`.
+**This is a clear rate, not an accuracy.** Precision on the cascade’s
+own YES mass has never been measured on a random sample. The labelled
+sets were drawn from the MAYBE tier, and every ground-truth label this
+project holds came from a cell the pipeline itself produced. Only the
+promote step’s precision has been measured on a simple random draw
+(above). To score a configuration rather than argue about its clear
+rate, use
+[`pf_evaluate()`](https://nonprofit-open-data-collective.github.io/pfmatch/reference/pf_evaluate.md)
+and
+[`pf_consistency()`](https://nonprofit-open-data-collective.github.io/pfmatch/reference/pf_consistency.md).
 
 Three older read-outs are kept as history and should not be quoted as
 current: `dev/BASELINE-2026-10B/` (the same population and arms under
@@ -519,10 +473,6 @@ same measurement on the undeduplicated v1 population, 63.01% augmented)
 and `dev/BENCHMARK-NOTES.md` (54.9%, from before state blocking, the
 apostrophe fix, the augmented reference and the e-file rebuild — it
 remains useful for its cost and recipient-type breakdowns).
-
-</div>
-
-<div class="section level2">
 
 ## Audits
 
@@ -533,9 +483,3 @@ nonprofits we failed to reach (13 of 15 web-confirmed EINs are in the
 BMF), the OOS flag is wrong 24% of the time because column (c) describes
 the beneficiary rather than the payee, and 63% of MAYBE cases contain
 the correct EIN in the top five candidates.
-
-</div>
-
-</div>
-
-</div>

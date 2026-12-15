@@ -22,6 +22,7 @@
     <li><a class="dropdown-item" href="../articles/clustering-by-address.html">Clustering recipients by address</a></li>
     <li><a class="dropdown-item" href="../articles/adjudicating-maybe.html">Adjudicating the MAYBE tier</a></li>
     <li><a class="dropdown-item" href="../articles/outside-the-bmf.html">What lives outside the BMF</a></li>
+    <li><a class="dropdown-item" href="../articles/identifying-people.html">Identifying people in the recipient list</a></li>
     <li><a class="dropdown-item" href="../articles/matching-dictionaries.html">Choosing a matching dictionary</a></li>
     <li><a class="dropdown-item" href="../articles/yes-tier-dictionary.html">Matching against your own YES tier</a></li>
   </ul></li>
@@ -168,7 +169,7 @@
           <code><a href="pf_is_placeholder.html">pf_is_placeholder()</a></code>
 
         </dt>
-        <dd>Flag grant rows whose recipient is a pointer to an attachment</dd>
+        <dd>Flag grant rows whose recipient is a pointer rather than a name</dd>
 
         <dt>
 
@@ -176,6 +177,20 @@
 
         </dt>
         <dd>Patterns that mark a recipient name as a pointer rather than a name</dd>
+
+        <dt>
+
+          <code><a href="pf_detect_placeholders.html">pf_detect_placeholders()</a></code>
+
+        </dt>
+        <dd>Detect grant rows whose recipient is a note rather than a payee</dd>
+
+        <dt>
+
+          <code><a href="pf_placeholder_lexicon.html">pf_placeholder_lexicon()</a></code>
+
+        </dt>
+        <dd>The placeholder lexicon</dd>
 
         <dt>
 
@@ -237,6 +252,13 @@
 
         <dt>
 
+          <code><a href="pf_screen_variants.html">pf_screen_variants()</a></code>
+
+        </dt>
+        <dd>Screen every spelling of a multi-variant cluster</dd>
+
+        <dt>
+
           <code><a href="pf_group_siblings.html">pf_group_siblings()</a></code>
 
         </dt>
@@ -271,6 +293,13 @@
 
         </dt>
         <dd>Refuse a reference bundle built by a different normalizer</dd>
+
+        <dt>
+
+          <code><a href="pf_check_schema.html">pf_check_schema()</a></code>
+
+        </dt>
+        <dd>Check a frame against the columns its passes block on</dd>
 
         <dt>
 
@@ -395,6 +424,76 @@
 
         <dt>
 
+          <code><a href="pf_sibling_guard.html">pf_sibling_guard()</a></code>
+
+        </dt>
+        <dd>Downgrade a YES that landed on a sibling entity</dd>
+
+        <dt>
+
+          <code><a href="pf_sibling_words.html">pf_sibling_words()</a></code>
+
+        </dt>
+        <dd>Words that mark an affiliated entity rather than the grantee</dd>
+
+        <dt>
+
+          <code><a href="pf_recipient_kind.html">pf_recipient_kind()</a></code>
+
+        </dt>
+        <dd>What kind of body a recipient name describes</dd>
+
+        <dt>
+
+          <code><a href="pf_not_exempt_guard.html">pf_not_exempt_guard()</a></code>
+
+        </dt>
+        <dd>Move MAYBE identities that are not exempt organisations to NO</dd>
+
+        <dt>
+
+          <code><a href="pf_rerank_maybe.html">pf_rerank_maybe()</a></code>
+
+        </dt>
+        <dd>Re-pick a MAYBE among its own candidates</dd>
+
+        <dt>
+
+          <code><a href="pf_address_anchors.html">pf_address_anchors()</a></code>
+
+        </dt>
+        <dd>Address anchors from the YES matches of a run</dd>
+
+        <dt>
+
+          <code><a href="pf_anchor_key.html">pf_anchor_key()</a></code>
+
+        </dt>
+        <dd>Address key for the triangulation anchor</dd>
+
+        <dt>
+
+          <code><a href="pf_promote_context.html">pf_promote_context()</a></code>
+
+        </dt>
+        <dd>External tables for the promote head</dd>
+
+        <dt>
+
+          <code><a href="pf_promote_maybe.html">pf_promote_maybe()</a></code>
+
+        </dt>
+        <dd>Promote MAYBE identities with the model lab's head</dd>
+
+        <dt>
+
+          <code><a href="pf_refine_config.html">pf_refine_config()</a></code>
+
+        </dt>
+        <dd>Settings for the opt-in MAYBE refinements in a batched run</dd>
+
+        <dt>
+
           <code><a href="pf_status.html">pf_status()</a></code>
 
         </dt>
@@ -466,6 +565,34 @@
 
         </dt>
         <dd>Candidate-level adjudication frame</dd>
+
+        <dt>
+
+          <code><a href="pf_verdicts.html">pf_verdict_cols()</a></code> <code><a href="pf_verdicts.html">pf_verdict_levels()</a></code>
+
+        </dt>
+        <dd>The verdict contract</dd>
+
+        <dt>
+
+          <code><a href="pf_read_verdicts.html">pf_read_verdicts()</a></code>
+
+        </dt>
+        <dd>Read a reviewed adjudication sheet</dd>
+
+        <dt>
+
+          <code><a href="pf_apply_verdicts.html">pf_apply_verdicts()</a></code>
+
+        </dt>
+        <dd>Reconcile verdicts against the match they were drawn from</dd>
+
+        <dt>
+
+          <code><a href="pf_review_queue.html">pf_review_queue()</a></code>
+
+        </dt>
+        <dd>The dollar-sorted review queue</dd>
 
         <dt>
 
@@ -578,7 +705,7 @@
 
         <dt>
 
-          <code><a href="pf_truth_schema.html">pf_truth_schema()</a></code>
+          <code><a href="pf_truth_schema.html">pf_truth_schema()</a></code> <code><a href="pf_truth_schema.html">pf_truth_levels()</a></code>
 
         </dt>
         <dd>Ground-truth table columns</dd>
@@ -589,6 +716,136 @@
 
         </dt>
         <dd>Fingerprint a grant population</dd>
+
+        <dt>
+
+          <code><a href="pf_identity_id.html">pf_identity_id()</a></code>
+
+        </dt>
+        <dd>The stable id of a recipient identity</dd>
+
+        <dt>
+
+          <code><a href="pf_frame_id.html">pf_frame_id()</a></code>
+
+        </dt>
+        <dd>Fingerprint the identity numbering of a run</dd>
+
+        <dt>
+
+          <code><a href="pf_round_sample.html">pf_round_sample()</a></code>
+
+        </dt>
+        <dd>Draw a stratified labelling round</dd>
+
+        <dt>
+
+          <code><a href="pf_grade_verdicts.html">pf_grade_verdicts()</a></code>
+
+        </dt>
+        <dd>Grade a reviewed round against ground truth</dd>
+
+        <dt>
+
+          <code><a href="pf_grade_by.html">pf_grade_by()</a></code>
+
+        </dt>
+        <dd>Cut a graded round by a recorded field</dd>
+
+        <dt>
+
+          <code><a href="pf_grade_layers.html">pf_grade_layers()</a></code>
+
+        </dt>
+        <dd>Compare layers or arms on the same cases</dd>
+
+        <dt>
+
+          <code><a href="pf_grade_levels.html">pf_grade_levels()</a></code>
+
+        </dt>
+        <dd>The grades a verdict can earn against ground truth</dd>
+
+        <dt>
+
+          <code><a href="pf_wilson.html">pf_wilson()</a></code>
+
+        </dt>
+        <dd>A Wilson score interval</dd>
+      </dl></div><div class="section level2">
+      <h2 id="comparing-two-runs">Comparing two runs<a class="anchor" aria-label="anchor" href="#comparing-two-runs"></a></h2>
+
+      <div class="section-desc"><p>What one modification did, read from the two runs rather than claimed about them: the population accounting first, because a tier rate moves when the cases change and nothing about the pipeline does.</p></div>
+
+      <dl></dl></div><div class="section level2">
+
+
+
+
+      <dl><dt>
+
+          <code><a href="pf_compare_runs.html">pf_compare_runs()</a></code> <code><a href="pf_compare_runs.html">print(<i>&lt;pf_compare&gt;</i>)</a></code>
+
+        </dt>
+        <dd>Compare two runs case by case</dd>
+
+        <dt>
+
+          <code><a href="pf_stamp_diff.html">pf_stamp_diff()</a></code> <code><a href="pf_stamp_diff.html">print(<i>&lt;pf_stamp_diff&gt;</i>)</a></code>
+
+        </dt>
+        <dd>Say what differs between two run stamps</dd>
+      </dl></div><div class="section level2">
+      <h2 id="dealing-a-labelling-round-out-to-several-labelers">Dealing a labelling round out to several labelers<a class="anchor" aria-label="anchor" href="#dealing-a-labelling-round-out-to-several-labelers"></a></h2>
+
+      <div class="section-desc"><p>Split a draw into shards with a blinded overlap, so two labelers’ agreement is measurable without either knowing which rows are being compared — and agreement is not accuracy.</p></div>
+
+      <dl></dl></div><div class="section level2">
+
+
+
+
+      <dl><dt>
+
+          <code><a href="pf_truth_shards.html">pf_truth_shards()</a></code>
+
+        </dt>
+        <dd>Deal a drawn round out to labelers, with a blinded overlap</dd>
+
+        <dt>
+
+          <code><a href="pf_write_shards.html">pf_write_shards()</a></code>
+
+        </dt>
+        <dd>Write the shard files a labeler works from</dd>
+
+        <dt>
+
+          <code><a href="pf_read_truth.html">pf_read_truth()</a></code>
+
+        </dt>
+        <dd>Read filled shard files back, validated</dd>
+
+        <dt>
+
+          <code><a href="pf_shard_schema.html">pf_shard_schema()</a></code>
+
+        </dt>
+        <dd>The shard-file contract</dd>
+
+        <dt>
+
+          <code><a href="pf_labeler_agreement.html">pf_labeler_agreement()</a></code>
+
+        </dt>
+        <dd>Agreement between labelers on the blinded overlap</dd>
+
+        <dt>
+
+          <code><a href="pf_consolidate_truth.html">pf_consolidate_truth()</a></code>
+
+        </dt>
+        <dd>Collapse a fanned-out round to one row per case</dd>
       </dl></div><div class="section level2">
       <h2 id="affiliates-dyads-and-sibling-structure">Affiliates, dyads and sibling structure<a class="anchor" aria-label="anchor" href="#affiliates-dyads-and-sibling-structure"></a></h2>
 
