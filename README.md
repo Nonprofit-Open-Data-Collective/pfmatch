@@ -371,7 +371,11 @@ under normalizer `v1-3e7b9f9d59bbb19e`:
 | augmented, 3,880,431 rows | 4,748 | 2,979 | 1,044 | 725 | **62.74%** |
 
 **The clear rate is YES over identities.** YES+MAYBE is 77.94% and 84.73%, and
-is not a clear rate — there is no safe automatic acceptance of the MAYBE tier.
+is not a clear rate: the cascade alone cannot accept MAYBE safely. The opt-in
+promote step (`pf_promote_maybe()`) accepts part of it. On a fresh simple
+random draw of 400 MAYBE identities it promoted **36.5% at 97.1% precision**
+(4 wrong of 138 labelled; error up to 6.5% at 95%). See
+[Adjudicating the MAYBE tier](https://nonprofit-open-data-collective.github.io/pfmatch/articles/adjudicating-maybe.html#a-model-that-accepts-part-of-the-tier).
 
 Those are the two local BMF bundles. matchdb's published tiers and the YES-tier
 grant dictionary are measured against them — on sources, clear rate and
@@ -394,9 +398,11 @@ across 4,748. The street-key fix behind the rebuild is real (5,134 reference
 rows were keyed to a truncation) but is 0.13% of the reference and does not
 show at this sample size.
 
-**This is a clear rate, not an accuracy.** Precision on the YES mass has never
-been measured, because every ground-truth label this project holds came from a
-cell the pipeline itself produced. To score a configuration rather than argue
+**This is a clear rate, not an accuracy.** Precision on the cascade's own YES
+mass has never been measured on a random sample. The labelled sets were drawn
+from the MAYBE tier, and every ground-truth label this project holds came
+from a cell the pipeline itself produced. Only the promote step's precision
+has been measured on a simple random draw (above). To score a configuration rather than argue
 about its clear rate, use `pf_evaluate()` and `pf_consistency()`.
 
 Three older read-outs are kept as history and should not be quoted as current:
