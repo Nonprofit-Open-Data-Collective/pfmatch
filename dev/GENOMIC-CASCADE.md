@@ -29,6 +29,58 @@ decisions**, not rule lists. This note proposes a genome for that space and a
 search over it, so the loop can propose and test such moves itself. People and
 agents keep the parts no search can do (§7).
 
+### 1b. The baseline a genome has to beat (round 4, 2026-12-14)
+
+The current system is the cascade plus the packaged promote head (r4, keep
+pick). The table shows its decisions out of fold on the 797 labelled groups,
+split by what the recipient really is. 749 of the 797 come from the
+cascade's MAYBE tier, so these are the hard cases, not a random sample of
+grants. Source: `10-round4/oof4.rds` (`noN_trunc`) joined to
+`10-round4/groups4.csv`.
+
+| Recipient (label) | Groups | YES right | YES wrong | NO | MAYBE |
+|---|---:|---:|---:|---:|---:|
+| Nonprofit in the BMF, right EIN among candidates | 586 | 288 | 6 | 3 | 289 |
+| Nonprofit in the BMF, right EIN not retrieved | 104 | 0 | 5 | 15 | 84 |
+| **Matchable, total** | **690** | **288 (42%)** | **11** | **18** | **373 (54%)** |
+| No EIN findable (`NO_ORG_UNFINDABLE`) | 61 | – | 2 | 28 | 31 |
+| Individual | 18 | – | 0 | 12 | 6 |
+| Government, for-profit, not exempt | 28 | – | 2 | 7 | 19 |
+| **No EIN to match, total** | **107** | – | **4** | **47 (44%)** | **56 (52%)** |
+
+*Matchable nonprofits (690).*
+- The right EIN is among the candidates for 586 (85%), and ranked first for
+  517 (75%; 88% of those with it among the candidates).
+- 294 are accepted, 288 of them right (98%).
+- 18 are sent to NO, wrongly, since an EIN exists. 15 of those are the
+  never-retrieved cases.
+- Over half stay in MAYBE, including about 230 whose right EIN is ranked
+  first.
+
+*No EIN to match (107).* Wrong YES is rare (4). Only 44% are cleanly closed
+as NO, and the rest wait in review. "Not exempt" includes government bodies,
+for-profits and foreign payees; the labels have no separate international
+category.
+
+*Overall.* 303 YES with 15 wrong (95.0%):
+- 6 are the wrong EIN with the right one available;
+- 5 are a forced choice among wrong candidates;
+- 4 have no EIN at all.
+
+On the fresh random draw of MAYBE identities (`11-random2/`), the same head
+promoted 36.5% at 97.1%. Only accepted cases were labelled there, so that
+draw can't give this split.
+
+What a better tree has to move, in order of size:
+1. **Volume on matchable nonprofits.** About 230 right-but-unaccepted top
+   picks.
+2. **Retrieval.** 104 never retrieved; the address pass reaches 39 more, but
+   accepts few of them.
+3. **Closing non-organisations as NO.** 56 left in MAYBE.
+
+Under §9d's yardstick, changes to any of these are measurable at 797 groups
+only when they are large.
+
 ## 2. The unit of the genome: a node
 
 Every node answers **one decision** for the cases routed to it, with three
